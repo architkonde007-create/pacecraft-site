@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Empower Pilates Studio · Albuquerque, NM (concept preview by Pacecraft)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4f9;--bg-2:#ece6f1;--card:#fffdfe;--ink:#26192f;--muted:#665a6e;--line:#ddd3e4;--acc:#6b3d8f;--acc-ink:#ffffff;--max:1140px;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.06;letter-spacing:-.015em;text-transform:none}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+a{color:inherit}.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.preview-banner{background:var(--ink);color:var(--bg);text-align:center;font:500 13px/1.5 Inter;padding:9px 16px}
+.preview-banner a{font-weight:600}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px}
+.logo{font:600 22px Fraunces,Georgia,serif;text-decoration:none;letter-spacing:-.015em;text-transform:none}.logo span{color:var(--acc)}
+.links{display:flex;gap:28px;align-items:center;font-size:15px}.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-block;white-space:nowrap;background:var(--acc);color:var(--acc-ink);padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--acc)}
+.links a.btn{color:var(--acc-ink)}.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:36px 0 88px}
+.kicker{color:var(--acc);font:600 12px Inter;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,6vw,76px)}
+.hero p.lead{color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:44ch;margin:22px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg-2)}.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-panel{border-radius:28px;aspect-ratio:4/5;background:radial-gradient(circle at 30% 25%,var(--acc),transparent 62%),var(--bg-2);display:flex;flex-direction:column;justify-content:flex-end;padding:36px;overflow:hidden;border:1px solid var(--line)}
+.hero-panel span{font:600 clamp(80px,12vw,170px)/.9 Fraunces,Georgia,serif;letter-spacing:-.04em;color:var(--ink)}.hero-panel small{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:32px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.facts b{display:block;font:600 21px Fraunces,Georgia,serif;color:var(--ink);white-space:nowrap;text-transform:none}
+section{padding:92px 0}.alt{background:var(--bg-2)}
+section h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:16px;max-width:18ch}
+.sub{color:var(--muted);max-width:56ch;margin-bottom:44px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.card h3{font-size:24px;margin:12px 0 10px;text-transform:none}.card p{color:var(--muted);font-size:15px;flex:1}
+.price{font:600 30px Fraunces,Georgia,serif;margin-top:22px}.price small{font:500 14px Inter;color:var(--muted)}
+.pill{align-self:flex-start;font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--bg-2);color:var(--acc)}
+.card.hot{border-color:var(--acc)}.card.hot .pill{background:var(--acc);color:var(--acc-ink)}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.slot .day{font:600 20px Fraunces,Georgia,serif;margin-bottom:6px;text-transform:none}.slot .time{font-size:14px}
+.slot .tag{display:inline-block;margin-top:12px;font:600 11px Inter;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.note{color:var(--muted);font-size:15px;margin-top:22px}
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.about .ph{border-radius:28px;overflow:hidden;aspect-ratio:3/2;background:var(--bg-2)}.about .ph img{width:100%;height:100%;object-fit:cover}
+.ph-empty{display:grid;place-items:center;background:linear-gradient(150deg,var(--card),var(--bg)) !important;border:1px solid var(--line)}
+.ph-empty span{font:600 120px Fraunces,Georgia,serif;color:var(--acc);opacity:.9}
+.about p{color:var(--muted);margin-bottom:16px;max-width:54ch}
+.creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.creds span{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.why h3{font-size:20px;margin-bottom:8px;text-transform:none}.why p{color:var(--muted);font-size:15px}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:56px}.strip div{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--bg-2)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.reviews figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.reviews blockquote{font-size:17px;line-height:1.55}.reviews figcaption{margin-top:14px;color:var(--muted);font-size:14px;font-weight:600}
+.motto{text-align:center;padding:100px 0}.motto blockquote{font:400 clamp(26px,3.8vw,46px)/1.2 Fraunces,Georgia,serif;max-width:24ch;margin:0 auto;text-transform:none}
+.motto cite{display:block;margin-top:20px;color:var(--muted);font-style:normal;font-size:15px}
+.final{background:var(--acc);color:var(--acc-ink);border-radius:28px;padding:64px 40px;text-align:center}
+.final h2{margin:0 auto 14px;max-width:20ch}.final p{max-width:46ch;margin:0 auto 30px;opacity:.88}
+.final .btn{background:var(--acc-ink);color:var(--acc);border-color:var(--acc-ink)}.final .btn.line{background:transparent;color:var(--acc-ink);border-color:currentColor}
+.final .cta{justify-content:center}
+footer{padding:44px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.links a:not(.btn){display:none}.hero,.about{grid-template-columns:1fr;gap:36px}.hero{padding-top:8px}
+.hero-img,.hero-panel{aspect-ratio:4/3}.why{grid-template-columns:1fr 1fr}section{padding:68px 0}.final{padding:48px 22px}
+.strip{grid-template-columns:1fr 1fr}.strip div:first-child{grid-column:1/-1;aspect-ratio:16/9}}
+@media (max-width:520px){.why{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr;gap:18px 22px}
+.sched{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.slot{padding:16px;min-width:0}.slot .day{font-size:17px;overflow-wrap:anywhere}.slot .time{font-size:13px}.links a.btn{padding:11px 16px;font-size:14px}.logo{font-size:19px}.ph-empty span{font-size:90px}}
+</style>
+</head>
+<body>
+<div class="preview-banner">Concept preview by <a href="https://pacecraftweb.com">Pacecraft</a>, not affiliated with Empower Pilates Studio. Built as a free sample.</div>
+<div class="wrap"><nav><a class="logo" href="#">Empower <span>Pilates</span></a>
+<div class="links"><a href="#offer">Sessions</a><a href="#about">About Lourdes</a><a class="btn" href="#book">Book now</a></div></nav></div>
+<div class="wrap"><header class="hero"><div>
+<div class="kicker">Pilates &amp; GYROTONIC® · Albuquerque, NM</div><h1>Not just another body <em>in a class.</em></h1><p class="lead">Personalized, challenging and safe Pilates training with classes capped at 6 clients, so you get real attention and reach your goals faster.</p>
+<div class="cta"><a class="btn" href="#book">Start with 3 privates</a><a class="btn line" href="#offer">See pricing</a></div><div class="facts"><div><b>Max 6</b>Clients per class</div><div><b>480 hrs</b>Full studio certification</div><div><b>PMA</b>Member since 2008</div></div>
+</div><div class="hero-img"><img src="https://empowerpilatesstudio.com/wp-content/uploads/2026/02/studio-1-1024x731.jpg" alt="Empower Pilates Studio" style="object-position:center"></div></header></div>
+<section id="offer" class="alt"><div class="wrap"><div class="kicker">Sessions &amp; pricing</div><h2>Start private. <em>Then</em> join the group.</h2>
+<p class="sub">New clients take three private sessions first, so you learn the equipment and the method safely.</p><div class="grid3"><div class="card hot"><span class="pill">Start here</span><h3>Newcomer special</h3><p>Three private sessions to learn the Reformer, Cadillac and Chair at your own pace.</p><div class="price">$210 <small>/ 3 sessions</small></div></div><div class="card"><span class="pill">One-on-one</span><h3>Private sessions</h3><p>Pilates or GYROTONIC®, fully tailored to you. Packages of 5 ($400) and 10 ($750).</p><div class="price">$85 <small>/ session</small></div></div><div class="card"><span class="pill">Max 6 people</span><h3>Group equipment class</h3><p>Small-group Pilates on the equipment. Packages of 4 ($120), 8 ($224) and 12 ($300).</p><div class="price">$35 <small>/ drop-in</small></div></div></div><p class="note">Duet session $100 · 4 semi-private sessions $380. 24-hour cancellation policy; packages expire after two months; socks required.</p></div></section>
+
+<section id="about" class="alt"><div class="wrap about"><div class="ph"><img src="https://empowerpilatesstudio.com/wp-content/uploads/2026/02/lourdes-avitia.jpg" alt="Lourdes Avitia"></div><div>
+<div class="kicker">Your instructor</div><h2>Meet <em>Lourdes.</em></h2>
+<p>Lourdes has studied Pilates for over 15 years. She completed a 480-hour comprehensive full studio certification in 2005, covering the Reformer, Cadillac and Chair, and has trained out of state to deepen her understanding of how movement benefits the body.</p><p>She&#x27;s been a Pilates Method Alliance member since 2008 and also teaches GYROTONIC®, barre and ballet conditioning.</p>
+<div class="creds"><span>Full studio certified</span><span>PMA member</span><span>GYROTONIC®</span></div></div></div></section>
+
+<section class="alt"><div class="wrap"><div class="kicker">Client words</div><h2>Patient, precise, <em>incredible.</em></h2>
+<div class="reviews"><figure><blockquote>“Lourdes is such an incredible teacher. Every movement is explained in detail prior to you being allowed to do the exercise. An amazing experience every session!”</blockquote><figcaption>MaryAnn C.</figcaption></figure><figure><blockquote>“My first time taking a Pilates class. Lourdes is an awesome instructor. She was very patient, pleasant and ensured that all attendees did the exercises correctly.”</blockquote><figcaption>Linda B.</figcaption></figure><figure><blockquote>“I love this place. The owner is knowledgeable, professional, and extremely helpful.”</blockquote><figcaption>Dawn C.</figcaption></figure></div>
+<p class="note">From the testimonials on empowerpilatesstudio.com.</p></div></section>
+
+<section id="book" style="padding-top:92px"><div class="wrap"><div class="final"><h2>Ready to feel <em>stronger?</em></h2><p>Text or call the studio to book your newcomer sessions. We&#x27;re across from Albuquerque Academy at 6501 Wyoming Blvd NE.</p>
+<div class="cta"><a class="btn" href="sms:+15055505759">Text 505-550-5759</a><a class="btn line" href="mailto:info@empowerpilatesstudio.com">Email the studio</a></div></div></div></section>
+<footer><div class="wrap"><span>Empower Pilates Studio · 6501 Wyoming Blvd NE, Suite 120, Albuquerque, NM 87109</span><span>Concept preview · <a href="https://pacecraftweb.com">Pacecraft</a></span></div></footer>
+</body>
+</html>
