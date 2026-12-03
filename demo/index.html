@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Northline Strength — demo site by Pacecraft</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* STUDIO TOKENS: swap these per client */
+:root{
+  --bg:#0f0f0f; --bg-2:#181818; --fg:#f3f1ec; --muted:#a19d94; --line:#2a2a2a;
+  --brand:#d8ff3d; --brand-ink:#0f0f0f; --max:1140px; --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1;letter-spacing:-.025em;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.demo-banner{background:var(--brand);color:var(--brand-ink);text-align:center;font:600 13px Inter;padding:8px 16px}
+.demo-banner a{font-weight:700}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 20px Archivo;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--brand)}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.links a.btn,.links a.btn:hover{color:var(--brand-ink)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.line{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.hero{position:relative;padding:72px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12%;top:-10%;width:62vw;height:62vw;max-width:780px;max-height:780px;
+  background:radial-gradient(circle at 40% 40%,rgba(216,255,61,.20),transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(44px,8.6vw,112px);max-width:11ch;position:relative}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:48ch;margin:26px 0 34px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.proof b{display:block;font:800 34px Archivo}
+.proof span{color:var(--muted);font-size:14px}
+section{padding:96px 0}
+.kicker{color:var(--brand);font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+section h2{font-size:clamp(34px,5vw,60px);margin-bottom:18px;max-width:16ch}
+.sub{color:var(--muted);max-width:58ch;margin-bottom:48px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.card h3{font-size:26px;margin:10px 0 12px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card .price{font:800 30px Archivo;margin-top:22px}
+.card .price small{font:500 14px Inter;color:var(--muted)}
+.card.hot{border-color:var(--brand)}
+.pill{align-self:flex-start;font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.card.hot .pill{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.coach .ph{aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(160deg,#262626,#151515);display:grid;place-items:center;font:800 64px Archivo;color:#2f2f2f;margin-bottom:16px}
+.coach h3{font-size:22px}
+.coach p{color:var(--muted);font-size:14px;margin-top:6px}
+.sched{width:100%;border-collapse:collapse;font-size:15px}
+.sched th,.sched td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
+.sched th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sched td b{color:var(--brand);font-weight:600}
+.table-wrap{overflow-x:auto}
+.quote{font:800 clamp(26px,3.6vw,44px)/1.12 Archivo;text-transform:none;letter-spacing:-.02em;max-width:24ch}
+.quote-by{color:var(--muted);margin-top:20px}
+.final{background:var(--brand);color:var(--brand-ink);border-radius:24px;padding:64px 40px;text-align:center}
+.final h2{margin:0 auto 14px}
+.final p{max-width:46ch;margin:0 auto 28px;opacity:.8}
+.final .btn{background:var(--brand-ink);color:var(--brand)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:0 auto;text-align:left}
+form input,form select{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(0,0,0,.18);background:rgba(255,255,255,.55);font:15px Inter;color:#111}
+form .full{grid-column:1/-1}
+form button{border:0;cursor:pointer;font:600 15px Inter}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .links a:not(.btn){display:none}
+  .grid3,.coaches{grid-template-columns:1fr}
+  section{padding:68px 0}
+  form{grid-template-columns:1fr}
+  .final{padding:48px 22px}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner">Demo site for a fictional studio, built by <a href="../">Pacecraft</a>. Want one like this? <a href="../#contact">Get a free preview →</a></div>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">North<span>line</span></a>
+    <div class="links">
+      <a href="#train">Training</a><a href="#coaches">Coaches</a><a href="#schedule">Schedule</a>
+      <a class="btn" href="#start">Free intro</a>
+    </div>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Stronger <em>every</em> week.</h1>
+    <p>Private and small-group strength coaching in a studio that never feels crowded. Six people max per coach, with a real plan built around you.</p>
+    <div class="cta">
+      <a class="btn" href="#start">Book a free intro session</a>
+      <a class="btn line" href="#train">See memberships</a>
+    </div>
+    <div class="proof">
+      <div><b>1:6</b><span>Coach-to-athlete ratio</span></div>
+      <div><b>6 max</b><span>Athletes per coach</span></div>
+      <div><b>12 wk</b><span>Progress check-ins</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="train" style="padding-top:24px">
+  <div class="wrap">
+    <div class="kicker">Ways to train</div>
+    <h2>Pick your pace.</h2>
+    <p class="sub">Every membership starts with a free 45-minute intro: movement screen, goals, and your first workout.</p>
+    <div class="grid3">
+      <div class="card"><span class="pill">Solo</span><h3>1:1 Coaching</h3><p>A coach, a plan, and your full attention every session. Best for injury return, sport prep, and fast progress.</p><div class="price">$85 <small>/ session</small></div></div>
+      <div class="card hot"><span class="pill">Most popular</span><h3>Small Group</h3><p>Coached strength sessions with up to 6 people, each on your own program. Unlimited sessions.</p><div class="price">$189 <small>/ month</small></div></div>
+      <div class="card"><span class="pill">Remote</span><h3>Online Program</h3><p>Your custom program in the app, weekly video form checks, and monthly calls. Train anywhere.</p><div class="price">$99 <small>/ month</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="coaches" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Coaches</div>
+    <h2>Coaches who know your name.</h2>
+    <p class="sub">Certified, experienced, and in the room for every rep.</p>
+    <div class="coaches">
+      <div class="coach"><div class="ph">JR</div><h3>Jordan R.</h3><p>Head coach · CSCS · 10 years coaching strength and sport</p></div>
+      <div class="coach"><div class="ph">ML</div><h3>Maya L.</h3><p>Coach · Pre/postnatal and mobility specialist</p></div>
+      <div class="coach"><div class="ph">DT</div><h3>Dev T.</h3><p>Coach · Powerlifting · Former college athlete</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Schedule</div>
+    <h2>Small group times.</h2>
+    <p class="sub">Book any session through our app. In a real build, this table syncs with your booking system.</p>
+    <div class="table-wrap">
+    <table class="sched">
+      <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+      <tr><td>6:00 AM</td><td><b>Strength</b></td><td>Conditioning</td><td><b>Strength</b></td><td>Conditioning</td><td><b>Strength</b></td><td>—</td></tr>
+      <tr><td>12:00 PM</td><td>Express 30</td><td>Express 30</td><td>Express 30</td><td>Express 30</td><td>Express 30</td><td>—</td></tr>
+      <tr><td>5:30 PM</td><td><b>Strength</b></td><td>Mobility</td><td><b>Strength</b></td><td>Mobility</td><td>—</td><td>—</td></tr>
+      <tr><td>9:00 AM</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>Team WOD</b></td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="quote">"I've tried every big-box gym. This is the first place where someone noticed my form and actually had a plan for me."</p>
+    <p class="quote-by">Sample testimonial. Real reviews go here in a client build.</p>
+  </div>
+</section>
+
+<section id="start" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Your first session is on us.</h2>
+      <p>Tell us a bit about your goals and we'll text you within a day to set up your free intro.</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p class=full style=&quot;text-align:center;font-weight:600&quot;>Thanks! (Demo form: in a real build this goes straight to your inbox.)</p>'">
+        <input placeholder="First name" required>
+        <input placeholder="Phone" type="tel" required>
+        <input class="full" placeholder="Email" type="email" required>
+        <select class="full"><option>Main goal: get stronger</option><option>Lose fat</option><option>Come back from injury</option><option>Sport performance</option></select>
+        <button class="btn full" type="submit">Book my free intro</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>Northline Strength (fictional studio) · Demo by Pacecraft</span>
+  <span>Mon–Fri 5:30a–8p · Sat 8a–12p</span>
+</div></footer>
+</body>
+</html>
