@@ -241,21 +241,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .w > span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms)}
 .in .w > span{transform:none}
 
-/* horizontal pinned gallery */
-.hs{padding:0;position:relative}
-.hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-.hs-rail{display:flex;gap:28px;padding:0 6vw;align-items:center;will-change:transform}
-.hs-intro{flex:0 0 min(430px,80vw);padding-right:24px}
-.hs-intro h2{font-size:clamp(36px,4.6vw,62px);margin:14px 0 16px}
-.hs-intro p{color:#b9b3a8;margin-bottom:26px;font-size:17px}
-.hs-card{flex:0 0 auto;height:70vh;aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;background:#222;margin:0}
-.hs-card.wide{aspect-ratio:5/4}
-.hs-card.sq{aspect-ratio:1;height:54vh;background:#fff}
-.hs-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.18) translateX(var(--px,0px));will-change:transform}
-.hs-card.sq img{object-fit:contain;transform:none}
-.hs-card figcaption{position:absolute;left:14px;bottom:14px;background:rgba(17,17,16,.7);backdrop-filter:blur(8px);color:var(--paper);padding:6px 12px;border-radius:999px;font-size:13px}
-.hs-count{position:absolute;right:6vw;bottom:5vh;font:600 14px "Space Grotesk";color:#8f897e;letter-spacing:.08em}
-.hs-count b{color:var(--paper)}
+/* stacked work cards */
+.work{padding:120px 0 140px}
+.work .sec-head p{color:#b9b3a8}
+.stack{display:grid;gap:28px;margin-top:56px}
+.wcard{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(78vh,680px);border-radius:30px;overflow:hidden;background:#1d1c1a;border:1px solid #2c2a27;cursor:pointer;text-align:left;color:var(--paper);font:inherit;padding:0;width:100%;transform-origin:50% 0;transition:transform .6s var(--ease)}
+.wcard + .wcard{top:126px}
+.wcard.reveal{transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.wcard{text-decoration:none}
+.wcard .ph{position:relative;overflow:hidden}
+.wcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.wcard:hover .ph img{transform:scale(1.05)}
+.wcard .tx{padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.wcard .num{font:600 14px "Space Grotesk";color:#8f897e;letter-spacing:.08em}
+.wcard h3{font-size:clamp(40px,5vw,72px);margin:14px 0 14px}
+.wcard p{color:#b9b3a8;font-size:17px;max-width:38ch}
+.wcard .dots{display:flex;gap:8px;margin-top:22px}
+.wcard .dots i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #1d1c1a,0 0 0 3px #3a3733}
+.wcard .go{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;transition:background .3s,color .3s}
+.wcard:hover .go{background:var(--accent);color:#fff}
+.wcard .go b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;animation:spin 6s linear infinite}
 
 /* live 3D model */
 .m3d-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
@@ -272,29 +277,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .swatches button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
 
 @media (max-width:900px){
-  .hs{height:auto!important;padding:80px 0}
-  .hs-sticky{position:static;height:auto;display:block}
-  .hs-rail{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;transform:none!important;padding:0 22px 14px;gap:14px;scrollbar-width:none}
-  .hs-rail::-webkit-scrollbar{display:none}
-  .hs-intro{flex-basis:82vw;scroll-snap-align:start}
-  .hs-card{height:62vh;max-height:520px;scroll-snap-align:center}
-  .hs-card.sq{height:auto;width:78vw}
-  .hs-card.tall,.hs-card:not(.sq):not(.wide){width:78vw;height:auto}
-  .hs-card.wide{width:86vw;height:auto}
-  .hs-count{display:none}
+  .work{padding:80px 0 90px}
+  .stack{margin-top:36px;gap:18px}
+  .wcard,.wcard + .wcard{position:relative;top:auto;grid-template-columns:1fr;min-height:0}
+  .wcard .ph{aspect-ratio:4/4.2}
+  .wcard .tx{padding:26px 22px 28px;gap:20px}
   .m3d-grid{grid-template-columns:1fr;gap:28px}
   .m3d-stage{height:440px}
   .cursor{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .w > span{transform:none}
-  .hs{height:auto!important}
-  .hs-sticky{position:static;height:auto}
-  .hs-rail{overflow-x:auto}
+  .wcard,.wcard + .wcard{position:relative;top:auto}
 }
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/js/viewer.js" defer></script>
 </head>
 <body>
 <div class="progress" id="progress"></div><div class="cursor" id="cursor"></div>
@@ -382,22 +381,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="hs dark" id="work">
-  <div class="hs-sticky">
-    <div class="hs-rail" id="rail">
-      <div class="hs-intro reveal">
-        <span class="eyebrow">Renders</span>
-        <h2>No studio. No photoshoot.</h2>
-        <p>Every image here is a 3D model rendered in our studio. They're concept products with made-up brands, so you can judge the quality before you send us yours.</p>
-        <a class="btn accent" href="/renders/">See render pricing <span class="arr">→</span></a>
-      </div>
-      <figure class="hs-card"><img src="renders/img/serum_hero.jpg" alt="3D render of an amber serum dropper bottle on a stone pedestal" loading="lazy" width="1280" height="1600"><figcaption>Skincare · hero shot</figcaption></figure>
-      <figure class="hs-card sq"><img src="renders/img/serum_white.jpg" alt="White-background render of the serum bottle" loading="lazy" width="1200" height="1200"><figcaption>Amazon-ready white</figcaption></figure>
-      <figure class="hs-card"><img src="renders/img/can_hero.jpg" alt="3D render of a kokum drink can with condensation" loading="lazy" width="1280" height="1600"><figcaption>Beverage · hero shot</figcaption></figure>
-      <figure class="hs-card wide"><img src="renders/img/buds_hero.jpg" alt="3D render of earbud cases in white and graphite" loading="lazy" width="1600" height="1280"><figcaption>Electronics · colour variants</figcaption></figure>
-      <figure class="hs-card sq"><img src="renders/img/can_white.jpg" alt="White-background render of the can" loading="lazy" width="1200" height="1200"><figcaption>Amazon-ready white</figcaption></figure>
+<section class="work dark" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Renders</span><h2>No studio. No photoshoot.</h2></div>
+      <p>Every image here is a 3D model rendered in our studio. They're concept products with made-up brands. Tap one to see it in 3D and try its colours.</p>
     </div>
-    <div class="hs-count" id="hsCount"><b>01</b> / 05</div>
+    <div class="stack">
+      <a class="wcard reveal" href="#serum-3d" data-model="serum" aria-label="View the Solenne serum bottle in 3D">
+        <span class="ph"><img src="renders/img/serum_hero.jpg" alt="3D render of an amber serum dropper bottle on a stone pedestal" loading="lazy" width="1280" height="1600"></span>
+        <span class="tx">
+          <span><span class="num">01 · SKINCARE</span><h3>Solenne serum</h3><p>Tinted glass, a gold collar and a wrapped label, lit like a studio shoot.</p>
+          <span class="dots"><i style="--c:#9a4a12"></i><i style="--c:#1f3f99"></i><i style="--c:#2c6141"></i><i style="--c:#f2f2f2"></i></span></span>
+          <span class="go">View in 3D <b>↻</b></span>
+        </span>
+      </a>
+      <a class="wcard reveal" href="#kokum-3d" data-model="kokum" aria-label="View the kokum can in 3D">
+        <span class="ph"><img src="renders/img/can_hero.jpg" alt="3D render of a kokum drink can with condensation" loading="lazy" width="1280" height="1600"></span>
+        <span class="tx">
+          <span><span class="num">02 · BEVERAGE</span><h3>Kokum cooler</h3><p>Brushed aluminium, metallic paint and real-looking condensation.</p>
+          <span class="dots"><i style="--c:#52082a"></i><i style="--c:#e2531d"></i><i style="--c:#0f5c55"></i><i style="--c:#1b1b1d"></i></span></span>
+          <span class="go">View in 3D <b>↻</b></span>
+        </span>
+      </a>
+    </div>
+    <p style="margin-top:36px" class="reveal"><a class="btn accent" href="/renders/">See render pricing <span class="arr">→</span></a></p>
   </div>
 </section>
 
@@ -405,13 +413,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap m3d-grid">
     <div class="m3d-stage reveal">
       <span class="orbit"></span>
-      <model-viewer id="mv" src="models/kokum.glb" alt="Interactive 3D model of the kokum sparkling cooler can" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" camera-orbit="20deg 80deg 4.6m" min-camera-orbit="auto 40deg 4.6m" max-camera-orbit="auto 105deg 4.6m" camera-target="0m 0.56m 0m" field-of-view="24deg" touch-action="pan-y"></model-viewer>
-      <span class="hint">Drag to spin it ↻</span>
+      <model-viewer id="mv" src="models/kokum.glb" alt="Interactive 3D model of the kokum sparkling cooler can" auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" camera-orbit="20deg 80deg 4.6m" min-camera-orbit="auto 40deg 4.6m" max-camera-orbit="auto 105deg 4.6m" camera-target="0m 0.56m 0m" field-of-view="24deg"></model-viewer>
+      <span class="hint">Live 3D ↻</span>
     </div>
     <div class="m3d-copy reveal d1">
       <span class="eyebrow">Live 3D</span>
-      <h2 class="split">Go on, spin it.</h2>
-      <p>This is a real 3D model running in your browser, built the same way we'd build your product. One model gives you every angle, every colour and a 360° video, with no reshoots.</p>
+      <h2 class="split">Pick a colour.</h2>
+      <p>This can is a real 3D model running in your browser, built the same way we'd build your product. One model gives you every angle, every colour and a 360° video, with no reshoots.</p>
       <div class="swatches" id="sw">
         <button class="on" style="--c:#52082a" data-c="#52082a" aria-label="Plum"></button>
         <button style="--c:#e2531d" data-c="#e2531d" aria-label="Orange"></button>
@@ -515,7 +523,7 @@ const MOBILE=()=>matchMedia('(max-width:900px)').matches;
 
 // smooth scroll
 let lenis=null;
-addEventListener('load',()=>{ if(!RM && window.Lenis){ lenis=new Lenis({lerp:.09,anchors:true}); } });
+addEventListener('load',()=>{ if(!RM && window.Lenis){ lenis=new Lenis({lerp:.09,anchors:true}); window.lenis=lenis; } });
 
 // split headings into words
 document.querySelectorAll('.sec-head h2, .final h2, .hs-intro h2, h2.split').forEach(h=>{
@@ -545,37 +553,26 @@ if(FINE&&!RM){
   const cur=document.getElementById('cursor');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
   addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')},{passive:true});
   document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
-  document.querySelectorAll('a,button,model-viewer,.hs-card').forEach(el=>{
+  document.querySelectorAll('a,button,model-viewer').forEach(el=>{
     el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
   (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 }
 
 // scroll-driven: progress bar, hero 3D, pinned horizontal gallery
 const prog=document.getElementById('progress'),tilt=document.querySelector('.tilt');
-const hs=document.getElementById('work'),rail=document.getElementById('rail'),cnt=document.getElementById('hsCount');
-const cards=[...rail.querySelectorAll('.hs-card')];
+const wc=[...document.querySelectorAll('.wcard')];
 let mx=0,my=0;
 if(FINE&&!RM){document.querySelector('.hero').addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*8;my=(e.clientY/innerHeight-.5)*8})}
-function sizeHS(){ if(MOBILE()||RM){hs.style.height='';return}
-  const dist=rail.scrollWidth-innerWidth; hs.style.height=(dist+innerHeight)+'px'; }
 function frame(){
   const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   prog.style.transform=`scaleX(${h>0?st/h:0})`;
   if(!RM&&tilt){const p=Math.min(st/700,1);
     tilt.style.transform=`perspective(1200px) rotateX(${p*16-my}deg) rotateY(${mx-p*6}deg) scale(${1-p*.1}) translateY(${p*50}px)`;}
-  if(!MOBILE()&&!RM){
-    const top=hs.offsetTop,span=hs.offsetHeight-innerHeight,p=Math.min(Math.max((st-top)/span,0),1);
-    const dist=rail.scrollWidth-innerWidth;
-    rail.style.transform=`translateX(${-p*dist}px)`;
-    cards.forEach(c=>{const r=c.getBoundingClientRect();const off=(r.left+r.width/2-innerWidth/2)/innerWidth;c.style.setProperty('--px',(-off*60)+'px')});
-    const idx=Math.min(cards.length,Math.max(1,Math.round(p*(cards.length-1))+1));
-    cnt.innerHTML=`<b>${String(idx).padStart(2,'0')}</b> / ${String(cards.length).padStart(2,'0')}`;
-  }
+  if(!RM&&!MOBILE()){for(let i=0;i<wc.length-1;i++){const nt=wc[i+1].getBoundingClientRect().top,top=126;
+    const p=Math.min(Math.max(1-(nt-top)/(innerHeight-top),0),1);wc[i].style.transform=`scale(${1-p*.07})`;wc[i].style.filter=`brightness(${1-p*.45})`;}}
   requestAnimationFrame(frame);
 }
-addEventListener('load',()=>{sizeHS();});addEventListener('resize',sizeHS);
-document.querySelectorAll('.hs-card img').forEach(i=>i.addEventListener('load',sizeHS));
-sizeHS();requestAnimationFrame(frame);
+requestAnimationFrame(frame);
 
 // 3D model colour swatches
 const mv=document.getElementById('mv');

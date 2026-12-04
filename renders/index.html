@@ -9,6 +9,8 @@
 <meta property="og:title" content="Pacecraft Renders: 3D product images for D2C brands">
 <meta property="og:description" content="Amazon-ready packshots, hero shots and colour variants without a photoshoot.">
 <meta property="og:image" content="https://pacecraftweb.com/renders/img/serum_hero.jpg">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<script src="/js/viewer.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +29,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0
 .btn.accent{background:var(--accent);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .eyebrow{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-header{padding:40px 0 56px}
+header{padding:40px 0 24px}
 header h1{font-size:clamp(38px,6.5vw,80px);margin:16px 0 20px;max-width:16ch}
 header p{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:58ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -41,6 +43,13 @@ section > .wrap > p.sub{color:var(--ink-2);max-width:60ch;margin-bottom:32px}
 .pair figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,20,20,.72);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:999px}
 .wide figure{border-radius:var(--radius);overflow:hidden;margin-bottom:16px;position:relative}
 .wide figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,20,20,.72);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:999px}
+.prod{display:block;position:relative;border-radius:var(--radius);overflow:hidden;margin:0 auto 22px;max-width:760px;text-decoration:none;color:#fff;cursor:pointer}
+.prod img{width:100%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.prod:hover img{transform:scale(1.04)}
+.prod .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(20,20,20,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 12px 12px 18px;border-radius:18px;font-size:13.5px}
+.prod .cap b{display:block;font:700 19px "Space Grotesk",Inter,sans-serif}
+.prod .go{background:#f5f2ec;color:#141414;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+.prod:hover .go{background:var(--accent);color:#fff}
 .note{font-size:13.5px;color:var(--ink-2);margin-top:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -72,7 +81,6 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--ink-2);f
       <a class="btn accent" href="mailto:hello@pacecraftweb.com?subject=Product%20renders">Send us your product</a>
       <a class="btn ghost" href="#work">See samples</a>
     </div>
-    <div class="hero-img"><img src="img/can_hero.jpg" alt="3D render of a kokum sparkling cooler can with condensation droplets" width="1280" height="1600" style="max-height:720px;width:100%;object-fit:cover;object-position:center 40%"></div>
   </header>
 </div>
 
@@ -80,23 +88,17 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--ink-2);f
   <div class="wrap">
     <span class="eyebrow">Samples</span>
     <h2>One model, every image you need.</h2>
-    <p class="sub">Each product below is a single 3D model. From it we render a styled hero shot and a marketplace-ready white-background image, and can add more angles, colours or a short video at any time.</p>
+    <p class="sub">Each product below is a single 3D model. Tap one to see it turn in 3D and try its colours. From the same model we render styled hero shots, white-background images for Amazon and Flipkart, more angles and short videos.</p>
 
-    <div class="pair">
-      <figure><img src="img/serum_hero.jpg" alt="Hero render of an amber glass serum dropper bottle on a stone pedestal" loading="lazy" width="1280" height="1600"><figcaption>Hero shot · skincare</figcaption></figure>
-      <figure><img src="img/serum_white.jpg" alt="White-background packshot of the serum bottle" loading="lazy" width="1200" height="1200"><figcaption>White background · Amazon-ready</figcaption></figure>
-    </div>
-    <div class="pair">
-      <figure><img src="img/can_hero.jpg" alt="Hero render of a beverage can with water droplets" loading="lazy" width="1280" height="1600"><figcaption>Hero shot · beverage</figcaption></figure>
-      <figure><img src="img/can_white.jpg" alt="White-background packshot of the beverage can" loading="lazy" width="1200" height="1200"><figcaption>White background · Amazon-ready</figcaption></figure>
-    </div>
-    <div class="wide">
-      <figure><img src="img/buds_hero.jpg" alt="Hero render of a wireless earbuds charging case in white and graphite" loading="lazy" width="1600" height="1280"><figcaption>Hero shot · electronics, two colour variants</figcaption></figure>
-    </div>
-    <div class="pair" style="grid-template-columns:1fr">
-      <figure style="max-width:560px"><img src="img/buds_white.jpg" alt="White-background packshot of the earbud cases" loading="lazy" width="1200" height="1200"><figcaption>White background · colour variants</figcaption></figure>
-    </div>
-    <p class="note">These are concept products with made-up brand names, created by Pacecraft to show what we can do. Your renders are built from your real product.</p>
+    <a class="prod" href="#serum-3d" data-model="serum" aria-label="View the Solenne serum bottle in 3D">
+      <img src="img/serum_hero.jpg" alt="Hero render of an amber glass serum dropper bottle on a stone pedestal" loading="lazy" width="1280" height="1600">
+      <span class="cap"><span><b>Solenne serum</b>Skincare · 4 glass colours</span><span class="go">View in 3D ↻</span></span>
+    </a>
+    <a class="prod" href="#kokum-3d" data-model="kokum" aria-label="View the kokum can in 3D">
+      <img src="img/can_hero.jpg" alt="Hero render of a kokum drink can with water droplets" loading="lazy" width="1280" height="1600">
+      <span class="cap"><span><b>Kokum cooler</b>Beverage · 4 can colours</span><span class="go">View in 3D ↻</span></span>
+    </a>
+    <p class="note" style="text-align:center">These are concept products with made-up brand names, created by Pacecraft to show what we can do. Your renders are built from your real product.</p>
   </div>
 </section>
 
