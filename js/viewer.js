@@ -20,21 +20,21 @@ const css=`
 .pv.open{visibility:visible;pointer-events:auto}
 .pv-bg{position:absolute;inset:0;background:rgba(17,17,16,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .45s ease}
 .pv.open .pv-bg{opacity:1}
-.pv-box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#f5f2ec;color:#141414;border-radius:28px;display:grid;grid-template-columns:1.15fr .85fr;box-shadow:0 40px 120px rgba(0,0,0,.35);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pv-box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#f5f5f7;color:#1d1d1f;border-radius:28px;display:grid;grid-template-columns:1.15fr .85fr;box-shadow:0 40px 120px rgba(0,0,0,.35);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .pv.open .pv-box{opacity:1;transform:none}
-.pv-stage{min-height:560px;background:radial-gradient(circle at 50% 42%,#fffaf3 0%,#efe4d6 55%,#dfcfbb 100%);border-radius:28px 0 0 28px;position:relative}
+.pv-stage{min-height:560px;background:radial-gradient(circle at 50% 45%,#fff 0%,#ececf0 60%,#e2e2e7 100%);border-radius:28px 0 0 28px;position:relative}
 .pv-stage model-viewer{width:100%;height:100%;min-height:560px;--poster-color:transparent;--progress-bar-color:#e2531d;pointer-events:none}
 .pv-info{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
-.pv-info .k{font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e2531d}
-.pv-info h3{font:700 clamp(34px,4vw,52px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:12px 0 14px}
-.pv-info p{color:#4a4741;font-size:16px;line-height:1.6}
-.pv-info .lbl{margin-top:26px;font-size:13.5px;font-weight:600;color:#141414}
+.pv-info .k{font-weight:600;font-size:15px;letter-spacing:-.01em;color:#e2531d}
+.pv-info h3{font:700 clamp(34px,4vw,52px)/1.05 -apple-system,BlinkMacSystemFont,Inter,sans-serif;letter-spacing:-.02em;margin:12px 0 14px}
+.pv-info p{color:#6e6e73;font-size:16px;line-height:1.6}
+.pv-info .lbl{margin-top:26px;font-size:13.5px;font-weight:600;color:#1d1d1f}
 .pv-sw{display:flex;gap:12px;margin:12px 0 8px;flex-wrap:wrap}
-.pv-sw button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px #f5f2ec,0 0 0 4.5px rgba(0,0,0,.12);transition:transform .3s ease,box-shadow .3s}
+.pv-sw button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px #f5f5f7,0 0 0 4.5px rgba(0,0,0,.12);transition:transform .3s ease,box-shadow .3s}
 .pv-sw button:hover{transform:scale(1.1)}
-.pv-sw button.on{box-shadow:0 0 0 3px #f5f2ec,0 0 0 5px #141414}
-.pv-cn{font-size:14px;color:#4a4741;min-height:1.4em}
-.pv-x{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#141414;color:#f5f2ec;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s ease}
+.pv-sw button.on{box-shadow:0 0 0 3px #f5f5f7,0 0 0 5px #1d1d1f}
+.pv-cn{font-size:14px;color:#6e6e73;min-height:1.4em}
+.pv-x{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s ease}
 .pv-x:hover{transform:rotate(90deg)}
 .pv-note{margin-top:22px;font-size:13px;color:#7a756c}
 @media (max-width:820px){

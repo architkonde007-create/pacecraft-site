@@ -4,606 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pacecraft: Websites and 3D product renders</title>
-<meta name="description" content="Pacecraft builds fast, modern websites for local businesses and photoreal 3D product renders for brands. We make the first version free, so you see it before you pay.">
+<meta name="description" content="Pacecraft makes fast, modern websites for local businesses and photoreal 3D product renders for brands. The first version is free, so you see it before you pay.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Pacecraft: Websites and 3D product renders">
-<meta property="og:description" content="See it before you pay. Websites for local businesses, 3D renders for product brands.">
-<meta property="og:image" content="https://pacecraftweb.com/renders/img/serum_hero.jpg">
+<meta property="og:description" content="Made to be looked at. Websites for local businesses, photoreal 3D renders for product brands. See your first version free.">
+<meta property="og:image" content="https://pacecraftweb.com/work/stills/nauktis-close.jpg">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#f5f2ec; --paper-2:#ebe6dc; --ink:#141414; --ink-2:#55514a; --line:#dcd5c7;
-  --accent:#e2531d; --accent-2:#ff8a4c; --dark:#111110;
-  --radius:18px; --max:1180px; --ease:cubic-bezier(.2,.7,.1,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.04;letter-spacing:-.025em;font-weight:700}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
-.nav.scrolled{background:rgba(245,242,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
-.logo{font:700 21px "Space Grotesk";text-decoration:none;display:flex;gap:10px;align-items:center}
-.logo i{width:22px;height:22px;background:var(--accent);border-radius:6px;transform:skewX(-14deg);display:block;transition:transform .5s var(--ease)}
-.logo:hover i{transform:skewX(-14deg) rotate(180deg)}
-.links{display:flex;gap:28px;font-size:15px;font-weight:500}
-.links a{text-decoration:none;position:relative}
-.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
-.links a:hover::after{transform:scaleX(1);transform-origin:left}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;position:relative;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),translate .35s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .4s var(--ease);z-index:-1;border-radius:inherit}
-.btn:hover::before{transform:translateY(0)}
-.btn:hover{transform:translateY(-2px)}
-.btn .arr{transition:transform .3s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.btn.accent{background:var(--accent);color:#fff}
-.btn.accent::before{background:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.ghost:hover{color:#fff}
-
-/* hero */
-.hero{padding:44px 0 40px;position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
-.blob.a{width:420px;height:420px;background:#ffb38a;right:-80px;top:-60px}
-.blob.b{width:320px;height:320px;background:#f7d9a8;left:-120px;top:300px;animation-delay:-6s}
-@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(226,83,29,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(226,83,29,0)}100%{box-shadow:0 0 0 0 rgba(226,83,29,0)}}
-.hero h1{font-size:clamp(44px,6.2vw,80px);margin:16px 0 20px}
-.line{display:block;overflow:hidden;padding-bottom:.06em}
-.line > span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
-.line:nth-child(2) > span{animation-delay:.12s}
-.line:nth-child(3) > span{animation-delay:.24s}
-@keyframes rise{to{transform:none}}
-.rot{display:inline-grid;vertical-align:bottom;height:1.04em;overflow:hidden;color:var(--accent)}
-.rot b{grid-area:1/1;font-weight:700;transform:translateY(110%);opacity:0;transition:transform .7s var(--ease),opacity .7s}
-.rot b.on{transform:none;opacity:1}
-.rot b.out{transform:translateY(-110%);opacity:0}
-.hero p.lead{font-size:clamp(17px,1.9vw,20px);color:var(--ink-2);max-width:50ch;opacity:0;animation:fade .9s .45s forwards}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:fade .9s .6s forwards}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--ink-2);opacity:0;animation:fade .9s .75s forwards}
-.trust span{display:flex;align-items:center;gap:8px}
-.trust span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' stroke='%23f5f2ec' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-
-/* hero flip: website <-> render */
-.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
-.flip.r{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s .55s}
-.face.ren{transform:rotateY(180deg)}
-.flip.r .face.web{visibility:hidden}
-.rcard{position:absolute;right:0;top:10px;bottom:30px;width:92%;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff8ef 0%,#f1e2d0 50%,#dcc4a8 100%);box-shadow:0 40px 80px -30px rgba(20,20,20,.45),0 0 0 1px rgba(20,20,20,.06);transform:rotate(-1.5deg);animation:float 7s ease-in-out infinite}
-.rcard model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-height:0px;pointer-events:none}
-.rcard .orbit{position:absolute;inset:16% 14%;border:1.5px dashed rgba(226,83,29,.35);border-radius:50%;transform:rotateX(74deg);pointer-events:none;animation:spin 40s linear infinite}
-.rtag{position:absolute;left:16px;bottom:16px;background:rgba(17,17,16,.78);color:var(--paper);font-size:12.5px;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-.rtag b{color:#ffb38f;font-weight:600}
-.face.ren .chip.two{left:-6px;top:40px}
-.face.ren .chip.one{right:-14px;bottom:70px}
-/* device stage */
-.stage{position:relative;height:540px;opacity:0;animation:fade 1.1s .3s forwards}
-.tilt{position:absolute;inset:0;transition:transform .4s ease-out;transform-style:preserve-3d}
-.browser{position:absolute;right:0;top:10px;width:92%;background:#fff;border-radius:14px;box-shadow:0 40px 80px -30px rgba(20,20,20,.45),0 0 0 1px rgba(20,20,20,.06);overflow:hidden;transform:rotate(-1.5deg);animation:float 7s ease-in-out infinite}
-.browser .bar{height:34px;background:#f0ede7;display:flex;align-items:center;gap:6px;padding:0 12px}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d9d3c7}
-.browser .bar i:first-child{background:#ff6159}.browser .bar i:nth-child(2){background:#ffbd2e}.browser .bar i:nth-child(3){background:#28c941}
-.browser .url{margin-left:12px;flex:1;height:20px;border-radius:6px;background:#fff;font-size:11px;color:#8a857c;display:flex;align-items:center;padding:0 10px}
-.browser .screen{height:400px;overflow:hidden;background:#111}
-.browser .screen img{width:100%;animation:scrollsite 22s ease-in-out infinite}
-@keyframes scrollsite{0%,8%{transform:translateY(0)}45%,55%{transform:translateY(calc(-100% + 400px))}92%,100%{transform:translateY(0)}}
-.phone{position:absolute;left:0;bottom:0;width:176px;border-radius:30px;background:#111;padding:8px;box-shadow:0 40px 70px -25px rgba(20,20,20,.55);transform:rotate(4deg);animation:float 7s -3.5s ease-in-out infinite}
-.phone img{border-radius:23px}
-.chip{position:absolute;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px -18px rgba(20,20,20,.35);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;animation:float 6s ease-in-out infinite}
-.chip small{display:block;font-weight:500;color:var(--ink-2);font-size:12px}
-.chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#fff;font:700 15px "Space Grotesk"}
-.chip.one{right:-14px;bottom:70px;animation-delay:-2s}
-.chip.two{left:110px;top:-6px;animation-delay:-4s}
-@keyframes float{50%{translate:0 -12px}}
-
-
-/* sections */
-section{padding:110px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(34px,5vw,62px);max-width:16ch;margin-top:12px}
-.sec-head p{color:var(--ink-2);max-width:44ch;font-size:17px}
-.reveal{opacity:0;translate:0 36px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .5s var(--ease)}
-.reveal.in{opacity:1;translate:0 0}
-.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
-
-/* services */
-.services{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.svc{position:relative;border-radius:26px;overflow:hidden;min-height:520px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;isolation:isolate}
-.svc.web{background:var(--dark);color:var(--paper)}
-.svc.ren{background:#e9d9c9}
-.svc h3{font-size:clamp(30px,3.6vw,46px)}
-.svc p{max-width:36ch;margin-top:12px;opacity:.85}
-.svc .tag{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.svc .media{position:absolute;z-index:-1;transition:transform 1s var(--ease)}
-.svc.web .media{right:-40px;bottom:-30px;width:70%;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-6deg)}
-.svc.web:hover .media{transform:rotate(-3deg) translateY(-12px) scale(1.03)}
-.svc.ren .media{right:-30px;bottom:-60px;width:58%;transform:rotate(5deg)}
-.svc.ren:hover .media{transform:rotate(1deg) translateY(-14px) scale(1.04)}
-.svc .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-top:24px}
-.svc .go b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;transition:transform .4s var(--ease)}
-.svc:hover .go b{transform:rotate(-45deg)}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
-.step:hover{box-shadow:0 24px 50px -28px rgba(20,20,20,.35)}
-.step .n{font:700 64px "Space Grotesk";color:transparent;-webkit-text-stroke:1.5px var(--accent);line-height:1}
-.step h3{font-size:24px;margin:18px 0 8px}
-.step p{color:var(--ink-2)}
-.step .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);width:0;transition:width 1.2s var(--ease)}
-.step.in .bar{width:100%}
-
-/* renders strip */
-.dark{background:var(--dark);color:var(--paper)}
-.dark .sec-head p{color:#b9b3a8}
-.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
-.shot{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/5;background:#222}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.shot:hover img{transform:scale(1.06)}
-.shot figcaption{position:absolute;left:14px;bottom:14px;background:rgba(17,17,16,.7);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:13px}
-.shot.tall{grid-row:span 2;aspect-ratio:auto}
-.note{font-size:13.5px;color:#a7a196;margin-top:18px}
-
-/* pricing */
-.toggle{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:5px;position:relative;margin-bottom:36px}
-.toggle button{border:0;background:none;font:600 15px Inter;padding:11px 22px;border-radius:999px;cursor:pointer;position:relative;z-index:1;color:var(--ink-2);transition:color .3s}
-.toggle button.on{color:var(--paper)}
-.toggle .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
-.plans{display:none;grid-template-columns:repeat(3,1fr);gap:20px}
-.plans.on{display:grid;animation:fade .6s var(--ease)}
-.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
-.plan:hover{box-shadow:0 30px 60px -32px rgba(20,20,20,.4)}
-.plan.feat{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.plan .badge{align-self:flex-start;font:600 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;padding:5px 10px;border-radius:999px;margin-bottom:14px}
-.plan h3{font-size:24px}
-.plan .price{font:700 46px "Space Grotesk";letter-spacing:-.03em;margin:14px 0 2px}
-.plan .per{font-size:14px;opacity:.7}
-.plan ul{list-style:none;margin:22px 0 26px;flex:1}
-.plan li{padding:9px 0 9px 26px;border-top:1px solid rgba(127,120,108,.22);font-size:15px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.plan .btn{justify-content:center}
-.plan.feat .btn{background:var(--accent)}
-.plan.feat .btn::before{background:var(--paper)}
-.plan.feat .btn:hover{color:var(--ink)}
-.fine{color:var(--ink-2);font-size:14.5px;margin-top:22px}
-
-/* faq */
-.faq{max-width:820px}
-details{border-top:1px solid var(--line);padding:6px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:600 19px "Space Grotesk"}
-summary::-webkit-details-marker{display:none}
-summary .pm{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--ink);position:relative;transition:transform .4s var(--ease),background .3s}
-summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
-details[open] summary .pm{transform:rotate(180deg);background:var(--ink);color:var(--paper)}
-details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0)}
-details .ans{color:var(--ink-2);padding:0 50px 20px 0;animation:fade .45s var(--ease)}
-
-/* cta */
-.final{background:var(--accent);color:#fff;border-radius:32px;padding:clamp(40px,7vw,90px);position:relative;overflow:hidden;text-align:center}
-.final h2{font-size:clamp(38px,6.5vw,84px);max-width:14ch;margin:0 auto 20px}
-.final p{max-width:52ch;margin:0 auto 32px;opacity:.92;font-size:18px}
-.final .btn{background:#fff;color:var(--ink)}
-.final .btn::before{background:var(--ink)}
-.final .btn:hover{color:#fff}
-.final .ring{position:absolute;border:2px solid rgba(255,255,255,.25);border-radius:50%;animation:spin 30s linear infinite}
-.final .ring.r1{width:520px;height:520px;left:-180px;top:-200px;border-style:dashed}
-.final .ring.r2{width:380px;height:380px;right:-120px;bottom:-160px;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-footer{padding:46px 0 60px;color:var(--ink-2);font-size:14.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-@media (max-width:900px){
-  .links{display:none}
-  .nav .btn{padding:11px 16px;font-size:14px}
-  .nav .btn .arr{display:none}
-  .hero-grid{grid-template-columns:1fr;gap:20px}
-  .stage{height:430px;margin-top:10px}
-  .browser{width:94%}.browser .screen{height:300px}
-  @keyframes scrollsite{0%,8%{transform:translateY(0)}45%,55%{transform:translateY(calc(-100% + 300px))}92%,100%{transform:translateY(0)}}
-  .phone{width:128px;border-radius:24px;padding:6px}.phone img{border-radius:19px}
-  .chip.two{left:auto;right:0;top:-10px}
-  .chip.one{right:0;bottom:20px}
-  .rcard{width:100%;bottom:40px}
-  .face.ren .chip.two{left:0;top:-22px;right:auto}
-  .face.ren .chip.one{right:0;bottom:-22px}
-  .services,.steps,.plans.on{grid-template-columns:1fr}
-  .svc{min-height:600px}
-  .svc.web .media{right:-20px;bottom:-60px}
-  .svc.ren .media{width:62%;bottom:-80px}
-  .gallery{grid-template-columns:1fr 1fr}
-  .shot.tall{grid-column:span 2;grid-row:auto;aspect-ratio:4/5}
-  section{padding:80px 0}
-  .shot figcaption{font-size:11px;padding:4px 9px;left:8px;bottom:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .line > span,.hero p.lead,.hero .cta,.trust,.stage{transform:none;opacity:1}
-  .reveal{opacity:1;translate:none}
-}
-
-/* ---------- v3: UX motion layer ---------- */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:100}
-.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:200;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s;opacity:0;mix-blend-mode:difference;border-color:#fff}
-.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:#fff}
-.cursor.on{opacity:1}
-.tiltable{transform-style:preserve-3d}
-.tiltable::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
-.tiltable:hover::after{opacity:1}
-.plan{position:relative}
-.svc{transition:transform .5s var(--ease)}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.w > span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms)}
-.in .w > span{transform:none}
-
-/* stacked work cards */
-.work{padding:120px 0 140px}
-.work .sec-head p{color:#b9b3a8}
-.stack{display:grid;gap:28px;margin-top:56px}
-.wcard{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(78vh,680px);border-radius:30px;overflow:hidden;background:#1d1c1a;border:1px solid #2c2a27;cursor:pointer;text-align:left;color:var(--paper);font:inherit;padding:0;width:100%;transform-origin:50% 0;transition:transform .6s var(--ease)}
-.wcard + .wcard{top:126px}
-.wcard.reveal{transition:opacity .9s var(--ease),translate .9s var(--ease)}
-.wcard{text-decoration:none}
-.wcard .ph{position:relative;overflow:hidden}
-.wcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.wcard:hover .ph img{transform:scale(1.05)}
-.wcard .tx{padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.wcard .num{font:600 14px "Space Grotesk";color:#8f897e;letter-spacing:.08em}
-.wcard h3{font-size:clamp(40px,5vw,72px);margin:14px 0 14px}
-.wcard p{color:#b9b3a8;font-size:17px;max-width:38ch}
-.wcard .dots{display:flex;gap:8px;margin-top:22px}
-.wcard .dots i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #1d1c1a,0 0 0 3px #3a3733}
-.wcard .go{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;transition:background .3s,color .3s}
-.wcard:hover .go{background:var(--accent);color:#fff}
-.wcard .go b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;animation:spin 6s linear infinite}
-
-/* live 3D model */
-.m3d-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.m3d-stage{height:600px;border-radius:30px;background:radial-gradient(circle at 50% 42%,#fffaf3 0%,#efe4d6 55%,#dfcfbb 100%);position:relative;overflow:hidden}
-.m3d-stage model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:var(--accent)}
-.m3d-stage .hint{position:absolute;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;pointer-events:none;animation:nudge 2.4s ease-in-out infinite}
-@keyframes nudge{50%{translate:-46% 0}}
-.m3d-stage .orbit{position:absolute;inset:12% 18%;border:1.5px dashed rgba(226,83,29,.35);border-radius:50%;transform:rotateX(72deg);pointer-events:none;animation:spin 40s linear infinite}
-.m3d-copy h2{font-size:clamp(38px,5vw,66px);margin:14px 0 18px}
-.m3d-copy p{color:var(--ink-2);font-size:17px;max-width:44ch}
-.swatches{display:flex;gap:12px;margin:28px 0 12px}
-.swatches button{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px transparent;transition:transform .3s var(--ease),box-shadow .3s}
-.swatches button:hover{transform:scale(1.12)}
-.swatches button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
-
-@media (max-width:900px){
-  .work{padding:80px 0 90px}
-  .stack{margin-top:36px;gap:18px}
-  .wcard,.wcard + .wcard{position:relative;top:auto;grid-template-columns:1fr;min-height:0}
-  .wcard .ph{aspect-ratio:4/4.2}
-  .wcard .tx{padding:26px 22px 28px;gap:20px}
-  .m3d-grid{grid-template-columns:1fr;gap:28px}
-  .m3d-stage{height:440px}
-  .cursor{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .w > span{transform:none}
-  .wcard,.wcard + .wcard{position:relative;top:auto}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="work/watch/000.webp">
+<link rel="stylesheet" href="css/pc.css?v=4e">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-<script src="/js/viewer.js" defer></script>
 </head>
 <body>
-<div class="progress" id="progress"></div><div class="cursor" id="cursor"></div>
+<div class="progress"></div>
+<nav class="gnav" aria-label="Main"><div class="in">
+  <a class="logo" href="/"><i></i>Pacecraft</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#websites">Websites</a></li>
+    <li><a href="/renders/">Renders</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="pill sm" href="#contact">Free preview</a>
+</div></nav>
 
-<nav class="nav" id="nav">
+<main>
+<!-- HERO -->
+<section class="hero full" data-theme="light">
   <div class="wrap">
-    <a class="logo" href="/"><i></i>Pacecraft</a>
-    <div class="links">
-      <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="/renders/">Renders</a>
-      <a href="#pricing">Pricing</a>
+    <h1 class="h-hero"><span class="line"><span>Made to be</span></span><span class="line"><span><span class="accent">looked at.</span></span></span></h1>
+    <p class="lead sub fade">Websites for local businesses and photoreal 3D renders for product brands. Designed with care, delivered in days, and <b>your first version is free.</b></p>
+    <div class="cta-row fade">
+      <a class="pill" href="#contact">Get a free preview</a>
+      <a class="link" href="#work">See the work</a>
     </div>
-    <a class="btn" href="#contact">Free preview <span class="arr">→</span></a>
   </div>
-</nav>
+  <span class="scroll-hint" aria-hidden="true"></span>
+</section>
 
-<header class="hero">
-  <div class="blob a"></div><div class="blob b"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Websites · 3D renders</span>
-      <h1>
-        <span class="line"><span>We make</span></span>
-        <span class="line"><span><span class="rot" id="rot"><b class="on">websites</b><b>3D renders</b></span></span></span>
-        <span class="line"><span>people say yes to.</span></span>
-      </h1>
-      <p class="lead">Fast, modern websites for local businesses and photoreal product renders for brands. We make the first version free, so you see exactly what you're getting before you pay a rupee.</p>
-      <div class="cta">
-        <a class="btn accent" href="#contact">Get a free preview <span class="arr">→</span></a>
-        <a class="btn ghost" href="#services">See our work</a>
-      </div>
-      <div class="trust"><span>Preview first, pay later</span><span>Live in 7 days</span><span>You own everything</span></div>
-    </div>
-    <div class="stage" aria-hidden="true"><div class="tilt"><div class="flip" id="flip">
-      <div class="face web">
-        <div class="browser">
-          <div class="bar"><i></i><i></i><i></i><div class="url">northline-strength.in</div></div>
-          <div class="screen"><img src="img/demo_scroll.jpg" alt="" width="899" height="2950"></div>
-        </div>
-        <div class="phone"><img src="img/demo_mobile.jpg" alt="" width="390" height="844"></div>
-        <div class="chip two"><span class="ic">✓</span><div>New enquiry<small>from your website</small></div></div>
-        <div class="chip one"><span class="ic">7</span><div>Days to launch<small>from approved preview</small></div></div>
-      </div>
-      <div class="face ren">
-        <div class="rcard">
-          <span class="orbit"></span>
-          <model-viewer id="heroMv" src="models/serum.glb" alt="" loading="eager" auto-rotate auto-rotate-delay="0" rotation-per-second="40deg" interaction-prompt="none" disable-tap shadow-intensity="1.2" shadow-softness="0.9" exposure="1.05" environment-image="neutral" camera-orbit="15deg 80deg 2.8m" min-camera-orbit="auto auto 2.8m" max-camera-orbit="auto auto 2.8m" camera-target="0m 0.47m 0m" field-of-view="24deg"></model-viewer>
-          <span class="rtag">Solenne serum · <b id="heroGlass">Amber</b> glass</span>
-        </div>
-        <div class="chip two"><span class="ic">3D</span><div>Rendered, not photographed<small>no studio, no shoot</small></div></div>
-        <div class="chip one"><span class="ic">4</span><div>Colours, one model<small>every variant in a day</small></div></div>
-      </div>
-    </div></div></div>
+<!-- WATCH: scroll-scrubbed turntable -->
+<section class="scrub" id="work" data-theme="light" data-card data-seq="work/watch" data-count="72" data-scale=".86" data-dx=".17" style="--len:320vh;--seq-bg:#f5f5f7">
+  <div class="stick">
+    <canvas aria-label="The Nauktis skeleton watch, its movement visible through the dial, turning as you scroll" role="img"></canvas>
+    <div class="cap left" data-in=".02" data-out=".32"><span class="eyebrow">Nauktis · skeleton watch concept</span><h2 class="h1">Every edge, rendered.</h2></div>
+    <div class="cap left" data-in=".38" data-out=".64"><h2 class="h1">The movement, on show.</h2><p class="lead">A skeleton dial lets you see straight through to the gears. So we modelled every one of them.</p></div>
+    <div class="cap left" data-in=".7" data-out="2"><h2 class="h1">No photoshoot. No retouching.</h2><p class="lead">Modelled, lit and rendered in our studio.</p></div>
+    <span class="tag">Concept product designed and rendered by Pacecraft</span>
   </div>
+</section>
 
-</header>
+<!-- MOVEMENT -->
+<section class="scrub" data-theme="dark" data-card data-seq="work/movement" data-count="72" data-scale=".86" data-dx="-.17" style="--len:300vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:#86868b">
+  <div class="stick">
+    <canvas aria-label="The Nauktis skeleton movement turning as you scroll" role="img"></canvas>
+    <div class="cap right" data-in=".02" data-out=".46"><span class="eyebrow">Look inside</span><h2 class="h1">Built for the close-up.</h2><p class="lead">Every gear, bridge, jewel and screw is modelled on its own, so the detail holds up at any size, from a phone screen to a billboard.</p></div>
+    <div class="cap right" data-in=".54" data-out="2"><h2 class="h1">If you can design it, we can show it.</h2></div>
+  </div>
+</section>
 
-<section id="services">
+<!-- STATEMENT -->
+<section class="pad" data-theme="dark">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">What we do</span><h2>Two things, done properly.</h2></div>
-      <p>Clinics, studios, salons and bakeries get a website that brings in enquiries. Product brands get images that sell, without a photoshoot.</p>
+    <p class="lightup">Your product deserves better than a phone photo on a kitchen table. We build it in 3D, so one model gives you <em>every angle, every colour and every close-up</em> you will ever need.</p>
+  </div>
+</section>
+
+<!-- SKATEBOARD -->
+<section class="scrub" data-theme="light" data-card data-seq="work/skate" data-count="72" data-scale=".86" data-dx=".17" style="--len:300vh;--seq-bg:#f5f5f7">
+  <div class="stick">
+    <canvas aria-label="A concept electric skateboard turning as you scroll" role="img"></canvas>
+    <div class="cap left" data-in=".02" data-out=".46"><span class="eyebrow">Concept e-skateboard</span><h2 class="h1">Every part, accounted for.</h2></div>
+    <div class="cap left" data-in=".54" data-out="2"><h2 class="h2">Show how it works.</h2><p class="lead">Motors, trucks, wheels and deck, modelled to explain what makes your product different, not just how it looks.</p></div>
+  </div>
+</section>
+
+<!-- GYROSONIC -->
+<section class="scrub" data-theme="dark" data-card data-seq="work/gyro" data-count="72" data-scale=".88" data-dx="-.17" style="--len:300vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:#86868b">
+  <div class="stick">
+    <canvas aria-label="The Gyrosonic concept speaker, pulling back from a close-up as you scroll" role="img"></canvas>
+    <div class="cap right" data-in=".02" data-out=".4"><span class="eyebrow">Gyrosonic · concept speaker</span><h2 class="h1">Close enough to touch.</h2></div>
+    <div class="cap right" data-in=".5" data-out="2"><h2 class="h1">Then the whole story.</h2><p class="lead">Cinematic camera moves for launch films, reels and product pages.</p></div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET (renders) -->
+<section class="pad" data-theme="light">
+  <div class="wrap-wide">
+    <div class="sec-intro rv">
+      <span class="eyebrow">3D product renders</span>
+      <h2 class="h1">One model.<br>Every image you need.</h2>
+      <p class="lead">Send us your product or your CAD files. We build it once and render whatever your launch needs.</p>
     </div>
-    <div class="services">
-      <a class="svc web reveal" href="#how">
-        <div><span class="tag">For local businesses</span><h3>Websites</h3><p>A fast, good-looking site that shows your best reviews, answers the usual questions and turns visitors into WhatsApp messages and calls.</p></div>
-        <span class="go"><b>↗</b>From ₹7,999</span>
-        <img class="media" src="img/demo_mobile.jpg" alt="" loading="lazy" width="390" height="844" style="width:42%">
+    <div class="tiles">
+      <a class="tile full fade-bot rv" href="/renders/" style="min-height:min(72vw,640px)">
+        <div class="media"><img src="work/stills/nauktis-close.jpg" alt="Close-up render of the Nauktis watch's skeleton dial and red hand" loading="lazy" width="1800" height="1800" style="object-position:50% 40%"></div>
+        <div class="tx bottom"><h3 class="h3">Close-ups no camera can get.</h3><p>Macro detail with perfect focus, every time.</p></div>
       </a>
-      <a class="svc ren reveal d1" href="/renders/">
-        <div><span class="tag">For product brands</span><h3>3D renders</h3><p>Photoreal product images: white-background shots for Amazon and Flipkart, styled hero shots for ads, and every colour variant from one model.</p></div>
-        <span class="go"><b>↗</b>From ₹4,999</span>
-        <img class="media" src="renders/img/serum_hero.jpg" alt="" loading="lazy" width="1280" height="1600">
-      </a>
+      <div class="tile fade-bot rv">
+        <div class="media"><img src="work/stills/gyro-cover.jpg" alt="Moody cover render of the Gyrosonic speaker" loading="lazy" width="1440" height="1800"></div>
+        <div class="tx bottom"><h3 class="h3">Cover shots.</h3><p>For packaging, ads and your homepage.</p></div>
+      </div>
+      <div class="tile fade-bot rv" style="--d:1">
+        <div class="media"><img src="work/stills/nauktis-back.jpg" alt="Render of the back of the Nauktis watch on a dark backdrop" loading="lazy" width="1800" height="1800"></div>
+        <div class="tx bottom"><h3 class="h3">Every side.</h3><p>Backs, bases and the angles you can't shoot.</p></div>
+      </div>
+      <div class="tile fade-bot rv">
+        <div class="media"><img src="work/stills/skate.jpg" alt="Technical render of the underside of a concept electric skateboard" loading="lazy" width="1800" height="1800"></div>
+        <div class="tx bottom"><h3 class="h3">Technical views.</h3><p>Show the engineering your customers are paying for.</p></div>
+      </div>
+      <div class="tile mvtile rv" style="--d:1">
+        <div class="media" style="background:radial-gradient(circle at 50% 45%,#fff 0%,#ececf0 60%,#e2e2e7 100%)">
+          <model-viewer id="tileMv" src="models/kokum.glb" alt="Interactive 3D model of a drink can, turning slowly" loading="lazy" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" disable-tap shadow-intensity="1.1" shadow-softness="1" exposure="1.05" environment-image="neutral" camera-orbit="20deg 78deg 6.4m" min-camera-orbit="auto auto 6.4m" max-camera-orbit="auto auto 6.4m" camera-target="0m 0.75m 0m" field-of-view="24deg"></model-viewer>
+        </div>
+        <div class="tx bottom"><h3 class="h3">Live 3D and colour variants.</h3><p>One model, any colour, right in the browser.</p>
+          <div class="swatch-row" data-swatches="tileMv" data-mat="paint">
+            <button class="on" style="--c:#52082a" data-c="#52082a" aria-label="Plum"></button>
+            <button style="--c:#e2531d" data-c="#e2531d" aria-label="Orange"></button>
+            <button style="--c:#0f5c55" data-c="#0f5c55" aria-label="Teal"></button>
+            <button style="--c:#1b1b1d" data-c="#1b1b1d" aria-label="Black"></button>
+          </div></div>
+      </div>
+      <div class="tile third rv"><div class="tx"><p>Delivered in</p></div><div class="num">4–5<small> days</small></div></div>
+      <div class="tile third rv" style="--d:1"><div class="tx"><p>Renders from</p></div><div class="num">₹4,999</div></div>
+      <div class="tile third rv" style="--d:2"><div class="tx"><p>Photoshoots needed</p></div><div class="num">0</div></div>
+    </div>
+    <p class="center rv" style="margin-top:40px"><a class="link" href="/renders/">See all renders and pricing</a></p>
+  </div>
+</section>
+
+<!-- WEBSITES -->
+<section class="pad" id="websites" data-theme="dark">
+  <div class="wrap-wide">
+    <div class="sec-intro rv">
+      <span class="eyebrow">Websites</span>
+      <h2 class="h1">Websites that work<br>as hard as you do.</h2>
+      <p class="lead">Fast, phone-first sites for clinics, studios, salons and shops. Your reviews, prices, timings and a WhatsApp button, live on your own domain in about a week.</p>
+    </div>
+    <div class="devices rv">
+      <div class="laptop"><div class="lid"><div class="screen"><img src="img/demo_scroll.jpg" alt="A sample gym website scrolling on a laptop" width="899" height="2950"></div></div><div class="base"></div></div>
+      <div class="phone" data-par="-60"><div class="screen"><img src="img/demo_mobile.jpg" alt="The same website on a phone" width="390" height="844"></div></div>
+    </div>
+    <p class="center small rv" style="margin-top:28px">Sample site for a fictional gym. <a class="link" href="/demo/" style="font-size:14px">Open it</a></p>
+    <div class="feats">
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><h4>First version free</h4><p>We build it before you pay a rupee. If it isn't right, say no thanks.</p></div>
+      <div class="feat rv" style="--d:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>Live in about a week</h4><p>From approved preview to your own domain, with two rounds of changes.</p></div>
+      <div class="feat rv" style="--d:2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h4>Built for phones</h4><p>Most of your customers find you on a phone. Your site is designed for that first.</p></div>
+      <div class="feat rv" style="--d:3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h4>Found on Google</h4><p>Google Search and Maps setup, so people looking for you actually land on you.</p></div>
     </div>
   </div>
 </section>
 
-<section id="how" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">How it works</span><h2>You see it before you pay.</h2></div>
-      <p>No long calls or proposals. We build a first version from what's already public about you, then shape it with you.</p>
-    </div>
+<!-- HOW -->
+<section class="pad" id="how" data-theme="light">
+  <div class="wrap-wide">
+    <div class="sec-intro rv"><span class="eyebrow">How it works</span><h2 class="h1">See it first.<br>Then decide.</h2></div>
     <div class="steps">
-      <div class="step reveal"><div class="n">01</div><h3>We build a preview</h3><p>From your Google reviews, Instagram and photos (or your product photos), we make a first version. Free.</p><span class="bar"></span></div>
-      <div class="step reveal d1"><div class="n">02</div><h3>You make it yours</h3><p>Colours, photos, sections, wording: we personalise everything to your taste. Two rounds of changes included.</p><span class="bar"></span></div>
-      <div class="step reveal d2"><div class="n">03</div><h3>We launch it</h3><p>Your own domain, Google setup, WhatsApp and call buttons, or final render files in every size. Live within a week.</p><span class="bar"></span></div>
+      <div class="step rv"><span class="n">01</span><h3>Send us a link.</h3><p>Your Google listing, Instagram or website. For renders, a few phone photos of your product or its CAD files.</p></div>
+      <div class="step rv" style="--d:1"><span class="n">02</span><h3>See it, free.</h3><p>We make a first version within 48 hours and personalise everything to your taste. Two rounds of changes included.</p></div>
+      <div class="step rv" style="--d:2"><span class="n">03</span><h3>We launch it.</h3><p>Your own domain, Google setup, WhatsApp and call buttons, or final render files in every size you need.</p></div>
     </div>
   </div>
 </section>
 
-<section class="work dark" id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Renders</span><h2>No studio. No photoshoot.</h2></div>
-      <p>Every image here is a 3D model rendered in our studio. They're concept products with made-up brands. Tap one to see it in 3D and try its colours.</p>
-    </div>
-    <div class="stack">
-      <a class="wcard reveal" href="#serum-3d" data-model="serum" aria-label="View the Solenne serum bottle in 3D">
-        <span class="ph"><img src="renders/img/serum_hero.jpg" alt="3D render of an amber serum dropper bottle on a stone pedestal" loading="lazy" width="1280" height="1600"></span>
-        <span class="tx">
-          <span><span class="num">01 · SKINCARE</span><h3>Solenne serum</h3><p>Tinted glass, a gold collar and a wrapped label, lit like a studio shoot.</p>
-          <span class="dots"><i style="--c:#9a4a12"></i><i style="--c:#1f3f99"></i><i style="--c:#2c6141"></i><i style="--c:#f2f2f2"></i></span></span>
-          <span class="go">View in 3D <b>↻</b></span>
-        </span>
-      </a>
-      <a class="wcard reveal" href="#kokum-3d" data-model="kokum" aria-label="View the kokum can in 3D">
-        <span class="ph"><img src="renders/img/can_hero.jpg" alt="3D render of a kokum drink can with condensation" loading="lazy" width="1280" height="1600"></span>
-        <span class="tx">
-          <span><span class="num">02 · BEVERAGE</span><h3>Kokum cooler</h3><p>Brushed aluminium, metallic paint and real-looking condensation.</p>
-          <span class="dots"><i style="--c:#52082a"></i><i style="--c:#e2531d"></i><i style="--c:#0f5c55"></i><i style="--c:#1b1b1d"></i></span></span>
-          <span class="go">View in 3D <b>↻</b></span>
-        </span>
-      </a>
-    </div>
-    <p style="margin-top:36px" class="reveal"><a class="btn accent" href="/renders/">See render pricing <span class="arr">→</span></a></p>
-  </div>
-</section>
-
-<section id="model">
-  <div class="wrap m3d-grid">
-    <div class="m3d-stage reveal">
-      <span class="orbit"></span>
-      <model-viewer id="mv" src="models/kokum.glb" alt="Interactive 3D model of the kokum sparkling cooler can" auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" camera-orbit="20deg 80deg 4.6m" min-camera-orbit="auto 40deg 4.6m" max-camera-orbit="auto 105deg 4.6m" camera-target="0m 0.56m 0m" field-of-view="24deg"></model-viewer>
-      <span class="hint">Live 3D ↻</span>
-    </div>
-    <div class="m3d-copy reveal d1">
-      <span class="eyebrow">Live 3D</span>
-      <h2 class="split">Pick a colour.</h2>
-      <p>This can is a real 3D model running in your browser, built the same way we'd build your product. One model gives you every angle, every colour and a 360° video, with no reshoots.</p>
-      <div class="swatches" id="sw">
-        <button class="on" style="--c:#52082a" data-c="#52082a" aria-label="Plum"></button>
-        <button style="--c:#e2531d" data-c="#e2531d" aria-label="Orange"></button>
-        <button style="--c:#0f5c55" data-c="#0f5c55" aria-label="Teal"></button>
-        <button style="--c:#1b1b1d" data-c="#1b1b1d" aria-label="Black"></button>
-      </div>
-      <p class="fine">Tap a colour. That's how colour variants work: no new photoshoot.</p>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Pricing</span><h2>Fixed prices. No surprises.</h2></div>
-      <p>You only pay once you've seen the preview and want to go ahead: half to start, half at delivery.</p>
-    </div>
-    <div class="toggle reveal" role="tablist">
-      <span class="pill" id="pill"></span>
-      <button class="on" data-t="web" role="tab" aria-selected="true">Websites</button>
-      <button data-t="ren" role="tab" aria-selected="false">3D renders</button>
-    </div>
-    <div class="plans on" id="web">
-      <div class="plan"><h3>Starter</h3><div class="price">₹7,999</div><div class="per">one-time</div>
+<!-- PRICING -->
+<section class="pad" id="pricing" data-theme="light" style="padding-top:0">
+  <div class="wrap-wide center">
+    <div class="sec-intro rv"><span class="eyebrow">Pricing</span><h2 class="h1">Fixed prices.<br>No surprises.</h2><p class="lead">You only pay once you've seen the preview and want to go ahead: half to start, half at delivery.</p></div>
+    <div class="seg rv" role="tablist"><span class="knob"></span><button class="on" data-t="p-web" role="tab" aria-selected="true">Websites</button><button data-t="p-ren" role="tab" aria-selected="false">3D renders</button></div>
+    <div class="plans on" id="p-web">
+      <div class="plan"><span class="badge"></span><h3>Starter</h3><div class="price">₹7,999</div><div class="per">one-time</div>
         <ul><li>One beautiful scrolling page</li><li>Reviews, services, timings, map</li><li>WhatsApp and call buttons</li><li>Your domain connected</li></ul>
-        <a class="btn ghost" href="#contact">Get a free preview</a></div>
-      <div class="plan feat"><span class="badge">Most popular</span><h3>Launch</h3><div class="price">₹14,999</div><div class="per">one-time</div>
+        <a class="pill ghost" href="#contact">Get a free preview</a></div>
+      <div class="plan feat-p"><span class="badge">Most popular</span><h3>Launch</h3><div class="price">₹14,999</div><div class="per">one-time</div>
         <ul><li>Multi-section site, written for you</li><li>Photo gallery, pricing, team</li><li>Enquiry form to your inbox</li><li>Google Search setup</li><li>2 rounds of changes</li></ul>
-        <a class="btn" href="#contact">Get a free preview</a></div>
-      <div class="plan"><h3>Care</h3><div class="price">₹799</div><div class="per">per month, optional</div>
+        <a class="pill" href="#contact">Get a free preview</a></div>
+      <div class="plan"><span class="badge"></span><h3>Care</h3><div class="price">₹799</div><div class="per">per month, optional</div>
         <ul><li>Hosting and security included</li><li>Unlimited small updates</li><li>New prices, timings, offers</li><li>Cancel anytime</li></ul>
-        <a class="btn ghost" href="#contact">Ask about Care</a></div>
+        <a class="pill ghost" href="#contact">Ask about Care</a></div>
     </div>
-    <div class="plans" id="ren">
-      <div class="plan"><h3>Listing</h3><div class="price">₹4,999</div><div class="per">per product</div>
+    <div class="plans" id="p-ren">
+      <div class="plan"><span class="badge"></span><h3>Listing</h3><div class="price">₹4,999</div><div class="per">per product</div>
         <ul><li>3D model of your product</li><li>4 white-background angles</li><li>Amazon and Flipkart sizes</li><li>Delivered in 4–5 days</li></ul>
-        <a class="btn ghost" href="#contact">Get a free sample</a></div>
-      <div class="plan feat"><span class="badge">For launches</span><h3>Launch</h3><div class="price">₹9,999</div><div class="per">per product</div>
+        <a class="pill ghost" href="#contact">Get a free sample</a></div>
+      <div class="plan feat-p"><span class="badge">For launches</span><h3>Launch</h3><div class="price">₹9,999</div><div class="per">per product</div>
         <ul><li>Everything in Listing</li><li>2 styled hero scenes</li><li>Up to 3 colour variants</li><li>Social crops: 1:1, 4:5, 9:16</li></ul>
-        <a class="btn" href="#contact">Get a free sample</a></div>
-      <div class="plan"><h3>Motion</h3><div class="price">+₹5,999</div><div class="per">add-on</div>
+        <a class="pill" href="#contact">Get a free sample</a></div>
+      <div class="plan"><span class="badge"></span><h3>Motion</h3><div class="price">+₹5,999</div><div class="per">add-on</div>
         <ul><li>10-second 360° turntable</li><li>For reels, ads and product pages</li><li>Loopable MP4</li><li>Delivered with your stills</li></ul>
-        <a class="btn ghost" href="#contact">Ask about Motion</a></div>
+        <a class="pill ghost" href="#contact">Ask about Motion</a></div>
     </div>
-    <p class="fine reveal">Prices in Indian rupees. GST extra if applicable.</p>
+    <p class="small rv" style="margin-top:28px">Prices in Indian rupees. GST extra if applicable.</p>
   </div>
 </section>
 
-<section style="padding-top:20px">
+<!-- FAQ -->
+<section class="pad" id="faq" data-theme="light" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal"><div><span class="eyebrow">Questions</span><h2>Good to know.</h2></div></div>
-    <div class="faq reveal">
-      <details><summary>Is the preview really free?<span class="pm"></span></summary><div class="ans">Yes. If it isn't right for you, just say no thanks. You owe nothing.</div></details>
-      <details><summary>I don't have good photos. Is that a problem?<span class="pm"></span></summary><div class="ans">No. We start with what's public, like your Google and Instagram photos, and can swap in better ones later. For renders, a few phone photos of your product from different sides are enough.</div></details>
-      <details><summary>Who owns the website?<span class="pm"></span></summary><div class="ans">You do: the domain, the content and the files. If you stop the Care plan, we hand everything over.</div></details>
-      <details><summary>Can you change things after launch?<span class="pm"></span></summary><div class="ans">Yes. With Care, small updates like new prices, timings or offers are included. Without it, we quote small changes individually.</div></details>
-      <details><summary>How are you this fast and affordable?<span class="pm"></span></summary><div class="ans">We're a small studio with a repeatable process and modern tooling for first drafts. Every site and render is still reviewed and finished by hand.</div></details>
-      <details><summary>Where are you based?<span class="pm"></span></summary><div class="ans">Pune. Happy to meet in person if you're nearby, or work over WhatsApp and email anywhere in India.</div></details>
+    <div class="sec-intro rv"><h2 class="h1">Questions.</h2></div>
+    <div class="faq rv">
+      <details><summary>Is the preview really free?<i></i></summary><div class="ans">Yes. If it isn't right for you, just say no thanks. You owe nothing.</div></details>
+      <details><summary>I don't have good photos. Is that a problem?<i></i></summary><div class="ans">No. We start with what's public, like your Google and Instagram photos, and can swap in better ones later. For renders, a few phone photos of your product from different sides are enough.</div></details>
+      <details><summary>Who owns the website?<i></i></summary><div class="ans">You do: the domain, the content and the files. If you stop the Care plan, we hand everything over.</div></details>
+      <details><summary>Can you change things after launch?<i></i></summary><div class="ans">Yes. With Care, small updates like new prices, timings or offers are included. Without it, we quote small changes individually.</div></details>
+      <details><summary>How are you this fast and affordable?<i></i></summary><div class="ans">We're a small studio with a repeatable process and modern tooling for first drafts. Every site and render is still reviewed and finished by hand.</div></details>
+      <details><summary>Where are you based?<i></i></summary><div class="ans">Pune. Happy to meet in person if you're nearby, or work over WhatsApp and email anywhere in India.</div></details>
     </div>
   </div>
 </section>
 
-<section id="contact" style="padding-top:20px">
-  <div class="wrap">
-    <div class="final reveal">
-      <span class="ring r1"></span><span class="ring r2"></span>
-      <h2>Let's make your first version.</h2>
-      <p>Send us your business name and your Google, Instagram or website link, or a few photos of your product. We'll reply with a free preview within 48 hours.</p>
-      <a class="btn" href="mailto:hello@pacecraftweb.com?subject=Free%20preview">hello@pacecraftweb.com <span class="arr">→</span></a>
-    </div>
+<!-- FINAL CTA -->
+<section class="pad final" id="contact" data-theme="dark" style="overflow:hidden">
+  <span class="glow"></span>
+  <div class="wrap rv">
+    <h2 class="h-hero">Let's make your<br>first version.</h2>
+    <p class="lead" style="max-width:640px;margin:24px auto 0">Send us your business name and your Google, Instagram or website link, or a few photos of your product. We'll reply with a free preview within 48 hours.</p>
+    <div class="cta-row"><a class="pill" href="mailto:hello@pacecraftweb.com?subject=Free%20preview">Email hello@pacecraftweb.com</a></div>
   </div>
 </section>
+</main>
 
-<footer><div class="wrap"><span>© 2026 Pacecraft</span><span><a href="/renders/">Renders</a> · <a href="/demo/">Sample website</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
-
-<script>
-// sticky nav shadow
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
-// rotating word
-const words=[...document.querySelectorAll('#rot b')];let wi=0;
-const rot=document.getElementById('rot');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const flip=document.getElementById('flip'),hmv=document.getElementById('heroMv'),hg=document.getElementById('heroGlass');
-  if(matchMedia('(max-width:900px)').matches&&hmv){['camera-orbit','min-camera-orbit','max-camera-orbit'].forEach(a=>hmv.setAttribute(a,hmv.getAttribute(a).replace('2.8m','3.6m')));hmv.setAttribute('camera-target','0m 0.42m 0m');}
-  const glass=[['Amber','#9a4a12'],['Cobalt','#1f3f99'],['Bottle green','#2c6141'],['Frosted white','#f2f2f2']];let gi=0;
-  function lin(h){return [1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}).concat(1)}
-  setInterval(()=>{const cur=words[wi];cur.classList.remove('on');cur.classList.add('out');
-    wi=(wi+1)%words.length;const nx=words[wi];nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');
-    setTimeout(()=>cur.classList.remove('out'),700);
-    const ren=wi===1;
-    if(ren&&hmv&&hmv.model){const m=hmv.model.materials.find(m=>m.name==='glass');const g=glass[gi];gi=(gi+1)%glass.length;
-      if(m){m.pbrMetallicRoughness.setBaseColorFactor(lin(g[1]));hg.textContent=g[0];}}
-    flip.classList.toggle('r',ren);
-  },4200);
-}
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// pricing toggle
-const btns=[...document.querySelectorAll('.toggle button')],pill=document.getElementById('pill');
-function place(b){pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-5)+'px)'}
-btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  document.querySelectorAll('.plans').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));place(b)}));
-addEventListener('load',()=>place(btns[0]));addEventListener('resize',()=>place(btns.find(b=>b.classList.contains('on'))));
-// ---------- v3 motion engine ----------
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const MOBILE=()=>matchMedia('(max-width:900px)').matches;
-
-// smooth scroll
-let lenis=null;
-
-// split headings into words
-document.querySelectorAll('.sec-head h2, .final h2, .hs-intro h2, h2.split').forEach(h=>{
-  const words=h.textContent.trim().split(/\s+/);
-  h.innerHTML=words.map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
-});
-document.querySelectorAll('h2.split').forEach(h=>h.closest('.reveal')||h.classList.add('reveal'));
-
-// tilt + glare cards
-if(FINE&&!RM){
-  document.querySelectorAll('.svc,.plan,.step').forEach(el=>{
-    el.classList.add('tiltable');
-    el.addEventListener('mousemove',e=>{
-      const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform=`perspective(1000px) rotateX(${-y*7}deg) rotateY(${x*8}deg) translateY(-6px)`;
-      el.style.setProperty('--gx',(x+.5)*100+'%');el.style.setProperty('--gy',(y+.5)*100+'%');
-    });
-    el.addEventListener('mouseleave',()=>{el.style.transform=''});
-  });
-  // magnetic buttons
-  document.querySelectorAll('.btn').forEach(b=>{
-    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
-      b.style.translate=`${(e.clientX-r.left-r.width/2)*.22}px ${(e.clientY-r.top-r.height/2)*.35}px`});
-    b.addEventListener('mouseleave',()=>{b.style.translate='0 0'});
-  });
-  // cursor ring
-  const cur=document.getElementById('cursor');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
-  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')},{passive:true});
-  document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
-  document.querySelectorAll('a,button,model-viewer').forEach(el=>{
-    el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
-  (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
-}
-
-// scroll-driven: progress bar, hero 3D, pinned horizontal gallery
-const prog=document.getElementById('progress'),tilt=document.querySelector('.tilt');
-const wc=[...document.querySelectorAll('.wcard')];
-let mx=0,my=0;
-if(FINE&&!RM){document.querySelector('.hero').addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*8;my=(e.clientY/innerHeight-.5)*8})}
-function frame(){
-  const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-  prog.style.transform=`scaleX(${h>0?st/h:0})`;
-  if(!RM&&tilt){const p=Math.min(st/700,1);
-    tilt.style.transform=`perspective(1200px) rotateX(${p*16-my}deg) rotateY(${mx-p*6}deg) scale(${1-p*.1}) translateY(${p*50}px)`;}
-  if(!RM&&!MOBILE()){for(let i=0;i<wc.length-1;i++){const nt=wc[i+1].getBoundingClientRect().top,top=126;
-    const p=Math.min(Math.max(1-(nt-top)/(innerHeight-top),0),1);wc[i].style.transform=`scale(${1-p*.07})`;wc[i].style.filter=`brightness(${1-p*.45})`;}}
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-// 3D model colour swatches
-const mv=document.getElementById('mv');
-function hexLin(h){return [1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}).concat(1)}
-document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));
-  if(!mv.model)return;const m=mv.model.materials.find(m=>m.name==='paint');
-  if(m)m.pbrMetallicRoughness.setBaseColorFactor(hexLin(b.dataset.c));
-}));
-</script>
+<footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/renders/">Renders</a> · <a href="/demo/">Sample website</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
+<script src="js/pc.js?v=4e"></script>
 </body>
 </html>
