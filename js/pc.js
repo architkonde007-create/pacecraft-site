@@ -125,3 +125,14 @@ document.querySelectorAll('.gallery').forEach(g=>{
   const go=d=>{const i=Math.max(0,Math.min(items.length-1,idx()+d));tr.scrollTo({left:items[i].offsetLeft-parseFloat(getComputedStyle(tr).paddingLeft),behavior:'smooth'})};
   prev.onclick=()=>go(-1);next.onclick=()=>go(1);tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
 });
+// hero brand: starts centred above the headline, glides into the nav logo spot as you scroll
+(()=>{const b=document.querySelector('.brand-hero'),l=document.querySelector('.logo.dockable');if(!b||!l)return;
+  let A,Z,D,S;
+  const measure=()=>{b.style.translate='';b.style.scale='';const r=b.getBoundingClientRect(),q=l.getBoundingClientRect();
+    A={x:r.left,y:r.top+scrollY,h:r.height};Z={x:q.left,y:q.top,h:q.height};S=Z.h/A.h;D=Math.max(1,A.y-Z.y);place()};
+  const place=()=>{const p=Math.min(1,Math.max(0,scrollY/D)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const s=1+(S-1)*e;const natY=A.y-scrollY,tgtY=A.y+(Z.y-A.y)*e;
+    b.style.translate=`${(Z.x-A.x)*e}px ${tgtY-natY}px`;b.style.scale=s;
+    const done=p>=1;b.classList.toggle('gone',done);l.classList.toggle('on',done)};
+  addEventListener('scroll',place,{passive:true});addEventListener('resize',measure);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(measure);addEventListener('load',measure);setTimeout(measure,1400);measure()})();
