@@ -71,13 +71,6 @@ nav .in{display:flex;justify-content:space-between;align-items:center;height:70p
 .stats b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Kaisei Decol"}
 .stats b em{font-style:normal;color:var(--red)}
 .stats div>span{font-size:13.5px;color:var(--mut);letter-spacing:.05em}
-/* scroll marquee */
-.mq{overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:border-color .9s}
-.mq .row{display:flex;gap:36px;align-items:center;width:max-content;white-space:nowrap;font:700 clamp(40px,6vw,84px)/1.1 "Kaisei Decol";will-change:transform}
-.mq .row span:nth-of-type(odd){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
-.mq .row span:nth-of-type(even){color:var(--red)}
-.mq .row i{font-style:normal;color:var(--gold);font-size:.45em;align-self:center}
-.mq .row+.row{margin-top:8px}
 /* sections */
 section{padding:clamp(90px,11vw,140px) 0;position:relative}
 .sh{margin-bottom:54px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -256,11 +249,6 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
     </div>
   </div>
 </header>
-
-<div class="mq" aria-hidden="true">
-  <div class="row" data-mq="-1"><span>Karate</span><i>✦</i><span>Dance</span><i>✦</i><span>Fitness</span><i>✦</i><span>Kickboxing</span><i>✦</i><span>Karate</span><i>✦</i><span>Dance</span><i>✦</i><span>Fitness</span><i>✦</i><span>Kickboxing</span><i>✦</i></div>
-  <div class="row" data-mq="1"><span>Perform to inspire</span><i>✦</i><span>Since 2009</span><i>✦</i><span>Perform to inspire</span><i>✦</i><span>Since 2009</span><i>✦</i><span>Perform to inspire</span><i>✦</i></div>
-</div>
 
 <section id="programs" data-bg="#fff3dc">
   <div class="wrap">
