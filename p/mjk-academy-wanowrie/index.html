@@ -110,9 +110,7 @@ h2 em{font-style:normal;color:var(--red)}
 .shot{position:relative;border-radius:18px;overflow:hidden;margin:0;clip-path:inset(18% 0 0 0 round 18px);opacity:0;transform:translateY(30px);transition:clip-path 1.2s var(--ease),opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--g,0)*.09s)}
 .shot.in{clip-path:inset(0 0 0 0 round 18px);opacity:1;transform:none}
 .shot:nth-child(1){grid-column:span 2;grid-row:span 2}
-.shot:nth-child(4){grid-row:span 2}
-.shot:nth-child(5){grid-column:span 2}
-.shot:nth-child(6){grid-row:span 2}
+.shot:nth-child(4){grid-column:span 2}
 .shot img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1s var(--ease)}
 .shot:hover img{transform:scale(1.05)}
 .shot figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:#1a1714;font:500 13.5px "Zen Kaku Gothic New";padding:6px 13px;border-radius:999px}
@@ -263,8 +261,6 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
           <figure class="shot"><img src="img/medals.jpg" alt="MJK karate students holding their medals and trophy" draggable="false" style="object-position:50% 30%"><figcaption>Our medal winners</figcaption></figure>
           <figure class="shot"><img src="img/championship.jpg" alt="MJK students receiving a trophy at a karate championship" draggable="false"><figcaption>Karate championship</figcaption></figure>
           <figure class="shot"><img src="img/class1.jpg" alt="Kids dance batch at MJK Academy" draggable="false"><figcaption>Kids dance batch</figcaption></figure>
-          <figure class="shot"><img src="img/class2.jpg" alt="Kids in an MJK dance class" draggable="false"><figcaption>Dance class</figcaption></figure>
-          <figure class="shot"><img src="img/class3.jpg" alt="Young dancers practising in the MJK studio" draggable="false" style="object-position:50% 60%"><figcaption>Practice in the studio</figcaption></figure>
           <figure class="shot"><img src="img/studio.jpg" alt="The MJK Academy studio in Wanowrie" draggable="false"><figcaption>The studio, Wanowrie</figcaption></figure>
         </div>
       <div class="railbar"><div class="dots" id="dots"></div><button class="nb" id="rp" aria-label="Previous photo">←</button><button class="nb" id="rn" aria-label="Next photo">→</button></div>
