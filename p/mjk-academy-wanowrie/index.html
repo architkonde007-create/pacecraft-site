@@ -10,22 +10,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4ede0;--paper2:#ebe2d1;--ink:#1a1714;--ink2:#26221d;--sumi:#3b352e;--mut:#7a7064;--red:#b8322a;--gold:#b8892f;--gold2:#d9b45a;--line:#d6cab4;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--bg:#fffaf2;--fg:#1a1714;--sub:#4a433b;--mut:#8a7f72;--line:#eadfcd;--card:#ffffff;--red:#c8372d;--gold:#b8892f;--gold2:#e0b95a;--ease:cubic-bezier(.2,.8,.2,1)}
+body.dark{--fg:#f6eedf;--sub:#d6cbb7;--mut:#a69a86;--line:rgba(224,185,90,.25);--card:rgba(255,255,255,.04)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 html,body{overflow-x:clip}
-body{background:var(--paper);color:var(--ink);font:16.5px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
-body>*{position:relative;z-index:1}
+body{background:var(--bg);color:var(--fg);font:16.5px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .9s ease,color .6s ease}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.dc{font-family:"Kaisei Decol",serif}
 .kj{font-family:"Yuji Syuku",serif}
-.banner{background:var(--ink);color:#e9dfcc;text-align:center;font-size:12.5px;padding:7px 16px}
+.prog-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.banner{background:#1a1714;color:#e9dfcc;text-align:center;font-size:12.5px;padding:7px 16px}
 .banner a{color:var(--gold2);text-decoration:underline}
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(244,237,224,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background-color .9s}
 nav.sc{border-color:var(--line)}
 nav .in{display:flex;justify-content:space-between;align-items:center;height:70px;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
@@ -35,159 +34,167 @@ nav .in{display:flex;justify-content:space-between;align-items:center;height:70p
 .brand .wm b{font:700 21px/1 "Kaisei Decol";letter-spacing:.02em}
 .brand .wm small{font-size:11px;letter-spacing:.18em;color:var(--mut);margin-top:5px;text-transform:uppercase}
 .links{display:flex;align-items:center;gap:2px}
-.links a{font-size:14.5px;font-weight:500;padding:8px 13px;position:relative;white-space:nowrap;color:var(--sumi)}
+.links a{font-size:14.5px;font-weight:500;padding:8px 13px;position:relative;white-space:nowrap;color:var(--sub)}
 .links a::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .links a:hover::after,.links a.on::after{transform:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;background:var(--red);color:#fbf6ec;padding:14px 26px;font:500 15px "Zen Kaku Gothic New";letter-spacing:.04em;border-radius:3px;transition:background .3s,transform .4s var(--ease),box-shadow .4s}
-.btn:hover{background:#9e2821;transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(120,20,10,.6)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.line:hover{background:var(--ink);color:var(--paper)}
-.links .btn{padding:9px 18px;margin-left:10px;font-size:14px;color:#fbf6ec}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;background:var(--red);color:#fff8f0;padding:14px 26px;font:500 15px "Zen Kaku Gothic New";letter-spacing:.03em;border-radius:999px;transition:background .3s,transform .4s var(--ease),box-shadow .4s}
+.btn:hover{background:#a92c23;transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(150,30,20,.7)}
+.btn.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.btn.line:hover{background:var(--fg);color:var(--bg)}
+.links .btn{padding:9px 18px;margin-left:10px;font-size:14px;color:#fff8f0}
 .links .btn::after{display:none}
 /* hero */
-.hero{padding:70px 0 90px;position:relative;overflow:hidden}
-.hero .bgk{position:absolute;right:-4%;top:-6%;font:400 min(62vw,720px)/1 "Yuji Syuku";color:rgba(26,23,20,.045);pointer-events:none;user-select:none}
+.hero{padding:64px 0 70px;position:relative;overflow:hidden}
+.hero .bgk{position:absolute;right:-3%;top:-4%;font:400 min(58vw,660px)/1 "Yuji Syuku";color:rgba(200,55,45,.05);pointer-events:none;user-select:none;will-change:transform}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.label{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.label .kj{font-size:20px;letter-spacing:0;color:var(--red)}
-.label::after{content:"";width:40px;height:1px;background:var(--line)}
-.hero h1{font:700 clamp(52px,7.4vw,104px)/1.02 "Kaisei Decol";letter-spacing:-.01em;margin:22px 0 0}
-.hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.14s)}
+.label{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:500}
+.label::before{content:"";width:28px;height:2px;background:var(--red)}
+.hero h1{font:700 clamp(54px,7.6vw,108px)/1.02 "Kaisei Decol";letter-spacing:-.01em;margin:20px 0 0}
+.hero h1 span{display:block;opacity:0;transform:translateY(30px);filter:blur(6px);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.14s)}
 .hero h1 .r{color:var(--red)}
-@keyframes rise{to{opacity:1;transform:none}}
-.hero p.lead{max-width:44ch;color:var(--sumi);font-size:17.5px;margin-top:22px;opacity:0;animation:rise 1s var(--ease) .7s forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.hero p.lead{max-width:44ch;color:var(--sub);font-size:17.5px;margin-top:22px;opacity:0;animation:rise 1s var(--ease) .7s forwards}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:rise 1s var(--ease) .85s forwards}
-.motto{margin-top:34px;display:flex;align-items:center;gap:14px;font:500 15px "Kaisei Decol";color:var(--gold);opacity:0;animation:rise 1s var(--ease) 1s forwards}
-.motto::before{content:"";width:28px;height:1px;background:var(--gold)}
 .frame{position:relative;justify-self:center;width:min(100%,470px)}
-.enso{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;z-index:0;overflow:visible}
-.enso path{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;opacity:.85;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s cubic-bezier(.6,.1,.2,1) .4s forwards}
+.enso{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;overflow:visible;will-change:transform}
+.enso path{fill:none;stroke:var(--fg);stroke-width:13;stroke-linecap:round;opacity:.85;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s cubic-bezier(.6,.1,.2,1) .4s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.print{position:relative;z-index:1;background:#fbf7ef;padding:12px 12px 46px;box-shadow:0 30px 50px -30px rgba(40,25,10,.45);transform:rotate(-2deg);opacity:0;animation:printin 1.2s var(--ease) .5s forwards}
-@keyframes printin{from{opacity:0;transform:rotate(-6deg) translateY(30px)}to{opacity:1;transform:rotate(-2deg)}}
-.print img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 40%;filter:sepia(.12) saturate(.92)}
-.print figcaption{position:absolute;left:16px;bottom:13px;font:500 14px "Kaisei Decol";color:var(--sumi)}
-.seal{position:absolute;z-index:2;right:-14px;bottom:20px;width:78px;height:78px;background:var(--red);color:#fbe9e2;display:grid;place-items:center;border-radius:6px;font:400 30px/1 "Yuji Syuku";writing-mode:vertical-rl;letter-spacing:.06em;box-shadow:0 10px 20px -10px rgba(120,20,10,.7);transform:rotate(6deg) scale(.4);opacity:0;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
+.print{position:relative;z-index:1;background:#fff;padding:12px 12px 46px;box-shadow:0 34px 60px -30px rgba(60,30,10,.45);opacity:0;animation:printin 1.2s var(--ease) .5s forwards;will-change:transform}
+@keyframes printin{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+.print img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 40%}
+.print figcaption{position:absolute;left:16px;bottom:13px;font:500 14px "Kaisei Decol";color:#4a433b}
+.seal{position:absolute;z-index:2;right:-14px;bottom:20px;width:74px;height:74px;background:var(--red);color:#fde9e2;display:grid;place-items:center;border-radius:8px;font:400 28px/1 "Yuji Syuku";writing-mode:vertical-rl;box-shadow:0 10px 20px -10px rgba(120,20,10,.7);transform:rotate(6deg) scale(.4);opacity:0;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
 @keyframes stamp{to{opacity:1;transform:rotate(6deg) scale(1)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:22px 18px;border-right:1px solid var(--line);text-align:center}
-.stats div:last-child{border:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;transition:transform .5s var(--ease),box-shadow .5s}
+.stats div:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(60,30,10,.4)}
 .stats b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Kaisei Decol"}
 .stats b em{font-style:normal;color:var(--red)}
-.stats div>span{font-size:13.5px;color:var(--mut);letter-spacing:.06em}
-/* wave band */
-.wave{height:46px;background-color:var(--ink);--c:var(--ink);--l:rgba(217,180,90,.55);background-image:radial-gradient(circle at 50% 100%,var(--c) 0 9px,var(--l) 9px 10.5px,var(--c) 10.5px 15px,var(--l) 15px 16.5px,var(--c) 16.5px 21px,var(--l) 21px 22.5px,transparent 22.5px),radial-gradient(circle at 50% 100%,var(--c) 0 9px,var(--l) 9px 10.5px,var(--c) 10.5px 15px,var(--l) 15px 16.5px,var(--c) 16.5px 21px,var(--l) 21px 22.5px,transparent 22.5px);background-size:46px 23px;background-position:0 0,23px 11.5px;animation:wv 40s linear infinite}
-@keyframes wv{to{background-position:460px 0,483px 11.5px}}
+.stats div>span{font-size:13.5px;color:var(--mut);letter-spacing:.05em}
+/* scroll marquee */
+.mq{overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:border-color .9s}
+.mq .row{display:flex;gap:36px;align-items:center;width:max-content;white-space:nowrap;font:700 clamp(40px,6vw,84px)/1.1 "Kaisei Decol";will-change:transform}
+.mq .row span:nth-of-type(odd){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.mq .row span:nth-of-type(even){color:var(--red)}
+.mq .row i{font-style:normal;color:var(--gold);font-size:.45em;align-self:center}
+.mq .row+.row{margin-top:8px}
 /* sections */
-section{padding:clamp(84px,10vw,130px) 0}
-.sh{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:54px}
-.sh .num{writing-mode:vertical-rl;font:400 54px/1 "Yuji Syuku";color:var(--red);letter-spacing:.1em;padding-top:6px}
-.sh h2{font:700 clamp(38px,5vw,64px)/1.1 "Kaisei Decol"}
-.sh h2 em{font-style:normal;color:var(--red)}
-.sh p{color:var(--mut);max-width:52ch;margin-top:14px;font-size:17px}
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*.12s)}
+section{padding:clamp(90px,11vw,140px) 0;position:relative}
+.sh{margin-bottom:54px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.num{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:14px}
+.num b{font:700 15px "Kaisei Decol";letter-spacing:0}
+.num::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h2{font:700 clamp(40px,5.4vw,70px)/1.08 "Kaisei Decol"}
+h2 em{font-style:normal;color:var(--red)}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.sp .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:calc(var(--k)*.06s)}
+.sp.in .w>span{transform:none}
+.sh p{color:var(--mut);max-width:46ch;font-size:17px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*.12s)}
 .rv.in{opacity:1;transform:none}
-/* programs: text-first cards */
-.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:rgba(251,247,239,.6)}
-.prog{padding:40px 34px 36px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .5s}
-.prog:last-child{border:0}
-.prog:hover{background:#fbf7ef}
-.prog .big{font:400 92px/1 "Yuji Syuku";color:var(--ink);display:block;transition:transform .8s var(--ease),color .5s}
-.prog:hover .big{transform:translateY(-6px) rotate(-3deg);color:var(--red)}
-.prog .rd{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:18px;display:block}
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 32px 34px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s,background-color .9s}
+.prog:hover{box-shadow:0 30px 50px -30px rgba(60,30,10,.45)}
+.prog .ic{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:28px;transition:transform .6s var(--ease)}
+.prog:hover .ic{transform:rotate(-12deg) scale(1.08)}
+.prog .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog .kjc{position:absolute;right:20px;bottom:14px;font:400 74px/1 "Yuji Syuku";color:rgba(200,55,45,.08);transition:transform 1s var(--ease)}
+.prog:hover .kjc{transform:translateY(-8px)}
+.prog .rd{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:26px;display:block}
 .prog h3{font:700 30px/1.15 "Kaisei Decol";margin:6px 0 12px}
-.prog p{color:var(--sumi);font-size:15.5px}
-.prog .go{display:inline-flex;gap:8px;margin-top:22px;font-weight:500;font-size:14.5px;color:var(--red);border-bottom:1px solid currentColor;padding-bottom:2px}
-.prog .tag{position:absolute;top:22px;right:22px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:3px 9px;border-radius:2px}
-/* album (photos on demand) */
-.album{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.album summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px}
+.prog p{color:var(--sub);font-size:15.5px}
+.prog .go{display:inline-flex;gap:8px;margin-top:22px;font-weight:500;font-size:14.5px;color:var(--red)}
+.prog .go span{transition:transform .4s var(--ease)}
+.prog:hover .go span{transform:translateX(6px)}
+.prog .tag{position:absolute;top:24px;right:24px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--gold2);color:#1a1714;padding:4px 11px;border-radius:999px;font-weight:700;z-index:1}
+/* album */
+.album{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:0 26px;transition:background-color .9s}
+.album summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
 .album summary::-webkit-details-marker{display:none}
-.album summary .t{display:flex;align-items:center;gap:16px;font:700 22px "Kaisei Decol"}
-.album summary .t .kj{font-size:30px;color:var(--red);font-weight:400}
-.album summary .t small{font:400 14.5px "Zen Kaku Gothic New";color:var(--mut)}
-.album summary .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:22px;transition:transform .5s var(--ease),background .3s,color .3s;flex:none}
-.album[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
-.album .inner{padding:6px 0 30px}
+.album summary .t{font:700 22px "Kaisei Decol"}
+.album summary .t small{display:block;font:400 14.5px "Zen Kaku Gothic New";color:var(--mut)}
+.album summary .pm{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;transition:transform .5s var(--ease);flex:none}
+.album[open] summary .pm{transform:rotate(45deg)}
+.album .thumbs{display:flex;margin-left:auto;margin-right:14px}
+.album .thumbs img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-left:-12px}
+.album .inner{padding:4px 0 26px}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
-.shot{flex:none;width:min(520px,70%);scroll-snap-align:start;scroll-snap-stop:always;background:#fbf7ef;padding:10px 10px 40px;position:relative;box-shadow:0 18px 30px -24px rgba(40,25,10,.5)}
+.shot{flex:none;width:min(520px,70%);scroll-snap-align:start;scroll-snap-stop:always;position:relative;border-radius:18px;overflow:hidden}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover;pointer-events:none}
-.shot figcaption{position:absolute;left:14px;bottom:10px;font:500 14px "Kaisei Decol";color:var(--sumi)}
-.railbar{display:flex;align-items:center;gap:12px;margin-top:20px}
+.shot figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);color:#1a1714;font:500 13.5px "Zen Kaku Gothic New";padding:6px 13px;border-radius:999px}
+.railbar{display:flex;align-items:center;gap:12px;margin-top:18px}
 .dots{display:flex;gap:8px;flex:1}
-.dots button{width:22px;height:3px;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .3s,width .4s var(--ease)}
+.dots button{width:22px;height:4px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0;transition:background .3s,width .4s var(--ease)}
 .dots button.on{background:var(--red);width:42px}
-.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .3s,color .3s}
-.nb:hover{background:var(--ink);color:var(--paper)}
-/* coaches: ink section */
-.ink{background:var(--ink);color:#efe6d4}
-.ink .sh p{color:#a99d8a}
-.ink .sh .num{color:var(--gold2)}
-.ink .sh h2 em{color:var(--gold2)}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--fg);background:transparent;color:var(--fg);font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.nb:hover{background:var(--fg);color:var(--bg)}
+/* coaches (dark when scrolled into view) */
 .coaches{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.coach{border:1px solid rgba(217,180,90,.28);padding:38px 34px;position:relative;overflow:hidden}
-.coach .bk{position:absolute;right:18px;top:10px;font:400 120px/1 "Yuji Syuku";color:rgba(217,180,90,.1);writing-mode:vertical-rl;transition:transform 1s var(--ease)}
-.coach:hover .bk{transform:translateY(10px)}
-.coach .role{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
-.coach h3{font:700 clamp(28px,3vw,38px)/1.15 "Kaisei Decol";margin:10px 0 14px;color:#fbf6ec}
-.coach p{color:#cfc4b0;max-width:44ch;position:relative}
-.coach q{display:block;margin-top:24px;padding-left:18px;border-left:2px solid var(--red);font:400 16.5px/1.7 "Kaisei Decol";color:#f3ead9;quotes:none;position:relative}
-.coach q small{display:block;font:400 13.5px "Zen Kaku Gothic New";color:#a99d8a;margin-top:8px}
+.coach{border:1px solid var(--line);border-radius:24px;padding:40px 36px;position:relative;overflow:hidden;background:var(--card);transition:background-color .9s,border-color .9s}
+.coach .bk{position:absolute;right:20px;top:14px;font:400 110px/1 "Yuji Syuku";color:rgba(224,185,90,.1);writing-mode:vertical-rl;will-change:transform}
+.coach .role{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.coach h3{font:700 clamp(28px,3vw,38px)/1.15 "Kaisei Decol";margin:10px 0 14px}
+.coach p{color:var(--sub);max-width:44ch;position:relative}
+.coach q{display:block;margin-top:24px;padding-left:18px;border-left:2px solid var(--red);font:400 16.5px/1.7 "Kaisei Decol";quotes:none;position:relative}
+.coach q small{display:block;font:400 13.5px "Zen Kaku Gothic New";color:var(--mut);margin-top:8px}
+body.dark h2 em{color:var(--gold2)}
+body.dark .num{color:var(--gold2)}
 /* stage */
-.stage .grid{display:grid;grid-template-columns:1fr .78fr;gap:70px;align-items:center}
-.stage .pic{position:relative;background:#fbf7ef;padding:12px 12px 44px;box-shadow:0 30px 50px -30px rgba(40,25,10,.45);transform:rotate(1.6deg)}
-.stage .pic img{width:100%;aspect-ratio:3/3.7;object-fit:cover;object-position:50% 18%;filter:sepia(.1)}
-.stage .pic figcaption{position:absolute;left:16px;bottom:12px;font:500 14px "Kaisei Decol";color:var(--sumi)}
-.stage .pic .seal{right:auto;left:-16px;bottom:auto;top:24px;width:64px;height:64px;font-size:26px;animation:none;opacity:1;transform:rotate(-8deg)}
-.stage blockquote{margin-top:30px;padding:22px 24px;background:#fbf7ef;border-left:3px solid var(--red);font:400 17.5px/1.75 "Kaisei Decol";color:var(--ink2)}
+.stage .grid{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:center}
+.stage .pic{position:relative;background:#fff;padding:12px 12px 44px;box-shadow:0 34px 60px -30px rgba(60,30,10,.45);will-change:transform}
+.stage .pic img{width:100%;aspect-ratio:3/3.7;object-fit:cover;object-position:50% 18%}
+.stage .pic figcaption{position:absolute;left:16px;bottom:12px;font:500 14px "Kaisei Decol";color:#4a433b}
+.stage blockquote{margin-top:30px;padding:24px 26px;background:var(--card);border-radius:18px;border-left:4px solid var(--red);font:400 17.5px/1.75 "Kaisei Decol";color:var(--sub)}
 .stage blockquote small{display:block;font:400 14px "Zen Kaku Gothic New";color:var(--mut);margin-top:8px}
+.spark{position:absolute;color:var(--gold);font-size:26px;pointer-events:none;will-change:transform}
 /* reviews */
 .revs{columns:3;column-gap:20px}
-.rev{break-inside:avoid;margin-bottom:20px;background:#fbf7ef;border:1px solid var(--line);padding:28px 26px;position:relative;transition:transform .5s var(--ease),box-shadow .5s}
-.rev:hover{transform:translateY(-4px);box-shadow:0 24px 40px -30px rgba(40,25,10,.5)}
-.rev::before{content:"“";position:absolute;right:18px;top:4px;font:700 64px/1 "Kaisei Decol";color:rgba(184,50,42,.16)}
+.rev{break-inside:avoid;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;position:relative;transition:transform .5s var(--ease),box-shadow .5s}
+.rev:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 26px 44px -30px rgba(60,30,10,.5)}
+.rev::before{content:"“";position:absolute;right:18px;top:4px;font:700 64px/1 "Kaisei Decol";color:rgba(200,55,45,.15)}
 .rev .st{color:var(--gold);letter-spacing:3px;font-size:13px}
-.rev p{font:400 16.5px/1.75 "Kaisei Decol";color:var(--ink2);margin:10px 0 18px}
-.rev .who{font-weight:500;font-size:14.5px;color:var(--sumi)}
+.rev p{font:400 16.5px/1.75 "Kaisei Decol";margin:10px 0 18px}
+.rev .who{font-weight:500;font-size:14.5px;color:var(--sub)}
 .rev .who::before{content:"— "}
-.rev.hl{background:var(--red);border-color:var(--red);color:#fbe9e2}
-.rev.hl p{color:#fff6ee;font-size:21px;line-height:1.5}
-.rev.hl .st,.rev.hl .who{color:#fbe0d6}
-.rev.hl::before{color:rgba(255,255,255,.18)}
-.gbar{display:inline-flex;align-items:center;gap:14px;margin-top:18px;border:1px solid var(--line);background:#fbf7ef;padding:10px 18px;font-size:15px}
+.rev.hl{background:var(--red);border-color:var(--red);color:#fff6ee}
+.rev.hl p{font-size:21px;line-height:1.5}
+.rev.hl .st,.rev.hl .who{color:#fde0d6}
+.rev.hl::before{color:rgba(255,255,255,.2)}
+.gbar{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:15px}
 .gbar b{font:700 26px/1 "Kaisei Decol"}
 .gbar span{color:var(--gold)}
 /* visit */
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.box{background:#fbf7ef;border:1px solid var(--line);padding:36px 34px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 34px}
 .box h3{font:700 28px/1.2 "Kaisei Decol";margin-bottom:12px}
-.open{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#2f7a3d;margin-bottom:12px}
+.open{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#2f7a3d;background:rgba(58,163,79,.1);padding:6px 14px;border-radius:999px;margin-bottom:12px}
 .open i{width:8px;height:8px;border-radius:50%;background:#3aa34f;animation:pulse 1.6s infinite}
-.open.closed{color:var(--red)}.open.closed i{background:var(--red);animation:none}
+.open.closed{color:var(--red);background:rgba(200,55,45,.08)}.open.closed i{background:var(--red);animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(58,163,79,.5)}100%{box-shadow:0 0 0 10px rgba(58,163,79,0)}}
 .hrs{list-style:none}
 .hrs li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
 .hrs li:last-child{border:0}
 .hrs li.today{color:var(--red);font-weight:700}
-.box.dk{background:var(--ink);color:#efe6d4;border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:26px;position:relative;overflow:hidden}
-.box.dk .bk{position:absolute;right:-10px;bottom:-40px;font:400 220px/1 "Yuji Syuku";color:rgba(217,180,90,.08)}
-.box.dk p{color:#cfc4b0;position:relative}
-.box.dk .addr{margin-top:14px;font-size:15px}
-.box.dk .addr b{color:#fbf6ec}
+.box.rd{background:var(--red);border-color:var(--red);color:#fff6ee;display:flex;flex-direction:column;justify-content:space-between;gap:26px;position:relative;overflow:hidden}
+.box.rd p{color:#fde3da;position:relative}
+.box.rd .addr{margin-top:14px;font-size:15px}
+.box.rd .addr b{color:#fff}
+.box.rd .ring{position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border:14px solid rgba(255,255,255,.12);border-radius:50%;will-change:transform}
 .btns{display:flex;gap:10px;flex-wrap:wrap;position:relative}
-.box.dk .btn.line{color:#efe6d4;box-shadow:inset 0 0 0 1.5px #efe6d4}
-.box.dk .btn.line:hover{background:#efe6d4;color:var(--ink)}
+.box.rd .btn{background:#fff;color:var(--red)}
+.box.rd .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 /* footer */
-footer{background:var(--ink);color:#a99d8a;padding:60px 0 30px;font-size:13.5px}
+footer{background:#1a1714;color:#a99d8a;padding:60px 0 30px;font-size:13.5px;position:relative}
 footer .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 footer .brand img{width:72px;height:72px}
 footer .brand .wm b{color:#fbf6ec;font-size:24px}
 footer .brand .wm small{color:var(--gold2);letter-spacing:.14em}
 footer .links a{color:#cfc4b0}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid #3a342c}
-.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;box-shadow:0 14px 28px -12px rgba(80,15,10,.6)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;box-shadow:0 14px 28px -12px rgba(120,20,10,.6)}
 @media (max-width:900px){
   nav .in{height:62px;gap:6px}
   .brand{gap:9px}
@@ -197,30 +204,27 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
   .links a{padding:8px 8px;font-size:13.5px}
   .links a::after{left:8px;right:8px}
   .links .hide-m{display:none}
-  .hero{padding:44px 0 70px}
-  .hero .grid{grid-template-columns:1fr;gap:56px}
-  .frame{width:min(86%,400px)}
-  .stats{grid-template-columns:1fr 1fr;margin-top:56px}
-  .stats div:nth-child(2){border-right:0}
-  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .hero{padding:40px 0 60px}
+  .hero .grid{grid-template-columns:1fr;gap:60px}
+  .frame{width:min(84%,400px)}
+  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:56px}
   .progs{grid-template-columns:1fr}
-  .prog{border-right:0;border-bottom:1px solid var(--line);padding:32px 26px}
-  .prog .big{font-size:76px}
-  .sh{gap:16px}
-  .sh .num{font-size:40px}
   .shot{width:100%}
+  .album{padding:0 18px}
+  .album .thumbs{display:none}
   .coaches,.visit{grid-template-columns:1fr}
   .revs{columns:1}
   .stage .grid{grid-template-columns:1fr;gap:50px}
-  .stage .pic{width:min(88%,380px);margin:0 auto}
-  .coach,.box{padding:30px 24px}
+  .stage .pic{width:min(86%,380px);margin:0 auto}
+  .coach,.box,.prog{padding:30px 24px}
   .fab{display:inline-flex}
 }
 @media (max-width:380px){.brand .wm b span{display:none}.links a{padding:8px 6px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 span,.hero p.lead,.hero .cta,.motto,.print,.seal{opacity:1!important;transform:none}.enso path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 span,.hero p.lead,.hero .cta,.print,.seal{opacity:1!important;transform:none;filter:none}.sp .w>span{transform:none}.enso path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div class="prog-bar" id="pbar"></div>
 <div class="banner">Concept preview by <a href="https://pacecraftweb.com">Pacecraft</a>, not affiliated with MJK Academy. Built as a free sample.</div>
 
 <nav id="nav"><div class="wrap in">
@@ -228,44 +232,46 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
   <div class="links" id="links"><a class="hide-m" href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#reviews">Reviews</a><a href="#visit">Timings</a><a class="btn hide-m" href="https://wa.me/919730018299">Book a trial</a></div>
 </div></nav>
 
-<header class="hero" id="top">
-  <span class="bgk" aria-hidden="true">永</span>
+<header class="hero" id="top" data-bg="#fffaf2">
+  <span class="bgk" id="bgk" aria-hidden="true">永</span>
   <div class="wrap grid">
     <div>
-      <span class="label"><span class="kj">道場</span>Karate · Dance · Fitness</span>
+      <span class="label">Karate · Dance · Fitness</span>
       <h1><span style="--i:0">Fit.</span><span style="--i:1">Focused.</span><span class="r" style="--i:2">Fearless.</span></h1>
       <p class="lead">Karate and dance for kids from age 3, plus intense evening workouts for adults. Training Wanowrie since 2009.</p>
       <div class="cta"><a class="btn" href="https://wa.me/919730018299">Book a trial class</a><a class="btn line" href="#programs">See programs</a></div>
-      <div class="motto">Perform to inspire</div>
     </div>
     <div class="frame">
-      <svg class="enso" viewBox="0 0 400 400" aria-hidden="true"><path d="M262 58 C 352 92 382 196 338 276 C 292 360 172 382 100 322 C 30 264 34 150 98 92 C 140 54 196 44 240 52"/></svg>
-      <figure class="print"><img src="img/show.jpg" alt="MJK Academy students on stage at the academy's annual show"><figcaption>The annual MJK show</figcaption></figure>
+      <svg class="enso" id="enso" viewBox="0 0 400 400" aria-hidden="true"><path d="M262 58 C 352 92 382 196 338 276 C 292 360 172 382 100 322 C 30 264 34 150 98 92 C 140 54 196 44 240 52"/></svg>
+      <figure class="print" id="print"><img src="img/show.jpg" alt="MJK Academy students on stage at the academy's annual show"><figcaption>The annual MJK show</figcaption></figure>
       <div class="seal" aria-hidden="true">永心</div>
     </div>
   </div>
   <div class="wrap">
-    <div class="stats rv">
-      <div><b><span data-count="4.9" data-dec="1">4.9</span><em>★</em></b><span>Google rating</span></div>
-      <div><b data-count="505">505</b><span>Family reviews</span></div>
-      <div><b><span data-count="3">3</span><em>+</em></b><span>Starting age</span></div>
-      <div><b>2009</b><span>Established</span></div>
+    <div class="stats">
+      <div class="rv"><b><span data-count="4.9" data-dec="1">4.9</span><em>★</em></b><span>Google rating</span></div>
+      <div class="rv" style="--d:1"><b data-count="505">505</b><span>Family reviews</span></div>
+      <div class="rv" style="--d:2"><b><span data-count="3">3</span><em>+</em></b><span>Starting age</span></div>
+      <div class="rv" style="--d:3"><b data-count="2009" data-plain>2009</b><span>Established</span></div>
     </div>
   </div>
 </header>
 
-<div class="wave" aria-hidden="true"></div>
+<div class="mq" aria-hidden="true">
+  <div class="row" data-mq="-1"><span>Karate</span><i>✦</i><span>Dance</span><i>✦</i><span>Fitness</span><i>✦</i><span>Kickboxing</span><i>✦</i><span>Karate</span><i>✦</i><span>Dance</span><i>✦</i><span>Fitness</span><i>✦</i><span>Kickboxing</span><i>✦</i></div>
+  <div class="row" data-mq="1"><span>Perform to inspire</span><i>✦</i><span>Since 2009</span><i>✦</i><span>Perform to inspire</span><i>✦</i><span>Since 2009</span><i>✦</i><span>Perform to inspire</span><i>✦</i></div>
+</div>
 
-<section id="programs">
+<section id="programs" data-bg="#fff3dc">
   <div class="wrap">
-    <div class="sh"><span class="num rv">一</span><div><h2 class="rv" style="--d:1">Something for <em>every age.</em></h2><p class="rv" style="--d:2">Discipline, fitness and fun in one place, from toddlers to parents.</p></div></div>
+    <div class="sh"><div><span class="num rv"><b>01</b>Programs</span><h2 class="sp">Something for <em>every age.</em></h2></div><p class="rv" style="--d:2">Discipline, fitness and fun in one place, from toddlers to parents.</p></div>
     <div class="progs">
-      <a class="prog rv" href="https://wa.me/919730018299"><span class="tag">Most loved</span><span class="big">空手</span><span class="rd">Karate · Kickboxing</span><h3>Karate &amp; kickboxing</h3><p>Safe, structured training that builds discipline, confidence and strength, from age 3. Students compete and win at championships.</p><span class="go">Book a trial →</span></a>
-      <a class="prog rv" style="--d:1" href="https://wa.me/919730018299"><span class="big">舞</span><span class="rd">Dance · Kids</span><h3>Dance</h3><p>Weekly sessions that mix training and fun, with a stage to perform on at MJK's own shows.</p><span class="go">Book a trial →</span></a>
-      <a class="prog rv" style="--d:2" href="https://wa.me/919730018299"><span class="big">力</span><span class="rd">Fitness · Adults</span><h3>Evening workouts</h3><p>Five days, five different intense workouts. Never easy, always worth it.</p><span class="go">Book a trial →</span></a>
+      <a class="prog rv" data-tilt href="https://wa.me/919730018299"><span class="tag">Most loved</span><span class="kjc" aria-hidden="true">空手</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 0 1 4 0v3"/><path d="M11 10V6a2 2 0 0 1 4 0v4"/><path d="M15 10V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg></span><span class="rd">Kids &amp; teens · age 3+</span><h3>Karate &amp; kickboxing</h3><p>Safe, structured training that builds discipline, confidence and strength. Students compete and win at championships.</p><span class="go">Book a trial <span>→</span></span></a>
+      <a class="prog rv" data-tilt style="--d:1" href="https://wa.me/919730018299"><span class="kjc" aria-hidden="true">舞</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="rd">Kids · weekly batches</span><h3>Dance</h3><p>Sessions that mix training and fun, with a real stage to perform on at MJK's own shows.</p><span class="go">Book a trial <span>→</span></span></a>
+      <a class="prog rv" data-tilt style="--d:2" href="https://wa.me/919730018299"><span class="kjc" aria-hidden="true">力</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span><span class="rd">Adults · evenings</span><h3>Evening workouts</h3><p>Five days, five different intense workouts. Never easy, always worth it.</p><span class="go">Book a trial <span>→</span></span></a>
     </div>
     <details class="album rv" id="album">
-      <summary><span class="t"><span class="kj">写真</span><span>Photo album<br><small>Six moments from classes, championships and the studio</small></span></span><span class="pm" aria-hidden="true">+</span></summary>
+      <summary><span class="t">See inside MJK<small>Six photos from classes, championships and the studio</small></span><span class="thumbs" aria-hidden="true"><img src="img/medals.jpg" alt=""><img src="img/championship.jpg" alt=""><img src="img/class1.jpg" alt=""></span><span class="pm" aria-hidden="true">+</span></summary>
       <div class="inner">
         <div class="rail" id="rail">
           <figure class="shot"><img src="img/medals.jpg" alt="MJK karate students holding their medals and trophy" draggable="false" style="object-position:50% 30%"><figcaption>Our medal winners</figcaption></figure>
@@ -281,29 +287,36 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
   </div>
 </section>
 
-<section class="ink" id="coaches">
+<section id="coaches" data-bg="#141110" data-dark>
   <div class="wrap">
-    <div class="sh"><span class="num rv">二</span><div><h2 class="rv" style="--d:1">Your <em>senseis.</em></h2><p class="rv" style="--d:2">Two coaches who know every student by name.</p></div></div>
+    <div class="sh"><div><span class="num rv"><b>02</b>Coaches</span><h2 class="sp">Your <em>senseis.</em></h2></div><p class="rv" style="--d:2">Two coaches who know every student by name.</p></div>
     <div class="coaches">
-      <div class="coach rv"><span class="bk" aria-hidden="true">師範</span><span class="role">Karate · Fitness</span><h3>Dr. MayurJeet Singh</h3><p>Leads the karate training and the evening workouts. Parents say his personal attention makes children confident, disciplined and ready for any challenge.</p><q>Due to his excellent training and personal attention, our children became so confident to face any types of challenges.<small>Sonali K., parent of two for 4 years</small></q></div>
-      <div class="coach rv" style="--d:1"><span class="bk" aria-hidden="true">先生</span><span class="role">Dance</span><h3>Sejal Ma'am</h3><p>Runs the dance classes, where shy kids become happy performers on stage at MJK's own shows.</p><q>Great dance sessions for kids every week. My kid loves the way training and fun is combined together here.<small>Jitendra J., parent</small></q></div>
+      <div class="coach rv"><span class="bk" data-drift="-40" aria-hidden="true">師範</span><span class="role">Karate · Fitness</span><h3>Dr. MayurJeet Singh</h3><p>Leads the karate training and the evening workouts. Parents say his personal attention makes children confident, disciplined and ready for any challenge.</p><q>Due to his excellent training and personal attention, our children became so confident to face any types of challenges.<small>Sonali K., parent of two for 4 years</small></q></div>
+      <div class="coach rv" style="--d:1"><span class="bk" data-drift="-60" aria-hidden="true">先生</span><span class="role">Dance</span><h3>Sejal Ma'am</h3><p>Runs the dance classes, where shy kids become happy performers on stage at MJK's own shows.</p><q>Great dance sessions for kids every week. My kid loves the way training and fun is combined together here.<small>Jitendra J., parent</small></q></div>
     </div>
   </div>
 </section>
 
-<section class="stage" id="shows">
+<section class="stage" id="shows" data-bg="#fdebe4">
   <div class="wrap grid">
     <div>
-      <div class="sh" style="margin-bottom:0"><span class="num rv">三</span><div><h2 class="rv" style="--d:1">Every student gets a <em>stage.</em></h2><p class="rv" style="--d:2">Our dance and karate show gives every child a moment in the spotlight, and a confidence boost that lasts long after the curtain comes down.</p></div></div>
+      <span class="num rv"><b>03</b>The MJK show</span>
+      <h2 class="sp">Every student gets a <em>stage.</em></h2>
+      <p class="rv" style="--d:2;color:var(--mut);margin-top:18px;max-width:46ch;font-size:17px">Our dance and karate show gives every child a moment in the spotlight, and a confidence boost that lasts long after the curtain comes down.</p>
       <blockquote class="rv" style="--d:3">My daughter was pretty shy and never wanted to perform in front of anyone. But Sejal teacher has really turned her around.<small>Pooja R., parent</small></blockquote>
     </div>
-    <figure class="pic rv" style="--d:1"><img src="img/lavani.jpg" alt="A young MJK student performing a Lavani dance on stage"><figcaption>On stage at the MJK show</figcaption><span class="seal" aria-hidden="true">舞台</span></figure>
+    <div style="position:relative">
+      <span class="spark" data-drift="-120" style="left:-20px;top:10%">✦</span>
+      <span class="spark" data-drift="-60" style="right:-10px;top:40%;font-size:18px;color:var(--red)">✦</span>
+      <span class="spark" data-drift="-180" style="left:20%;bottom:-20px;font-size:16px">✦</span>
+      <figure class="pic" id="stagepic"><img src="img/lavani.jpg" alt="A young MJK student performing a Lavani dance on stage"><figcaption>On stage at the MJK show</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section id="reviews" style="padding-top:0">
+<section id="reviews" data-bg="#fffaf2">
   <div class="wrap">
-    <div class="sh"><span class="num rv">四</span><div><h2 class="rv" style="--d:1">Loved by <em>505 families.</em></h2><div class="gbar rv" style="--d:2"><b>4.9</b><span>★★★★★</span>on Google</div></div></div>
+    <div class="sh"><div><span class="num rv"><b>04</b>Reviews</span><h2 class="sp">Loved by <em>505 families.</em></h2></div><div class="gbar rv" style="--d:2"><b>4.9</b><span>★★★★★</span>on Google</div></div>
     <div class="revs">
       <div class="rev hl rv"><div class="st">★★★★★</div><p>“Our both the kids have grown in confidence, discipline, and physical fitness.”</p><div class="who">Sonali K.</div></div>
       <div class="rev rv" style="--d:1"><div class="st">★★★★★</div><p>“The coach is brilliant and master in training kids even toddlers. I am happy the way my daughter who is 3 years is learning to listen instructions.”</p><div class="who">Mukta B.</div></div>
@@ -315,11 +328,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
   </div>
 </section>
 
-<div class="wave" aria-hidden="true"></div>
-
-<section id="visit">
+<section id="visit" data-bg="#fff3dc">
   <div class="wrap">
-    <div class="sh"><span class="num rv">五</span><div><h2 class="rv" style="--d:1">Come train <em>with us.</em></h2><p class="rv" style="--d:2">Shop No. 20, Sacred World, above McDonald's, Wanowrie.</p></div></div>
+    <div class="sh"><div><span class="num rv"><b>05</b>Visit</span><h2 class="sp">Come train <em>with us.</em></h2></div><p class="rv" style="--d:2">Shop No. 20, Sacred World, above McDonald's, Wanowrie.</p></div>
     <div class="visit">
       <div class="box rv">
         <h3>Timings</h3>
@@ -334,8 +345,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
           <li data-d="0"><span>Sunday</span><span>8:00 am – 2:00 pm</span></li>
         </ul>
       </div>
-      <div class="box dk rv" style="--d:1"><span class="bk" aria-hidden="true">道</span>
-        <div><h3 style="color:#fbf6ec">Book a trial class</h3><p>Message us on WhatsApp with your child's age (or yours!) and we'll suggest the right batch.</p>
+      <div class="box rd rv" style="--d:1"><span class="ring" data-drift="-80" aria-hidden="true"></span>
+        <div><h3>Book a trial class</h3><p>Message us on WhatsApp with your child's age (or yours!) and we'll suggest the right batch.</p>
         <p class="addr"><b>MJK Academy</b><br>Shop No. 20, Sacred World, 1st Floor, above McDonald's, next to Atlantis Restaurant, Wanowrie, Pune 411040</p></div>
         <div class="btns"><a class="btn" href="https://wa.me/919730018299">WhatsApp us</a><a class="btn line" href="tel:+919730018299">Call 97300 18299</a></div>
       </div>
@@ -354,12 +365,19 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.rv').forEach(el=>io.observe(el));
-if(!RM){const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now()+200;el.textContent=(0).toFixed(dec);
-  const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1500));el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
+// split headings into words
+$$('.sp').forEach(h=>{let k=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;i.style.setProperty('--k',k++);w.append(i);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,.sp').forEach(el=>io.observe(el));
+// counters
+if(!RM){const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),from='plain' in el.dataset?1990:0,t0=performance.now()+250;
+  const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=(from+(to-from)*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
   $$('[data-count]').forEach(el=>co.observe(el));}
-// photo album: one whole photo per step
+// background colour per section
+const body=document.body,bgSecs=$$('[data-bg]');
+const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){body.style.setProperty('--bg',e.target.dataset.bg);body.classList.toggle('dark','dark' in e.target.dataset)}}),{rootMargin:'-50% 0px -50% 0px'});
+bgSecs.forEach(s=>bo.observe(s));
+// album
 const rail=$('#rail'),shots=$$('.shot',rail),dots=$('#dots');
 shots.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
 const step=()=>shots[1].offsetLeft-shots[0].offsetLeft;
@@ -372,11 +390,23 @@ let down=false,sx=0,sl=0,moved=0;
 rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=rail.scrollLeft;moved=0;rail.classList.add('drag')});
 addEventListener('pointermove',e=>{if(!down)return;moved=e.clientX-sx;rail.scrollLeft=sl-moved});
 addEventListener('pointerup',()=>{if(!down)return;down=false;rail.classList.remove('drag');const base=Math.round(sl/step());go(Math.abs(moved)>60?base+(moved<0?1:-1):base)});
+// tilt cards
+if(!RM&&matchMedia('(hover:hover)').matches)$$('[data-tilt]').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 // nav
 const nav=$('#nav');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['programs','coaches','reviews','visit'].forEach(id=>so.observe(document.getElementById(id)));
-addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>10),{passive:true});
+// scroll-driven motion
+const pbar=$('#pbar'),bgk=$('#bgk'),enso=$('#enso'),print=$('#print'),stagepic=$('#stagepic'),mqs=$$('[data-mq]'),drifts=$$('[data-drift]');
+let tick=false;
+function frame(){tick=false;const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  pbar.style.transform=`scaleX(${max>0?y/max:0})`;nav.classList.toggle('sc',y>10);
+  if(RM)return;
+  if(y<vh*1.4){bgk.style.transform=`translateY(${y*.25}px) rotate(${y*.03}deg)`;enso.style.transform=`translate(-50%,-50%) rotate(${-8+y*.12}deg) scale(${1+y*.0004})`;print.style.transform=`translateY(${y*-.08}px) rotate(${-2+y*.01}deg)`}
+  mqs.forEach(r=>{const b=r.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const p=(vh-b.top)/(vh+b.height);r.style.transform=`translateX(${(r.dataset.mq>0?-40+p*30:-p*30)}%)`});
+  drifts.forEach(el=>{const b=el.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const c=(b.top+b.height/2-vh/2)/vh;el.style.transform=`translateY(${c*-(+el.dataset.drift)}px)`});
+  const sb=stagepic.getBoundingClientRect();if(sb.bottom>0&&sb.top<vh){const c=(sb.top+sb.height/2-vh/2)/vh;stagepic.style.transform=`rotate(${1.5+c*8}deg) translateY(${c*40}px)`}}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
 const fab=$('#fab');new IntersectionObserver(es=>es.forEach(e=>fab.style.visibility=e.isIntersecting?'hidden':'')).observe($('#visit'));
 // open now (IST)
 const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
