@@ -95,6 +95,8 @@ function frame(){
   // laptop screen scrolls with the page
   if(laptopImg&&webSec){const r=webSec.getBoundingClientRect();const p=clamp((vh-r.top)/(r.height+vh));
     const box=laptopImg.parentElement;const max=laptopImg.offsetHeight-box.clientHeight;laptopImg.style.transform=`translateY(${-smooth(p)*max}px)`}
+  if(liveScreens.length&&devs){const r=devs.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=smooth(clamp((vh-r.top)/(r.height+vh)));
+    liveScreens.forEach(sc=>{const f=$('iframe',sc);try{const w=f.contentWindow,d=w&&w.document.documentElement;if(!d)return;const y=Math.round(p*.85*(d.scrollHeight-w.innerHeight));if(Math.abs(w.scrollY-y)>1)w.scrollTo({top:y,behavior:'instant'})}catch(e){}})}}
   // parallax on [data-par]
   $$('[data-par]').forEach(el=>{const r=el.getBoundingClientRect();const c=(r.top+r.height/2-vh/2)/vh;el.style.translate=`0 ${c*(+el.dataset.par)}px`});
   requestAnimationFrame(frame);
@@ -102,11 +104,19 @@ function frame(){
 if(RM){seqs.forEach(s=>s.loadAll())}
 requestAnimationFrame(frame);
 
+// live sample sites inside the laptop and phone
+const liveScreens=$$('.screen.live'),devs=$('.devices');let liveSrc=null;
+function fitLive(){liveScreens.forEach(sc=>{const f=$('iframe',sc),w=+sc.dataset.w,h=+sc.dataset.h;f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${sc.clientWidth/w})`})}
+function loadLive(src){if(src===liveSrc)return;liveSrc=src;liveScreens.forEach(sc=>{const f=$('iframe',sc);f.classList.remove('ready');
+  setTimeout(()=>{f.onload=()=>{try{const st=f.contentDocument.createElement('style');st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';f.contentDocument.head.appendChild(st)}catch(e){}f.classList.add('ready')};f.src=src},f.src?350:0)})}
+function setSample(b){const cap=$('#sCap'),op=$('#sOpen');if(cap)cap.textContent=b.dataset.cap;if(op)op.href=b.dataset.src;loadLive(b.dataset.src)}
+if(liveScreens.length){fitLive();addEventListener('resize',fitLive);
+  const lo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lo.disconnect();loadLive($('.sseg button.on').dataset.src)}},{rootMargin:'100% 0px'});lo.observe(liveScreens[0])}
 // segmented control (pricing)
 $$('.seg').forEach(seg=>{const knob=$('.knob',seg),btns=$$('button',seg);
   const place=b=>{knob.style.left=b.offsetLeft+'px';knob.style.width=b.offsetWidth+'px'};
   btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});place(b);
-    $$('.plans').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))}));
+    if(seg.hasAttribute('data-samples'))setSample(b);else $$('.plans').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))}));
   addEventListener('load',()=>place($('button.on',seg)));place($('button.on',seg));addEventListener('resize',()=>place($('button.on',seg)));
 });
 

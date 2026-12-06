@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Little Loaf Bakery — demo site by Pacecraft</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6e6;--butter:#ffd84d;--tomato:#ff5a36;--cocoa:#2a1a12;--mint:#bfe8cf;--pink:#ffc6d3;--ink2:#6d5547;--ease:cubic-bezier(.2,.8,.2,1);--bounce:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--cream);color:var(--cocoa);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.d{font-family:"Bricolage Grotesque",Inter,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.demo-banner{background:var(--cocoa);color:var(--cream);text-align:center;font:500 13px Inter;padding:8px 16px}
+.demo-banner a{font-weight:700;color:var(--butter)}
+nav .in{display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Bricolage Grotesque";letter-spacing:-.03em;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;color:var(--cream);font-style:normal;font-size:18px;transform:rotate(-12deg)}
+.links{display:flex;gap:8px;align-items:center;font-weight:500;font-size:15px}
+.links a:not(.btn){padding:8px 14px;border-radius:999px;transition:background .3s}
+.links a:not(.btn):hover{background:var(--butter)}
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:var(--cocoa);color:var(--cream);padding:15px 26px;border-radius:999px;font:700 16px "Bricolage Grotesque";transition:transform .4s var(--bounce),box-shadow .4s;box-shadow:0 4px 0 #000}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 7px 0 #000}
+.btn.t{background:var(--tomato);color:#fff;box-shadow:0 4px 0 #b8321a}
+.btn.t:hover{box-shadow:0 7px 0 #b8321a}
+.btn.sm{padding:10px 18px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:40px 0 110px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font:800 clamp(56px,10.5vw,150px)/.98 "Bricolage Grotesque";letter-spacing:-.05em;max-width:9ch}
+.hero h1 .hl{position:relative;display:inline-block;color:var(--tomato)}
+.hero h1 .hl svg{position:absolute;left:-4%;bottom:-.12em;width:108%;height:.3em;overflow:visible}
+.hero h1 .hl path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.2s var(--ease) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1 .ln{display:block;opacity:0;transform:translateY(60px) rotate(3deg);animation:pop .9s var(--bounce) forwards;animation-delay:calc(.1s + var(--i)*.12s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:28px 0 32px;color:var(--ink2);opacity:0;animation:pop .9s var(--ease) .6s forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:pop .9s var(--ease) .75s forwards}
+.sticker{position:absolute;right:max(22px,calc((100vw - 1160px)/2 + 22px));top:30px;width:clamp(120px,14vw,170px);aspect-ratio:1;z-index:3}
+.sticker svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.sticker b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(30px,3.5vw,44px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;z-index:1;will-change:transform}
+.float svg{width:100%;height:100%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+.f1{width:clamp(130px,16vw,220px);right:12%;top:42%}
+.f2{width:clamp(90px,10vw,140px);right:34%;top:12%}
+.f2 svg{animation-delay:-1.5s}
+.f3{width:clamp(110px,13vw,180px);right:-1%;bottom:4%}
+.f3 svg{animation-delay:-3s}
+.f4{width:clamp(70px,8vw,110px);right:40%;bottom:8%}
+.f4 svg{animation-delay:-2s}
+/* ticker */
+.tick{background:var(--tomato);color:#fff;transform:rotate(-2deg);margin:0 -20px;padding:18px 0;overflow:hidden;position:relative;z-index:4;box-shadow:0 10px 0 var(--cocoa)}
+.tick .tr{display:flex;gap:34px;width:max-content;font:800 clamp(26px,3.4vw,40px)/1 "Bricolage Grotesque";letter-spacing:-.02em;animation:mq 28s linear infinite;align-items:center}
+.tick .tr i{font-style:normal;color:var(--butter)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(90px,11vw,140px) 0}
+h2{font:800 clamp(44px,6.4vw,88px)/.95 "Bricolage Grotesque";letter-spacing:-.045em}
+h2 em{font-style:normal;color:var(--tomato)}
+.lead{color:var(--ink2);font-size:clamp(17px,1.9vw,20px);max-width:42ch;margin-top:18px}
+.rv{opacity:0;transform:translateY(50px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--bounce);transition-delay:calc(var(--d,0)*.08s)}
+.rv.in{opacity:1;transform:none}
+/* menu */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:2px solid var(--cocoa);background:transparent;padding:10px 18px;border-radius:999px;font:700 15px "Bricolage Grotesque";cursor:pointer;color:var(--cocoa);transition:background .3s,color .3s,transform .3s var(--bounce)}
+.filters button:hover{transform:translateY(-2px)}
+.filters button.on{background:var(--cocoa);color:var(--cream)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.item{border-radius:26px;padding:22px;position:relative;transition:transform .5s var(--bounce),opacity .4s;transform-style:preserve-3d;cursor:default}
+.item.hide{display:none}
+.item.pop{animation:ipop .6s var(--bounce) both;animation-delay:calc(var(--i)*.05s)}
+@keyframes ipop{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.item .art{aspect-ratio:1;display:grid;place-items:center;margin-bottom:16px;transition:transform .6s var(--bounce)}
+.item:hover .art{transform:scale(1.08) rotate(-6deg)}
+.item .art svg{width:72%}
+.item h3{font:700 21px/1.15 "Bricolage Grotesque";letter-spacing:-.02em}
+.item p{font-size:14px;color:var(--ink2);margin:4px 0 14px}
+.item .pr{display:flex;justify-content:space-between;align-items:center;font:800 20px "Bricolage Grotesque"}
+.item .add{width:38px;height:38px;border-radius:50%;background:var(--cocoa);color:var(--cream);display:grid;place-items:center;font-size:22px;border:0;cursor:pointer;transition:transform .4s var(--bounce),background .3s}
+.item .add:hover{transform:rotate(90deg) scale(1.1);background:var(--tomato)}
+.item .badge{position:absolute;top:16px;left:16px;background:var(--cocoa);color:var(--cream);font:700 12px "Bricolage Grotesque";padding:5px 10px;border-radius:999px;transform:rotate(-6deg)}
+.c-b{background:var(--butter)}.c-p{background:var(--pink)}.c-m{background:var(--mint)}.c-w{background:#fff;box-shadow:inset 0 0 0 2px #f1e4cc}
+/* basket toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--cocoa);color:var(--cream);padding:14px 16px 14px 22px;border-radius:999px;display:flex;gap:16px;align-items:center;z-index:50;transition:transform .6s var(--bounce);font-weight:500;font-size:15px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.toast b{background:var(--butter);color:var(--cocoa);border-radius:999px;padding:8px 16px;font:700 14px "Bricolage Grotesque"}
+.toast .ct{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--tomato);color:#fff;font-weight:700;font-size:13px;margin-right:6px}
+.toast .ct.bump{animation:bump .4s var(--bounce)}
+@keyframes bump{50%{transform:scale(1.4)}}
+/* cakes / steps */
+.cake{background:var(--cocoa);color:var(--cream);border-radius:44px;margin:0 22px;padding:clamp(60px,8vw,100px) 0;position:relative;overflow:hidden}
+.cake h2 em{color:var(--butter)}
+.cake .lead{color:#d8c4b4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.step{background:#3a271d;border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.step .n{font:800 80px/1 "Bricolage Grotesque";color:var(--tomato);letter-spacing:-.05em}
+.step h3{font:700 24px "Bricolage Grotesque";margin:16px 0 6px}
+.step p{color:#d8c4b4;font-size:15px}
+.cake .sprinkles{position:absolute;inset:0;pointer-events:none}
+.cake .sprinkles i{position:absolute;width:6px;height:18px;border-radius:4px;animation:fall linear infinite;opacity:.8}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(900px) rotate(540deg)}}
+/* reviews wall */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.rev{border-radius:26px;padding:28px;font:500 clamp(19px,1.8vw,22px)/1.35 "Bricolage Grotesque";letter-spacing:-.01em;transition:transform .5s var(--bounce)}
+.rev:nth-child(1){transform:rotate(-2deg)}.rev:nth-child(2){transform:rotate(1.5deg)}.rev:nth-child(3){transform:rotate(-1deg)}
+.rev:hover{transform:rotate(0) scale(1.03)}
+.rev b{display:block;margin-top:18px;font:600 14px Inter;color:var(--ink2)}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+.box{border-radius:30px;padding:34px;background:#fff;box-shadow:inset 0 0 0 2px #f1e4cc}
+.box h3{font:800 30px "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:12px}
+.status{display:inline-flex;align-items:center;gap:10px;font:700 16px "Bricolage Grotesque";padding:8px 16px;border-radius:999px;background:var(--mint);margin-bottom:18px}
+.status i{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 rgba(31,157,85,.6);animation:pulse 1.8s infinite}
+.status.closed{background:var(--pink)}.status.closed i{background:var(--tomato);animation:none}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(31,157,85,0)}}
+.box ul{list-style:none}
+.box li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px dashed #f1e4cc;font-weight:500}
+.box.y{background:var(--butter);box-shadow:none}
+.box.y p{color:var(--cocoa);margin-bottom:22px;font-size:17px}
+.apps{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.apps span{background:var(--cream);padding:10px 16px;border-radius:999px;font:700 14px "Bricolage Grotesque"}
+footer{padding:60px 0 30px;overflow:hidden}
+footer .big{font:800 clamp(54px,13vw,190px)/.9 "Bricolage Grotesque";letter-spacing:-.06em;color:var(--tomato);white-space:nowrap}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:26px}
+@media (max-width:900px){
+  .links a:not(.btn){display:none}
+  .menu{grid-template-columns:repeat(2,1fr);gap:12px}
+  .item{padding:16px;border-radius:22px}
+  .item h3{font-size:18px}
+  .steps,.wall,.visit{grid-template-columns:1fr}
+  .f1{right:-2%;top:auto;bottom:34px;width:150px}.f2,.f3{display:none}.f4{right:auto;left:46%;bottom:120px;width:56px}
+  .hero{padding-bottom:210px}
+  .sticker{top:auto;bottom:40px;left:22px;right:auto}
+  .cake{margin:0 10px;border-radius:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero p,.hero .cta,.hero h1 .ln{opacity:1;transform:none}.hero h1 .hl path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="demo-banner">Demo site for a fictional bakery, built by <a href="../../">Pacecraft</a>. Want one like this? <a href="../../#contact">Get a free preview →</a></div>
+
+<nav><div class="in wrap" style="padding-left:22px;padding-right:22px">
+  <a class="logo" href="#"><i>✿</i>Little Loaf</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a><a class="btn t sm" href="#menu">Order now</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="sticker" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="cp" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="98" fill="#ffd84d"/><text font-family="Bricolage Grotesque" font-weight="800" font-size="18" letter-spacing="2" fill="#2a1a12"><textPath href="#cp" textLength="462" lengthAdjust="spacing">FRESH EVERY MORNING ✿ SINCE 2016 ✿ </textPath></text></svg>
+    <b>🥐</b>
+  </div>
+  <div class="wrap">
+    <h1><span class="ln" style="--i:0">Baked</span><span class="ln" style="--i:1">fresh at</span><span class="ln" style="--i:2"><span class="hl">7&nbsp;am<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14C50 4 120 2 198 10" fill="none" stroke="#ffd84d" stroke-width="8" stroke-linecap="round"/></svg></span>.</span></h1>
+    <p>Sourdough, buttery croissants and celebration cakes from a tiny oven in Baner. Gone by evening, back again tomorrow.</p>
+    <div class="cta"><a class="btn t" href="#menu">See today's menu</a><a class="btn" href="#cakes">Order a cake</a></div>
+  </div>
+  <!-- floating pastries -->
+  <div class="float f1" data-depth="28" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="#f0a35e"/><circle cx="100" cy="100" r="76" fill="#ff8fb0"/><path d="M40 92c10-6 18 4 28-2s14-14 26-8 18 12 30 6 18-4 26 6" fill="none" stroke="#ff6f99" stroke-width="10" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="100" r="26" fill="#fff6e6"/><g stroke-width="7" stroke-linecap="round"><path d="M64 70l10 6" stroke="#ffd84d"/><path d="M128 62l8-8" stroke="#bfe8cf"/><path d="M146 110l10 4" stroke="#fff"/><path d="M70 136l-6 10" stroke="#6ec6ff"/><path d="M120 142l10 6" stroke="#ffd84d"/><path d="M52 108l-10 2" stroke="#fff"/><path d="M96 54l2-10" stroke="#ff5a36"/></g></svg></div>
+  <div class="float f2" data-depth="-20" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#d9a066"/><circle cx="100" cy="100" r="80" fill="none" stroke="#b97a40" stroke-width="6"/><g fill="#4a2a18"><circle cx="72" cy="78" r="11"/><circle cx="122" cy="68" r="9"/><circle cx="132" cy="118" r="12"/><circle cx="84" cy="130" r="10"/><circle cx="104" cy="100" r="7"/></g></svg></div>
+  <div class="float f3" data-depth="36" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M40 70h120l-12 100a12 12 0 01-12 10H64a12 12 0 01-12-10z" fill="#fff"/><path d="M46 104h108l-4 34H50z" fill="#ff5a36"/><path d="M160 92c26 0 26 40 0 40" fill="none" stroke="#fff" stroke-width="12"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M78 50c-8-10 8-16 0-28"><animate attributeName="opacity" values="0;1;0" dur="2.4s" repeatCount="indefinite"/></path><path d="M104 50c-8-10 8-16 0-28"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin=".8s" repeatCount="indefinite"/></path><path d="M130 50c-8-10 8-16 0-28"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></path></g></svg></div>
+  <div class="float f4" data-depth="-30" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 20l18 52 54 2-42 34 16 54-46-32-46 32 16-54-42-34 54-2z" fill="#ffd84d" stroke="#2a1a12" stroke-width="6" stroke-linejoin="round"/></svg></div>
+</header>
+
+<div class="tick" aria-hidden="true"><div class="tr">
+  <span>Butter croissants</span><i>✿</i><span>Country sourdough</span><i>✿</i><span>Cold coffee</span><i>✿</i><span>Tres leches</span><i>✿</i><span>Cinnamon rolls</span><i>✿</i><span>Eggless cakes</span><i>✿</i>
+  <span>Butter croissants</span><i>✿</i><span>Country sourdough</span><i>✿</i><span>Cold coffee</span><i>✿</i><span>Tres leches</span><i>✿</i><span>Cinnamon rolls</span><i>✿</i><span>Eggless cakes</span><i>✿</i>
+</div></div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="rv">Today's <em>menu.</em></h2><p class="lead rv" style="--d:1">Tap + to build your order, then send it to us on WhatsApp.</p></div>
+      <div class="filters rv" style="--d:2" id="filters"><button class="on" data-f="all">Everything</button><button data-f="bread">Breads</button><button data-f="sweet">Sweet</button><button data-f="drink">Drinks</button></div>
+    </div>
+    <div class="menu" id="menuGrid">
+      <div class="item c-b" data-c="bread"><span class="badge">Bestseller</span><div class="art"><svg viewBox="0 0 120 120"><path d="M14 74c0-26 20-44 46-44s46 18 46 44c0 10-8 16-18 16H32c-10 0-18-6-18-16z" fill="#d99a52"/><path d="M36 54c6-6 12-6 18 0M58 50c6-6 12-6 18 0M80 56c6-6 10-4 14 0" stroke="#fff3dc" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><h3>Country sourdough</h3><p>48-hour ferment, crackly crust</p><div class="pr">₹260<button class="add" aria-label="Add sourdough">+</button></div></div>
+      <div class="item c-p" data-c="bread"><div class="art"><svg viewBox="0 0 120 120"><path d="M12 76c10-30 34-46 48-46s38 16 48 46c-14 8-30 6-48 6s-34 2-48-6z" fill="#e8a74e"/><path d="M38 44l6 36M60 34v46M82 44l-6 36" stroke="#c07a2c" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Butter croissant</h3><p>French butter, 27 layers</p><div class="pr">₹140<button class="add" aria-label="Add croissant">+</button></div></div>
+      <div class="item c-m" data-c="sweet"><span class="badge">New</span><div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#d48a4a"/><path d="M60 60m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0M60 60m-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0" fill="none" stroke="#8a4a22" stroke-width="5"/><path d="M30 46c10 6 50 6 60 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div><h3>Cinnamon roll</h3><p>Brown sugar, cream-cheese glaze</p><div class="pr">₹160<button class="add" aria-label="Add cinnamon roll">+</button></div></div>
+      <div class="item c-w" data-c="sweet"><div class="art"><svg viewBox="0 0 120 120"><path d="M20 56h80v40a8 8 0 01-8 8H28a8 8 0 01-8-8z" fill="#ffe9c2"/><path d="M20 56h80v14H20z" fill="#fff"/><path d="M20 56c6 10 14 10 20 0s14 10 20 0 14 10 20 0 14 10 20 0" fill="#fff"/><circle cx="60" cy="40" r="9" fill="#ff5a36"/><path d="M60 31c2-6 6-8 10-8" stroke="#3a8a4a" stroke-width="3" fill="none"/></svg></div><h3>Tres leches</h3><p>Soaked sponge, fresh cream</p><div class="pr">₹220<button class="add" aria-label="Add tres leches">+</button></div></div>
+      <div class="item c-w" data-c="sweet"><div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="#c98a4f"/><g fill="#3d2214"><circle cx="46" cy="50" r="6"/><circle cx="72" cy="46" r="5"/><circle cx="78" cy="72" r="7"/><circle cx="50" cy="78" r="6"/><circle cx="62" cy="62" r="4"/></g></svg></div><h3>Choco-chunk cookie</h3><p>Sea salt, dark chocolate</p><div class="pr">₹90<button class="add" aria-label="Add cookie">+</button></div></div>
+      <div class="item c-b" data-c="drink"><div class="art"><svg viewBox="0 0 120 120"><path d="M34 30h52l-6 72a6 6 0 01-6 6H46a6 6 0 01-6-6z" fill="#fff" opacity=".7"/><path d="M38 52h44l-4 50a6 6 0 01-6 6H48a6 6 0 01-6-6z" fill="#a8683c"/><rect x="48" y="58" width="12" height="12" rx="2" fill="#fff" opacity=".7"/><rect x="62" y="70" width="12" height="12" rx="2" fill="#fff" opacity=".7"/><path d="M68 30l10-20" stroke="#ff5a36" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Cold coffee</h3><p>Slow-brewed, a little sweet</p><div class="pr">₹180<button class="add" aria-label="Add cold coffee">+</button></div></div>
+      <div class="item c-p" data-c="drink"><div class="art"><svg viewBox="0 0 120 120"><path d="M30 48h52v36a18 18 0 01-18 18H48a18 18 0 01-18-18z" fill="#fff"/><path d="M82 56c14 0 14 22 0 22" fill="none" stroke="#fff" stroke-width="7"/><ellipse cx="56" cy="50" rx="24" ry="5" fill="#c8874f"/><path d="M50 50c2-3 10-3 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><h3>Cappuccino</h3><p>Single-origin from Coorg</p><div class="pr">₹170<button class="add" aria-label="Add cappuccino">+</button></div></div>
+      <div class="item c-m" data-c="bread"><div class="art"><svg viewBox="0 0 120 120"><rect x="22" y="40" width="76" height="52" rx="18" fill="#d6a15e"/><rect x="22" y="40" width="76" height="22" rx="11" fill="#e8b878"/><g fill="#5b3a1f"><circle cx="40" cy="52" r="3"/><circle cx="58" cy="48" r="3"/><circle cx="78" cy="54" r="3"/></g></svg></div><h3>Multigrain loaf</h3><p>Seeds, oats, no maida</p><div class="pr">₹220<button class="add" aria-label="Add multigrain loaf">+</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="cakes">
+  <div class="cake">
+    <div class="sprinkles" id="spr" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <h2 class="rv">Cakes for your <em>big days.</em></h2>
+      <p class="lead rv" style="--d:1">Birthdays, anniversaries, baby showers. Eggless on request, ready in 48 hours.</p>
+      <div class="steps">
+        <div class="step rv"><div class="n">01</div><h3>Pick a flavour</h3><p>Chocolate truffle, Belgian chocolate, red velvet, mango, pineapple, biscoff and more.</p></div>
+        <div class="step rv" style="--d:1"><div class="n">02</div><h3>Share your idea</h3><p>Send a photo or describe the theme. We'll sketch it and confirm the price.</p></div>
+        <div class="step rv" style="--d:2"><div class="n">03</div><h3>Pick it up fresh</h3><p>Collect from the shop or get it delivered anywhere in Baner, Aundh and Pashan.</p></div>
+      </div>
+      <div class="rv" style="margin-top:40px"><a class="btn t" href="#" onclick="return false">Plan a cake on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="rv">People <em>love</em> it here.</h2>
+    <div class="wall">
+      <div class="rev c-b rv">“The croissants sell out by 10, and now I know why. Flaky, buttery, perfect.”<b>Neha G. · Google review</b></div>
+      <div class="rev c-p rv" style="--d:1">“Ordered an eggless birthday cake. It looked exactly like the sketch and tasted even better.”<b>Rahul M. · Google review</b></div>
+      <div class="rev c-m rv" style="--d:2">“Our Sunday ritual: sourdough, cold coffee and a cinnamon roll for the road.”<b>Ishita &amp; Karan · Google review</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="rv">Come <em>hungry.</em></h2>
+    <div class="visit">
+      <div class="box rv">
+        <div class="status" id="status"><i></i><span>Checking…</span></div>
+        <h3>Shop 4, Pancard Club Road, Baner</h3>
+        <ul><li><span>Tuesday – Sunday</span><span>7:00 am – 9:00 pm</span></li><li><span>Monday</span><span>Closed (we're resting)</span></li></ul>
+      </div>
+      <div class="box y rv" style="--d:1">
+        <h3>Order from home</h3>
+        <p>WhatsApp us your order before 10 pm and pick it up warm the next morning. Or find us on your favourite app.</p>
+        <a class="btn" href="#" onclick="return false">Order on WhatsApp</a>
+        <div class="apps"><span>Swiggy</span><span>Zomato</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><div class="big" id="big">Little Loaf ✿</div><div class="in"><span>Little Loaf Bakery (fictional bakery) · Demo by Pacecraft</span><span><a href="../../">pacecraftweb.com</a></span></div></div></footer>
+
+<div class="toast" id="toast" role="status"><span><span class="ct" id="ct">0</span>items in your order</span><b>Send on WhatsApp</b></div>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+// filters
+const items=$$('.item');
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));let k=0;
+  items.forEach(it=>{const show=b.dataset.f==='all'||it.dataset.c===b.dataset.f;it.classList.toggle('hide',!show);it.classList.remove('pop');if(show){void it.offsetWidth;it.style.setProperty('--i',k++);it.classList.add('pop')}})});
+// tilt cards
+if(!RM&&matchMedia('(hover:hover)').matches)items.forEach(it=>{it.addEventListener('mousemove',e=>{const r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;it.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});it.addEventListener('mouseleave',()=>it.style.transform='')});
+// basket
+let n=0,tt;const toast=$('#toast'),ct=$('#ct');
+$$('.add').forEach(b=>b.onclick=()=>{n++;ct.textContent=n;ct.classList.remove('bump');void ct.offsetWidth;ct.classList.add('bump');toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),4000)});
+// sprinkles
+const spr=$('#spr'),cols=['#ffd84d','#ff5a36','#bfe8cf','#ffc6d3','#6ec6ff'];
+if(!RM)for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%5];s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*14)+'s';spr.appendChild(s)}
+// parallax: pointer + scroll
+const fl=$$('.float'),big=$('#big');let mx=0,my=0,tick=false;
+const upd=()=>{tick=false;const y=scrollY;fl.forEach(f=>{const d=+f.dataset.depth;f.style.transform=`translate(${mx*d}px,${my*d - y*d*.012}px)`});
+  const br=big.getBoundingClientRect(),bp=Math.min(1,Math.max(0,(innerHeight-br.top)/(innerHeight*.7)));big.style.transform=`translateX(${(1-bp)*30}%)`};
+if(!RM){addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!tick){tick=true;requestAnimationFrame(upd)}});
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+// open status (IST)
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+const open=d!==1&&m>=420&&m<1260,st=$('#status');st.classList.toggle('closed',!open);
+$('span',st).textContent=open?(m>=1200?'Open now · closing soon':'Open now · fresh batch in the oven'):(d===1?'Closed today · back Tuesday 7 am':'Closed now · opens 7 am');
+})();
+</script>
+</body>
+</html>
