@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>MJK Academy · Karate, Dance & Fitness in Wanowrie, Pune (concept preview by Pacecraft)</title>
-<link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo-128.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bk:#0b0b0c;--bk2:#141416;--bk3:#1c1c1f;--y:#ffcf1f;--w:#f6f4ef;--paper:#f4f1ea;--mut:#a09d97;--line:#26262a;--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--bk:#0b0b0c;--bk2:#141416;--bk3:#1c1c1f;--y:#f3c348;--w:#f6f4ef;--paper:#f4f1ea;--mut:#a09d97;--line:#26262a;--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 html,body{overflow-x:clip}
@@ -25,8 +25,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.8);backdrop-filte
 nav.sc{border-color:var(--line)}
 nav .in{display:flex;justify-content:space-between;align-items:center;height:68px;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
-.brand svg{width:42px;height:42px;flex:none;transition:transform .6s var(--ease)}
-.brand:hover svg{transform:rotate(-8deg) scale(1.05)}
+.brand img{width:46px;height:46px;flex:none;border-radius:50%;transition:transform .6s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.05)}
 .brand .wm{display:flex;flex-direction:column;line-height:1}
 .brand .wm b{font:800 23px/1 "Barlow Condensed";letter-spacing:.02em;text-transform:uppercase}
 .brand .wm b span{color:var(--y)}
@@ -35,7 +35,7 @@ nav .in{display:flex;justify-content:space-between;align-items:center;height:68p
 .links a{font:600 14px Inter;color:#cfccc6;padding:9px 14px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
 .links a:hover,.links a.on{background:rgba(255,255,255,.08);color:var(--w)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;background:var(--y);color:var(--bk);padding:15px 26px;border-radius:999px;font:700 15px Inter;transition:transform .4s var(--ease),box-shadow .4s,background .3s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,207,31,.55)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(243,195,72,.55)}
 .btn.ghost{background:rgba(255,255,255,.1);color:var(--w);backdrop-filter:blur(8px)}
 .btn.ghost:hover{background:rgba(255,255,255,.18);box-shadow:none}
 .btn.dark{background:var(--bk);color:var(--w)}
@@ -109,7 +109,7 @@ h2 .y{color:var(--y);font-style:italic;padding-right:.05em}
 /* coaches */
 .coaches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .coach{background:var(--bk2);border:1px solid var(--line);border-radius:var(--r);padding:38px 34px;position:relative;overflow:hidden}
-.coach .mono{position:absolute;right:-10px;bottom:-50px;font:800 240px/1 "Barlow Condensed";color:rgba(255,207,31,.06);transition:transform 1s var(--ease);pointer-events:none}
+.coach .mono{position:absolute;right:-10px;bottom:-50px;font:800 240px/1 "Barlow Condensed";color:rgba(243,195,72,.06);transition:transform 1s var(--ease);pointer-events:none}
 .coach:hover .mono{transform:translateY(-14px) rotate(-4deg)}
 .coach .role{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
 .coach h3{font:800 clamp(34px,3.4vw,46px)/1 "Barlow Condensed";text-transform:uppercase;margin:10px 0 14px}
@@ -118,7 +118,7 @@ h2 .y{color:var(--y);font-style:italic;padding-right:.05em}
 .coach q small{display:block;font-style:normal;color:var(--mut);font-size:13.5px;margin-top:8px}
 /* show */
 .show{position:relative;overflow:hidden}
-.show .glow{position:absolute;right:-10%;top:10%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(circle,rgba(255,207,31,.16),transparent 65%);pointer-events:none}
+.show .glow{position:absolute;right:-10%;top:10%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(circle,rgba(243,195,72,.16),transparent 65%);pointer-events:none}
 .show .grid{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:center;position:relative}
 .show .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;clip-path:inset(12% 12% round 22px);transition:clip-path 1.4s var(--ease)}
 .show .pic.in{clip-path:inset(0 0 round 22px)}
@@ -165,6 +165,7 @@ h2 .y{color:var(--y);font-style:italic;padding-right:.05em}
 .btn.line{background:transparent;color:var(--bk);box-shadow:inset 0 0 0 2px var(--bk)}
 /* footer */
 footer{border-top:1px solid var(--line);padding:56px 0 34px;color:var(--mut);font-size:13.5px}
+footer .brand img{width:64px;height:64px}
 footer .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 footer .top .links a{color:var(--mut)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
@@ -172,7 +173,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 @media (max-width:900px){
   nav .in{height:62px;gap:8px}
   .brand{gap:9px}
-  .brand svg{width:36px;height:36px}
+  .brand img{width:40px;height:40px}
   .brand .wm small{display:none}
   .brand .wm b{font-size:21px}
   .links{gap:0}
@@ -197,19 +198,10 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="16" fill="#ffcf1f"/>
-    <g stroke="#0b0b0c" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M35 23 L27 36"/><path d="M27 36 L55 27.5"/><path d="M27 36 L23.5 46.5 L17.5 55"/>
-      <path d="M34 24.5 L24.5 23.5 L20.5 30"/></g>
-    <circle cx="39.8" cy="15.2" r="5.4" fill="#0b0b0c"/>
-  </symbol>
-</svg>
 <div class="banner">Concept preview by <a href="https://pacecraftweb.com">Pacecraft</a>, not affiliated with MJK Academy. Built as a free sample.</div>
 
 <nav id="nav"><div class="wrap in">
-  <a class="brand" href="#top" aria-label="MJK Academy home"><svg><use href="#mark"/></svg><span class="wm"><b>MJK <span>Academy</span></b><small>Karate · Dance · Fitness</small></span></a>
+  <a class="brand" href="#top" aria-label="MJK Academy home"><img src="img/logo.webp" alt="MJK Academy logo" width="46" height="46"><span class="wm"><b>MJK <span>Academy</span></b><small>Karate · Dance · Fitness</small></span></a>
   <div class="links" id="links"><a class="hide-m" href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#reviews">Reviews</a><a href="#visit">Timings</a><a class="btn hide-m" href="https://wa.me/919730018299">Book a trial</a></div>
 </div></nav>
 
@@ -219,14 +211,14 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
     <span class="kick">Karate · Dance · Fitness</span>
     <h1><span class="ln"><span style="--i:0">Fit.</span></span><span class="ln"><span style="--i:1">Focused.</span></span><span class="ln"><span class="y" style="--i:2">Fearless.</span></span></h1>
     <div class="row">
-      <p>Karate and dance for kids from age 3, plus intense evening workouts for adults. Above McDonald's at Sacred World, Wanowrie.</p>
+      <p>Karate and dance for kids from age 3, plus intense evening workouts for adults. Training Wanowrie since 2009.</p>
       <div class="cta"><a class="btn" href="https://wa.me/919730018299">Book a trial class</a><a class="btn ghost" href="#programs">See programs</a></div>
     </div>
     <div class="stats">
       <div><b><span data-count="4.9" data-dec="1">4.9</span><em>★</em></b><span>Google rating</span></div>
       <div><b data-count="505">505</b><span>Family reviews</span></div>
       <div><b><span data-count="3">3</span><em>+</em></b><span>Starting age</span></div>
-      <div><b><span data-count="7">7</span><em>/7</em></b><span>Days open</span></div>
+      <div><b><span>2009</span></b><span>Established</span></div>
     </div>
   </div>
 </header>
@@ -328,7 +320,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 </section>
 
 <footer><div class="wrap">
-  <div class="top"><a class="brand" href="#top"><svg><use href="#mark"/></svg><span class="wm"><b>MJK <span>Academy</span></b><small>Karate · Dance · Fitness</small></span></a>
+  <div class="top"><a class="brand" href="#top"><img src="img/logo.webp" alt="MJK Academy logo" width="46" height="46"><span class="wm"><b>MJK <span>Academy</span></b><small>Perform to inspire · Estd 2009</small></span></a>
   <div class="links"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#reviews">Reviews</a><a href="#visit">Timings</a></div></div>
   <div class="in"><span>MJK Academy · Sacred World, Wanowrie, Pune 411040</span><span>Concept preview by <a href="https://pacecraftweb.com" style="color:var(--y)">Pacecraft</a></span></div>
 </div></footer>
