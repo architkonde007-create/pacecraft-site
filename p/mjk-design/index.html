@@ -65,7 +65,7 @@ body.dark .more{color:#2997ff}
 .hero .mark{width:60px;height:60px;margin:0 auto 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:50%}
 .hero h1{font-size:clamp(48px,7.4vw,96px);line-height:1;font-weight:700;letter-spacing:-.05em}
 .hero h1 span{display:inline-block}
-.hero .sub{margin:18px auto 0;max-width:720px;font-size:clamp(19px,2.1vw,24px);line-height:1.33;font-weight:500;color:var(--ink2);letter-spacing:-.02em}
+.hero .sub{text-align:center;margin:18px auto 0;max-width:720px;font-size:clamp(19px,2.1vw,24px);line-height:1.33;font-weight:500;color:var(--ink2);letter-spacing:-.02em}
 .hero .sub b{color:var(--ink);font-weight:600}
 .hero .cta{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:24px}
 .hero .mark,.hero h1 span,.hero .sub,.hero .cta{opacity:0;transform:translateY(18px);animation:up 1.1s var(--ease-out) forwards}
@@ -83,7 +83,6 @@ body.dark .more{color:#2997ff}
 .card img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.04);user-select:none;-webkit-user-drag:none;transform:scale(1.04);transition:transform 7s linear}
 .card.on img{transform:scale(1)}
 .card .lab{position:absolute;left:28px;top:24px;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:980px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#1d1d1f;font-size:14px;font-weight:600}
-.card .lab i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .caps{position:relative;height:64px;margin-top:22px}
 .caps p{position:absolute;inset:0;text-align:center;font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.3;opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease;padding:0 22px}
 .caps p span{color:var(--ink2);font-weight:500}
@@ -222,15 +221,15 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <div class="wrap">
       <img class="mark" src="img/logo.webp" alt="MJK Academy" width="72" height="72">
       <h1><span>Perform to&nbsp;</span><span class="gold">inspire.</span></h1>
-      <p class="sub"><b>Dance, karate and kickboxing.</b> Ages 3 and up, in Wanowrie, Pune.</p>
-      <div class="cta"><a class="pill lg" href="#register">Register now</a><a class="more" href="#coaches">Meet the coaches</a></div>
+      <p class="sub"><b>Dance, karate and kickboxing.</b></p>
+      <div class="cta"><a class="more" href="#coaches">Meet the coaches</a></div>
     </div>
 
     <div class="gal" id="gal">
       <div class="track" id="track">
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Dance photo</b><span>Photo coming soon</span></div><span class="lab"><i></i>Dance</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Karate photo</b><span>Photo coming soon</span></div><span class="lab"><i></i>Karate</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Kickboxing photo</b><span>Photo coming soon</span></div><span class="lab"><i></i>Kickboxing</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Dance photo</b><span>Photo coming soon</span></div><span class="lab">Dance</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Karate photo</b><span>Photo coming soon</span></div><span class="lab">Karate</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Kickboxing photo</b><span>Photo coming soon</span></div><span class="lab">Kickboxing</span></figure>
       </div>
       <div class="caps" aria-live="polite">
         <p>Dance. <span>Folk, film and stage. Kids to adults.</span></p>
