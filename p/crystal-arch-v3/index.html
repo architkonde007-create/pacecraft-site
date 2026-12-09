@@ -48,8 +48,8 @@ h2.t{font-size:clamp(30px,3.2vw,46px);line-height:1.3;letter-spacing:-.025em}
 .sticky img{height:40px;filter:brightness(0)}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:6px;background:#000;color:#fff;font:600 14px Satoshi,sans-serif;border:0;cursor:pointer}
 .menu-btn i{display:flex;gap:3px}.menu-btn i b{width:4px;height:4px;border-radius:50%;background:#fff}
-.ovl{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column;padding:28px var(--g) 40px;opacity:0;pointer-events:none;transition:opacity .4s}
-body.menu .ovl{opacity:1;pointer-events:auto}
+.ovl{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column;padding:28px var(--g) 40px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility .4s}
+body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .ovl .top{display:flex;justify-content:space-between;align-items:center}
 .ovl .top img{height:44px}
 .ovl nav{margin:auto 0;display:flex;flex-direction:column;gap:6px}
@@ -66,7 +66,7 @@ body.menu .ovl{opacity:1;pointer-events:auto}
 .hero .sl.on{opacity:1;transform:scale(1)}
 .hero .sl.ph::after{align-items:flex-start;padding-top:130px}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.35) 45%,rgba(0,0,0,.55))}
-.hero .glow{position:absolute;z-index:1;left:-15%;bottom:-48%;width:85%;height:85%;background:radial-gradient(closest-side,rgba(214,180,120,.95),rgba(183,155,111,.6) 45%,rgba(183,155,111,0));filter:blur(20px);pointer-events:none}
+.hero .glow{position:absolute;z-index:1;left:-12%;bottom:-52%;width:95%;height:95%;background:radial-gradient(closest-side,rgba(222,186,124,1),rgba(183,155,111,.75) 42%,rgba(183,155,111,0));filter:blur(20px);pointer-events:none}
 .hero .grid{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);padding:0 var(--g);pointer-events:none}
 .hero .grid i{border-left:1px solid rgba(255,255,255,.07)}.hero .grid i:last-child{border-right:1px solid rgba(255,255,255,.07)}
 .hero-in{position:absolute;z-index:2;left:var(--g);right:var(--g);top:50%;transform:translateY(-38%)}
@@ -135,10 +135,10 @@ body.menu .ovl{opacity:1;pointer-events:auto}
 .spons .c b{color:#fff;font-size:13px;text-align:center;font-weight:500}
 
 /* reviews bento */
-.rev{padding:clamp(80px,9vw,130px) 0;background:var(--soft)}
+.reviews{padding:clamp(80px,9vw,130px) 0;background:var(--soft)}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(160px,auto);gap:14px;margin-top:clamp(36px,5vw,60px)}
 .bx{border-radius:12px;overflow:hidden;position:relative;background:#fff;padding:24px}
-.bx.ph{padding:0}
+.bx.ph{padding:0;background:var(--t)}
 .bx .ov{position:absolute;z-index:2;left:20px;bottom:18px;color:#fff;line-height:1.35}
 .bx .ov b{display:block;font-size:17px}.bx .ov small{opacity:.75;font-size:12.5px}
 .b2{grid-row:span 2}
@@ -349,7 +349,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
   <div class="spons mq" id="clients"><div class="tr" style="--d:70s"><span class="c"><img src="img/logos/client11.jpg" alt="Godrej Properties"></span><span class="c"><img src="img/logos/client1.jpg" alt="Tata"></span><span class="c"><img src="img/logos/client19.jpg" alt="Joyville · Shapoorji Pallonji"></span><span class="c"><img src="img/logos/mahindra.png" alt="Mahindra Holidays"></span><span class="c"><img src="img/logos/client2.jpg" alt="Amanora Park Town"></span><span class="c"><img src="img/logos/Westport-Logo-210x100.jpg" alt="Westport"></span><span class="c"><img src="img/logos/client21.jpg" alt="Poonawalla Group"></span><span class="c"><img src="img/logos/client25.jpg" alt="Skyi"></span><span class="c"><img src="img/logos/client27.jpg" alt="Oxford Realty Group"></span><span class="c"><img src="img/logos/client22.jpg" alt="Primespace Realty"></span><span class="c"><img src="img/logos/client8.jpg" alt="Manav Group"></span><span class="c"><img src="img/logos/client7.jpg" alt="Malkani Properties"></span><span class="c"><img src="img/logos/valay-logo-new.png" alt="Valay Realty"></span><span class="c"><img src="img/logos/client28.jpg" alt="Pride Purple Group"></span><span class="c"><img src="img/logos/client23.jpg" alt="Puranik's"></span><span class="c"><img src="img/logos/client5.jpg" alt="Madhuban Landmarks"></span><span class="c"><img src="img/logos/client12.jpg" alt="Knowledge City"></span><span class="c"><img src="img/logos/client10.jpg" alt="Utsav Homes"></span><span class="c"><img src="img/logos/client13.jpg" alt="Cozy Homes"></span><span class="c"><img src="img/logos/client18.jpg" alt="Almal"></span><span class="c"><img src="img/logos/client3.jpg" alt="Clover Realty"></span><span class="c"><img src="img/logos/client9.jpg" alt="Mohar"></span><span class="c"><img src="img/logos/client24.jpg" alt="Sara"></span><span class="c"><img src="img/logos/client30.jpg" alt="Rainbow Housing"></span><span class="c"><img src="img/logos/client15.jpg" alt="Global Mint Realty"></span><span class="c"><img src="img/logos/client14.jpg" alt="Om Shiv Sai Promoters"></span><span class="c"><img src="img/logos/client16.jpg" alt="Jadhav Associates"></span><span class="c"><img src="img/logos/client26.jpg" alt="Vincent Edukare"></span><span class="c"><img src="img/logos/client17.jpg" alt="Mira Education Trust"></span><span class="c"><img src="img/logos/client6.jpg" alt="[Client name]"></span><span class="c"><b>Manas Lake</b></span><span class="c"><b>Puravankara</b></span><span class="c"><b>Song Bird</b></span><span class="c"><img src="img/logos/client11.jpg" alt="Godrej Properties"></span><span class="c"><img src="img/logos/client1.jpg" alt="Tata"></span><span class="c"><img src="img/logos/client19.jpg" alt="Joyville · Shapoorji Pallonji"></span><span class="c"><img src="img/logos/mahindra.png" alt="Mahindra Holidays"></span><span class="c"><img src="img/logos/client2.jpg" alt="Amanora Park Town"></span><span class="c"><img src="img/logos/Westport-Logo-210x100.jpg" alt="Westport"></span><span class="c"><img src="img/logos/client21.jpg" alt="Poonawalla Group"></span><span class="c"><img src="img/logos/client25.jpg" alt="Skyi"></span><span class="c"><img src="img/logos/client27.jpg" alt="Oxford Realty Group"></span><span class="c"><img src="img/logos/client22.jpg" alt="Primespace Realty"></span><span class="c"><img src="img/logos/client8.jpg" alt="Manav Group"></span><span class="c"><img src="img/logos/client7.jpg" alt="Malkani Properties"></span><span class="c"><img src="img/logos/valay-logo-new.png" alt="Valay Realty"></span><span class="c"><img src="img/logos/client28.jpg" alt="Pride Purple Group"></span><span class="c"><img src="img/logos/client23.jpg" alt="Puranik's"></span><span class="c"><img src="img/logos/client5.jpg" alt="Madhuban Landmarks"></span><span class="c"><img src="img/logos/client12.jpg" alt="Knowledge City"></span><span class="c"><img src="img/logos/client10.jpg" alt="Utsav Homes"></span><span class="c"><img src="img/logos/client13.jpg" alt="Cozy Homes"></span><span class="c"><img src="img/logos/client18.jpg" alt="Almal"></span><span class="c"><img src="img/logos/client3.jpg" alt="Clover Realty"></span><span class="c"><img src="img/logos/client9.jpg" alt="Mohar"></span><span class="c"><img src="img/logos/client24.jpg" alt="Sara"></span><span class="c"><img src="img/logos/client30.jpg" alt="Rainbow Housing"></span><span class="c"><img src="img/logos/client15.jpg" alt="Global Mint Realty"></span><span class="c"><img src="img/logos/client14.jpg" alt="Om Shiv Sai Promoters"></span><span class="c"><img src="img/logos/client16.jpg" alt="Jadhav Associates"></span><span class="c"><img src="img/logos/client26.jpg" alt="Vincent Edukare"></span><span class="c"><img src="img/logos/client17.jpg" alt="Mira Education Trust"></span><span class="c"><img src="img/logos/client6.jpg" alt="[Client name]"></span><span class="c"><b>Manas Lake</b></span><span class="c"><b>Puravankara</b></span><span class="c"><b>Song Bird</b></span></div></div>
 </section>
 
-<section class="rev">
+<section class="reviews">
   <div class="box">
     <p class="eyebrow">Client Reviews</p>
     <h2 class="t">Trusted By Pune's Leading<br>Developers &amp; Institutions.</h2>
