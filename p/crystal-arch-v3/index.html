@@ -123,6 +123,18 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .chips span{font-size:13px;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:6px 14px;color:#222}
 .p-more{display:flex;justify-content:center}
 
+/* interiors */
+.int{padding:clamp(80px,9vw,130px) 0;background:#fff}
+.int .rt p{font-size:15px;max-width:30em}
+.int-tags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 clamp(40px,5vw,64px)}
+.int-tags li{border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:8px 18px;font-size:14px;color:#222}
+.int-g{margin-top:clamp(30px,4vw,50px)}
+.int-g h4{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.int-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.it .ph{aspect-ratio:4/5;border-radius:10px}
+.it h3{font-size:17px;letter-spacing:-.01em;margin-top:14px}
+.it small{font-size:13px;color:var(--text)}
+@media (max-width:760px){.int-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.it h3{font-size:14px}.int-tags li{font-size:12px;padding:6px 12px}}
 /* expertise */
 .exp{position:relative;color:#fff;background:linear-gradient(180deg,#c8ab7c 0%,#9c7f53 14%,#2b2215 32%,#000 46%);padding:clamp(70px,8vw,120px) 0 0;overflow:hidden}
 .exp h2{color:#fff;text-transform:none;font-size:clamp(80px,13vw,200px);letter-spacing:-.05em;line-height:.95}
@@ -314,6 +326,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
       <li><a href="#about">Practice.</a></li>
       <li><a href="#expertise">Services.</a></li>
       <li><a href="#projects">Projects.</a></li>
+      <li><a href="#interiors">Interiors.</a></li>
       <li><a href="#team">Studio.</a></li>
     </ul>
     <span class="logo" aria-hidden="true"></span>
@@ -329,7 +342,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
 <div class="ovl">
   <div class="top"><img src="img/logo-original.png" alt="Crystal Arch"><button class="menu-btn" style="background:#fff;color:#000" onclick="document.body.classList.remove('menu')">Close</button></div>
   <nav onclick="document.body.classList.remove('menu')">
-    <a href="#">Home</a><a href="#about">Practice</a><a href="#projects">Projects</a><a href="#expertise">Services</a><a href="#team">Studio</a><a href="#contact">Contact</a>
+    <a href="#">Home</a><a href="#about">Practice</a><a href="#projects">Projects</a><a href="#interiors">Interiors</a><a href="#expertise">Services</a><a href="#team">Studio</a><a href="#contact">Contact</a>
   </nav>
   <div class="ft"><a href="tel:+912025530014">020 2553 0014</a><a href="mailto:office@crystalarch.in">office@crystalarch.in</a><span>501 The Metropolitan, Shivajinagar, Pune</span></div>
 </div>
@@ -367,7 +380,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
     </div>
     <div class="rv about-r">
       <div class="who"><div class="av lg"><i><img src="img/logos/client11.jpg" alt="Godrej Properties"></i><i><img src="img/logos/client1.jpg" alt="Tata"></i><i><img src="img/logos/client19.jpg" alt="Shapoorji Pallonji"></i><i><img src="img/logos/client2.jpg" alt="Amanora Park Town"></i></div><div><b>Since 1998</b><small>Pune's developers &amp; institutions</small></div></div>
-      <p class="lead">Crystal Arch is an architecture, interiors and urban planning practice in Pune, led by Abhijit Konde. We work with the city's leading developers and institutions, and stay with every project until it is built.</p>
+      <p class="lead">Crystal Arch is an architecture, interiors and urban planning practice in Pune, led by Abhijit Konde. We design buildings and the spaces inside them, for the city's leading developers, companies, institutions and families, and stay with every project until it is built.</p>
       <a class="btn dark" href="#team">About The Studio</a>
     </div>
   </div>
@@ -392,11 +405,22 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
       <article class="card rv"><div class="ph" data-ph="Photo" style="--t:#80776c"><span class="loc">Mahalunge, Pune</span></div><h3>Vibgyor School</h3><div class="chips"><span>Institutional</span><span>61,000 sq ft</span></div></article>
       <article class="card rv"><div class="ph" data-ph="Photo" style="--t:#6b6f6c"><span class="loc">Mundhwa, Pune</span></div><h3>Purva Silversands</h3><div class="chips"><span>Residential</span><span>8.5 lakh sq ft</span><span>Puravankara</span></div></article>
       <article class="card rv"><div class="ph has" style="background-image:url(img/p/song-bird.jpg)"><span class="loc">Bhugaon, Pune</span></div><h3>Songbirds</h3><div class="chips"><span>Residential</span><span>25.66 lakh sq ft</span><span>Skyi Developers</span></div></article>
-      <article class="card rv"><div class="ph" data-ph="Photo" style="--t:#55585f"><span class="loc">Pune</span></div><h3>FIS Global</h3><div class="chips"><span>Interiors &amp; Fit-out</span><span>Commercial</span></div></article>
       <article class="card rv"><div class="ph" data-ph="Photo" style="--t:#615d57"><span class="loc">Wagholi, Pune</span></div><h3>Cozy World Cozy Life</h3><div class="chips"><span>Mixed-use</span><span>1.20 lakh sq ft</span><span>Cozy Group</span></div></article>
       <article class="card rv"><div class="ph" data-ph="Photo" style="--t:#7b766d"><span class="loc">Bavdhan, Pune</span></div><h3>Utsav Homes 2</h3><div class="chips"><span>Mixed-use</span><span>40,000 sq ft</span><span>Prime Space Realty</span></div></article>
     </div>
     <div class="p-more"><a class="btn dark" href="#clients">Explore All Projects</a></div>
+  </div>
+</section>
+
+<section class="int" id="interiors">
+  <div class="box">
+    <div class="ph-head">
+      <div class="rv"><p class="eyebrow">Interiors &amp; fit-outs</p><h2 class="t">Interiors designed down to the last detail.</h2></div>
+      <div class="rt rv"><p>Homes, offices and workplaces, planned together with the architecture: space planning, furniture and joinery, materials, lighting and on-site detailing, through to handover.</p></div>
+    </div>
+    <ul class="int-tags rv"><li>Space Planning</li><li>Interior Layout</li><li>Furniture, Fixtures &amp; Equipment</li><li>Materials &amp; Finishes</li><li>Lighting</li><li>Custom Joinery &amp; Detailing</li><li>3D Interior Views</li></ul>
+    <div class="int-g"><h4 class="rv">Residential</h4><div class="int-row"><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#8a8178"></div><h3>Bhelke Residence</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#7d766d"></div><h3>Bhamare Residence</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#6f6b64"></div><h3>Barbhai Residence</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#857d72"></div><h3>Tambe Residence</h3><small>Pune</small></article></div></div>
+    <div class="int-g"><h4 class="rv">Workplaces &amp; Commercial</h4><div class="int-row"><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#6f6b64"></div><h3>FIS Global</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#857d72"></div><h3>Deccaleap Technologies</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#736d66"></div><h3>ASEC Engineers</h3><small>Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#7b7269"></div><h3>JBT India Ltd</h3><small>Baner, Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#8a8178"></div><h3>Octagon Communications</h3><small>Sadashiv Peth, Pune</small></article><article class="it rv"><div class="ph" data-ph="Photo" style="--t:#7d766d"></div><h3>Reichhold India</h3><small>Koregaon Park, Pune</small></article></div></div>
   </div>
 </section>
 
