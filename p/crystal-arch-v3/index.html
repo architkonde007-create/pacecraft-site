@@ -171,6 +171,12 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .join p{font-size:14px;color:rgba(255,255,255,.7);position:relative}
 .join .btn{align-self:flex-start;position:relative}
 
+.team-photo{aspect-ratio:16/7;border-radius:12px}
+.founder{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end;margin-top:clamp(24px,3vw,40px)}
+.founder .ph{aspect-ratio:1;border-radius:12px}
+.founder h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em}
+.founder small{display:block;font-size:14px;margin:4px 0 16px}
+.founder p:not(.eyebrow){font-size:15px;max-width:32em}
 /* process accordion */
 .process{padding:clamp(80px,9vw,130px) 0 0;background:var(--soft)}
 .acc{display:flex;gap:14px;margin-top:clamp(36px,5vw,60px);height:clamp(440px,40vw,560px)}
@@ -217,7 +223,8 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
   .svc p,.svc ul{grid-column:2}
   .svc ul{text-align:left;display:flex;flex-wrap:wrap;gap:2px 18px;line-height:1.7}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-photo{aspect-ratio:4/3}
+  .founder{grid-template-columns:minmax(0,1fr)}
   .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .fg > div:first-child{grid-column:1/-1}
 }
@@ -368,16 +375,12 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
   <div class="box">
     <h2>The Studio</h2>
     <p class="sub">The people who draw it are the people who see it built.</p>
-    <div class="tg">
-      <div class="tm rv"><div class="ph" style="--t:#8a857d" data-ph="Portrait"></div><b>Abhijeet Konde</b><small>Founder &amp; Principal Architect</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#7d7a74" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#86827a" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#77736c" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#827e77" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#7b7770" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="tm rv"><div class="ph" style="--t:#88847c" data-ph="Portrait"></div><b>[Team member]</b><small>[Role]</small></div>
-      <div class="join rv"><img src="img/logo-original.png" alt=""><h3>Start A Project With Us</h3><p>Townships, buildings or interiors: tell us about your site.</p><a class="btn gold" href="#contact">Get In Touch</a></div>
+    <div class="team-photo ph rv" style="--t:#7d7a74" data-ph="Team photo · landscape"></div>
+    <div class="founder rv">
+      <div class="ph" style="--t:#8a857d" data-ph="Portrait"></div>
+      <div class="f-txt"><p class="eyebrow">Founder</p><h3>Abhijeet Konde</h3><small>Founder &amp; Principal Architect</small><p>[Short bio: education, year he started practising, CoA registration, memberships and awards.]</p></div>
     </div>
+</div>
   </div>
 </section>
 
