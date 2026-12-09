@@ -92,7 +92,7 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .pills{display:flex;flex-direction:column;gap:16px;padding-top:40px;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .pill{flex:none;margin-right:16px;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:12px 30px;font-size:clamp(18px,1.8vw,26px);color:#555;background:#fff;white-space:nowrap}
 .pill b{color:#000;font-weight:500}
-.sketch{position:relative;margin-top:-40px;height:clamp(300px,34vw,520px)}
+.sketch{position:relative;margin-top:clamp(40px,5vw,70px);height:clamp(300px,34vw,520px)}
 .sketch .ph{position:absolute;inset:0;--t:#e9e8e5}
 .sketch .ph::after{color:#a9a6a0}
 .sketch::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 75%,var(--soft) 100%)}
@@ -141,6 +141,8 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(160px,auto);gap:14px;margin-top:clamp(36px,5vw,60px)}
 .bx{border-radius:12px;overflow:hidden;position:relative;background:#fff;padding:24px}
 .bx.ph{padding:0;background:var(--t)}
+.bx.ph.has{background-size:cover;background-position:center}
+.bx.ph.has::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
 .bx .ov{position:absolute;z-index:2;left:20px;bottom:18px;color:#fff;line-height:1.35}
 .bx .ov b{display:block;font-size:17px}.bx .ov small{opacity:.75;font-size:12.5px}
 .b2{grid-row:span 2}
@@ -155,7 +157,7 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .bx.dark cite{display:block;font-style:normal;color:#fff;margin-top:16px;font-weight:700}
 .bx.dark cite small{display:block;font-weight:400;color:rgba(255,255,255,.55)}
 .bx .mqt{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%)}
-.bx .mqt span{font-size:44px;font-weight:700;color:#fff;letter-spacing:-.03em;white-space:nowrap;padding-right:30px}
+.bx .mqt span{font-size:44px;font-weight:700;color:#fff;letter-spacing:-.03em;white-space:nowrap;padding-right:30px;text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .bx.cap{display:flex;align-items:flex-end;font-size:14px}
 
 /* team */
