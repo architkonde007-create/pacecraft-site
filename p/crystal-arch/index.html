@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 /* hero logo: built piece by piece as you scroll (shapes traced from the real logo file) */
 .hero-wrap{position:relative;height:260svh}
 .hero-wrap .hero{position:sticky;top:0}
-.hero-logo{position:absolute;left:50%;top:47%;z-index:2;transform:translate(-50%,-50%);width:clamp(340px,56vw,820px);aspect-ratio:125/66;pointer-events:none}
+.hero-logo{position:absolute;left:50%;top:47%;z-index:2;transform:translate(-50%,-50%);width:clamp(350px,64vw,940px);aspect-ratio:125/66;pointer-events:none}
 /* each piece is a frosted-glass layer cut to the logo shape */
 .hero-logo .pc{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(160%) brightness(1.12);backdrop-filter:blur(18px) saturate(160%) brightness(1.12)}
@@ -288,8 +288,8 @@ const LOGO = {
   text:  null,
   since: null
 };
-const TEXT = '<text x="61" y="55.6" text-anchor="middle" font-family="Times New Roman, Times, Tinos, serif" font-size="8.03" textLength="63.2" lengthAdjust="spacing">CRYSTAL ARCH</text>';
-const SINCE = '<text x="61" y="63.4" text-anchor="middle" font-family="Times New Roman, Times, Tinos, serif" font-size="3.93" textLength="25.6" lengthAdjust="spacing">SINCE 1998</text>';
+const TEXT = '<text x="61" y="55.6" text-anchor="middle" font-family="Times New Roman, Times, Tinos, serif" font-size="7.03" textLength="55.3" lengthAdjust="spacing">CRYSTAL ARCH</text>';
+const SINCE = '<text x="61" y="63.4" text-anchor="middle" font-family="Times New Roman, Times, Tinos, serif" font-size="3.44" textLength="22.4" lengthAdjust="spacing">SINCE 1998</text>';
 const svgOf = inner => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 66" preserveAspectRatio="none">${inner}</svg>`;
 const heroLogo = document.getElementById('heroLogo');
 const pieces = {};
@@ -384,6 +384,37 @@ document.querySelectorAll('#tiles li').forEach(li => {
 // studio: once most of the photo is on screen, slide the caption in over it
 new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)),
   {threshold: .7}).observe(document.getElementById('teamFig'));
+
+// project sequence: each mouse-wheel notch lands on the next row of projects, whole photo in view
+(() => {
+  const seq = document.getElementById('work');
+  let lockUntil = 0;
+  const targets = () => {
+    const rows = [];
+    seq.querySelectorAll('.proj').forEach(el => {
+      let top = 0; for (let n = el; n; n = n.offsetParent) top += n.offsetTop;   // layout position, ignores reveal transforms
+      const h = el.offsetHeight;
+      const row = rows.find(x => Math.abs(x.top - top) < 4);
+      if (row) row.h = Math.max(row.h, h); else rows.push({ top, h });
+    });
+    const navH = 64, avail = innerHeight - navH;
+    return rows.sort((a, b) => a.top - b.top)
+      .map(r => Math.round(r.top - navH - Math.max(0, (avail - r.h) / 2)));
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const now = performance.now();
+    if (now < lockUntil) { e.preventDefault(); lockUntil = Math.max(lockUntil, now + 120); return; }
+    const t = targets(), y = scrollY, dir = Math.sign(e.deltaY);
+    let to;
+    if (dir > 0) { to = t.find(v => v > y + 4); if (to !== undefined && to - y > innerHeight) to = undefined; }
+    else if (dir < 0) { to = [...t].reverse().find(v => v < y - 4); if (to !== undefined && y - to > innerHeight) to = undefined; }
+    if (to === undefined) return;            // outside the project rows: normal scrolling
+    e.preventDefault();
+    lockUntil = now + 700;
+    scrollTo({ top: to, behavior: 'smooth' });
+  }, { passive: false });
+})();
 </script>
 </body>
 </html>
