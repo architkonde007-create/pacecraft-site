@@ -138,7 +138,7 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .ba{position:relative;aspect-ratio:16/8;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none}
 .ba .ph{position:absolute;inset:0}
 .ba-before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba-before::after{justify-content:flex-start;padding-left:8%}.ba-after::after{justify-content:flex-end;padding-right:8%}
+.ba .ph::after{display:none}
 .ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;z-index:3}
 .ba-h i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .ba-l{position:absolute;z-index:3;top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
