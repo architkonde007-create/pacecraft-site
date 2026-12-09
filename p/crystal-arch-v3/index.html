@@ -225,7 +225,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
   .svc ul{text-align:left;display:flex;flex-wrap:wrap;gap:2px 18px;line-height:1.7}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team-photo{aspect-ratio:4/3}
-  .founder{grid-template-columns:minmax(0,1fr)}
+  .founder{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:center}
   .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .fg > div:first-child{grid-column:1/-1}
 }
@@ -237,8 +237,19 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
   .hero-ft span:nth-child(2){display:none}.hero-ft{grid-template-columns:1fr 1fr}
   .hero .acts{gap:18px;margin-top:26px}
   .hero .grid{grid-template-columns:repeat(2,1fr)}
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .card:nth-child(even){margin-top:0}
+  .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+  .card:nth-child(even){margin-top:70px}
+  .card{padding:6px 6px 16px;border-radius:10px;margin-bottom:28px}
+  .card .ph{border-radius:7px}
+  .card .loc{top:8px;right:8px;font-size:8.5px;padding:4px 8px;letter-spacing:.04em}
+  .card h3{font-size:16px;margin:14px 8px 4px}
+  .card p{margin:0 8px;font-size:12px;line-height:1.5}
+  .chips{gap:5px;margin:10px 8px 0}
+  .chips span{font-size:10.5px;padding:4px 9px}
+  .founder .eyebrow{font-size:11px}
+  .founder h3{font-size:20px}
+  .founder small{font-size:12px;margin:2px 0 8px}
+  .founder p:not(.eyebrow){font-size:12px;line-height:1.5}
   .acc{flex-direction:column;height:auto}
   .st,.st.on{flex:none}
   .st .n{position:relative;left:auto;top:auto;display:block;padding:16px 20px 12px;font-size:40px}
