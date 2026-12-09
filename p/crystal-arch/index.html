@@ -312,6 +312,8 @@ function rise(k, t){   // reveal bottom-up
   const c = `inset(${(1-t)*39.6/66*100}% 0 0 0)`;
   pieces[k].style.clipPath = c; pieces[k+'Edge'].style.clipPath = c;
   pieces[k+'Edge'].style.opacity = t > 0 ? 1 : 0;
+  const v = t > 0.001 ? 'visible' : 'hidden';   // nothing at all on the photo until the build starts
+  pieces[k].style.visibility = v; pieces[k+'Edge'].style.visibility = v;
 }
 function buildLogo(){
   const max = heroWrap.offsetHeight - innerHeight;
@@ -320,11 +322,12 @@ function buildLogo(){
   rise('tower', tb); rise('bar2', tb); rise('bar3', tb);
   const ta = ease(seg(p,0.42,0.62)), ca = `inset(0 ${(1-ta)*100}% 0 0)`;   // arc sweeps left to right
   pieces.arc.style.clipPath = ca;
+  pieces.arc.style.visibility = ta > 0.001 ? 'visible' : 'hidden';
   const tt = ease(seg(p,0.62,0.78));
-  pieces.text.style.clipPath = `inset(0 0 0 0)`; pieces.text.style.opacity = tt;
+  pieces.text.style.clipPath = `inset(0 0 0 0)`; pieces.text.style.opacity = tt; pieces.text.style.visibility = tt > 0.001 ? 'visible' : 'hidden';
   pieces.text.style.transform = `translateY(${(1-tt)*6}px)`;
   const ts = ease(seg(p,0.76,0.92));
-  pieces.since.style.opacity = ts; pieces.since.style.transform = `translateY(${(1-ts)*6}px)`;
+  pieces.since.style.opacity = ts; pieces.since.style.visibility = ts > 0.001 ? 'visible' : 'hidden'; pieces.since.style.transform = `translateY(${(1-ts)*6}px)`;
 }
 addEventListener('scroll', buildLogo, {passive:true}); addEventListener('resize', buildLogo); buildLogo();
 
