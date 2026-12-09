@@ -110,7 +110,7 @@ h2.big{font-size:clamp(32px,4.4vw,64px);line-height:1.08;font-weight:600;letter-
 
 /* clients bento */
 .clients{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px)}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:clamp(36px,5vw,64px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(36px,5vw,64px)}
 .bento .lg{background:#fff;border-radius:14px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:16% 14%}
 .bento .lg img{max-height:100%;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.6;transition:filter .35s,opacity .35s,transform .35s}
 .bento .lg:hover img{filter:none;opacity:1;transform:scale(1.05)}
@@ -127,7 +127,7 @@ h2.big{font-size:clamp(32px,4.4vw,64px);line-height:1.08;font-weight:600;letter-
 
 /* process */
 .process{padding-top:clamp(80px,10vw,140px);padding-bottom:0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
 .step{background:#fff;border-radius:var(--r);padding:28px 26px 34px;min-height:260px;display:flex;flex-direction:column;transition:background .4s,color .4s}
 .step .n{font-size:48px;font-weight:600;letter-spacing:-.04em;color:var(--acc);margin-bottom:auto}
 .step h3{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:30px 0 10px}
@@ -146,7 +146,7 @@ footer::before{content:"";position:absolute;left:10%;right:10%;top:-40%;height:6
 .f-grid h4{font-size:13px;font-weight:500;opacity:.55;margin-bottom:18px}
 .f-grid li{list-style:none;font-size:14px;line-height:2.1;opacity:.85}
 .f-grid p{font-size:14px;line-height:1.8;opacity:.85}
-footer .outline{position:relative;margin:clamp(50px,7vw,90px) 0 10px -.04em;-webkit-text-stroke:1px rgba(255,255,255,.16);font-size:clamp(70px,15.5vw,250px)}
+footer .outline{position:relative;margin:clamp(50px,7vw,90px) 0 10px -.04em;-webkit-text-stroke:1px rgba(255,255,255,.16);font-size:clamp(50px,13.2vw,250px)}
 .f-bot{position:relative;display:flex;justify-content:space-between;font-size:13px;opacity:.6;flex-wrap:wrap;gap:10px}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:40;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
@@ -165,7 +165,7 @@ footer .outline{position:relative;margin:clamp(50px,7vw,90px) 0 10px -.04em;-web
   .svc ul{text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px;line-height:1.6}
   .studio{aspect-ratio:4/3}
   .studio .cap{flex-direction:column;align-items:flex-start}
-  .bento{grid-template-columns:repeat(3,1fr)}
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
   .bento .feat{grid-column:1/-1;grid-row:auto}
   .steps{grid-template-columns:1fr 1fr}
   .f-grid{grid-template-columns:1fr 1fr}
@@ -173,7 +173,7 @@ footer .outline{position:relative;margin:clamp(50px,7vw,90px) 0 10px -.04em;-web
   .sketch{aspect-ratio:4/3}
   .hero-foot .mid{display:none}
 }
-@media (max-width:520px){.steps{grid-template-columns:1fr}.step{min-height:0}.hero .cta{gap:18px}}
+@media (max-width:520px){.hero h1{font-size:34px}.hero-in{bottom:84px}.nav .brand img{height:36px}.hero .cta{margin-top:24px}.steps{grid-template-columns:1fr}.step{min-height:0}.hero .cta{gap:18px}}
 @media (prefers-reduced-motion:reduce){.pills .row,.marq .row{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -271,7 +271,7 @@ footer .outline{position:relative;margin:clamp(50px,7vw,90px) 0 10px -.04em;-web
   <p class="eyebrow">Clients</p>
   <h2 class="big">Trusted by Pune's leading developers and institutions.</h2>
   <div class="bento">
-    <div class="feat rv"><div class="ph" style="--t:#5f6670" data-ph="Photo · a client project"></div><div><b>From Godrej and Tata to Amanora and Shapoorji Pallonji.</b><span>Hover a logo to see it in colour.</span></div></div>
+    <div class="feat rv"><div class="ph" style="--t:#5f6670" data-ph="Photo · a client project"></div><div><b>From Godrej and Tata to Amanora and Shapoorji Pallonji.</b></div></div>
     <div class="lg rv"><img src="img/logos/client11.jpg" alt="Godrej Properties" loading="lazy"></div>
     <div class="lg rv"><img src="img/logos/client1.jpg" alt="Tata" loading="lazy"></div>
     <div class="lg rv"><img src="img/logos/client19.jpg" alt="Joyville · Shapoorji Pallonji" loading="lazy"></div>
