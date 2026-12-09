@@ -98,6 +98,7 @@ a{color:inherit;text-decoration:none}
 .peek{position:fixed;left:0;top:0;width:280px;pointer-events:none;z-index:30;will-change:transform}
 .peek-in{aspect-ratio:4/3;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.85);filter:blur(6px);box-shadow:0 24px 60px -18px rgba(0,0,0,.35);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease}
 .peek.on .peek-in{opacity:1;transform:scale(1);filter:blur(0)}
+.peek-x{display:none}
 .peek-cap{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .note{margin-top:16px;font-size:12px;color:#a0522d}
 
@@ -147,6 +148,16 @@ a{color:inherit;text-decoration:none}
   .peek{display:none}
   .team-cap p{font-size:18px}
   .team-cap .label{margin-bottom:6px}
+}
+@media (hover:none){   /* phones/tablets: tap a tile to open its photo preview */
+  .tiles li.act img{filter:none;opacity:1;transform:scale(1.04)}
+  .tiles li.act b{color:var(--ink)}
+  .tiles li.act > span{opacity:1}
+  .peek{display:flex !important;position:fixed;inset:0;width:auto;transform:none !important;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .3s;pointer-events:none}
+  .peek.on{background:rgba(0,0,0,.55);pointer-events:auto}
+  .peek-in{width:min(86vw,440px)}
+  .peek-cap small{display:block;font-size:11px;opacity:.8;margin-top:2px}
+  .peek-x{display:block;position:absolute;top:10px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:18px;line-height:30px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.track{animation:none}.slide{transition:none}}
 </style>
@@ -236,7 +247,7 @@ a{color:inherit;text-decoration:none}
     <li data-t="#676a60" data-p="Song Bird" class="txt"><b>Song Bird</b><span>Song Bird</span></li>
   </ul>
   <p class="note">All logos are from the current site's Clients page (low-res, need originals). Hover shows the project photo once we have it.</p>
-  <div class="peek" id="peek"><div class="peek-in ph" id="peekIn" data-ph="PHOTO"><span class="peek-cap" id="peekCap"></span></div></div>
+  <div class="peek" id="peek"><div class="peek-in ph" id="peekIn" data-ph="PHOTO"><span class="peek-cap" id="peekCap"></span><span class="peek-x" aria-hidden="true">×</span></div></div>
 </section>
 
 
@@ -373,13 +384,30 @@ function target(e){
   tx = e.clientX + gap + w > innerWidth ? e.clientX - gap - w : e.clientX + gap;
   ty = Math.min(innerHeight - h - 12, Math.max(12, e.clientY - h/2));
 }
+const touchMQ = matchMedia('(hover: none)'), isTouch = () => touchMQ.matches;
+{
+  const close = () => { peek.classList.remove('on'); document.querySelectorAll('#tiles li.act').forEach(l => l.classList.remove('act')); };
+  document.querySelectorAll('#tiles li').forEach(li => li.addEventListener('click', () => {
+    if (!isTouch()) return;
+    const was = li.classList.contains('act'); close(); if (was) return;
+    li.classList.add('act');
+    peekIn.style.setProperty('--t', li.dataset.t);
+    const client = (li.querySelector('span') || li.querySelector('b') || {}).textContent || '';
+    peekCap.innerHTML = '';
+    peekCap.append(li.dataset.p || client);
+    if (client && client !== li.dataset.p) { const sm = document.createElement('small'); sm.textContent = client; peekCap.append(sm); }
+    peek.classList.add('on');
+  }));
+  peek.addEventListener('click', () => isTouch() && close());
+}
 document.querySelectorAll('#tiles li').forEach(li => {
   li.addEventListener('mouseenter', e => {
+    if (isTouch()) return;
     peekIn.style.setProperty('--t', li.dataset.t); peekCap.textContent = li.dataset.p;
     if (!peek.classList.contains('on')) { target(e); x = tx; y = ty; }
     peek.classList.add('on'); if (!raf) raf = requestAnimationFrame(follow);
   });
-  li.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  li.addEventListener('mouseleave', () => { if (!isTouch()) peek.classList.remove('on'); });
   li.addEventListener('mousemove', target);
 });
 
