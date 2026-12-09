@@ -28,6 +28,7 @@ h2.t{font-size:clamp(30px,3.2vw,46px);line-height:1.3;letter-spacing:-.025em}
 .btn.black:hover{background:var(--gold)}
 .btn.dark{background:#000;color:#fff}.btn.dark:hover{background:var(--gold)}
 .ph{position:relative;background:var(--t,#8c8a86);overflow:hidden}
+.ph.has{background-size:cover;background-position:center}.ph.has::after{display:none}
 .ph::after{content:attr(data-ph);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .mq{overflow:hidden}
 .mq .tr{display:flex;width:max-content;animation:mq var(--d,40s) linear infinite}
@@ -301,9 +302,9 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
 </div>
 
 <section class="hero">
-  <div class="sl ph on" style="--t:#4f514f" data-ph="Photo · Amanora Township"></div>
-  <div class="sl ph" style="--t:#4c4e52" data-ph="Photo · Godrej Infinity"></div>
-  <div class="sl ph" style="--t:#53504b" data-ph="Photo · Westport, Baner"></div>
+  <div class="sl ph has on" style="background-image:url(img/p/hero-amanora.jpg);--t:#4f514f" data-ph="Photo · Amanora Township"></div>
+  <div class="sl ph has" style="background-image:url(img/p/hero-godrej.jpg);--t:#4c4e52" data-ph="Photo · Godrej Infinity"></div>
+  <div class="sl ph has" style="background-image:url(img/p/hero-westport.jpg);--t:#53504b" data-ph="Photo · Westport, Baner"></div>
   <div class="glow"></div>
   <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero-in">
@@ -329,22 +330,25 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
       <a class="btn dark" href="#team">About The Studio</a>
     </div>
   </div>
-  <div class="sketch" aria-hidden="true"><div class="ph" data-ph="Line drawing or white 3D render of a Crystal Arch building"></div></div>
+  <div class="sketch" aria-hidden="true"><div class="ph has" style="background-image:url(img/p/band-aerial.jpg)" data-ph=""></div></div>
 </section>
 
 <section class="projects" id="projects">
   <div class="box">
     <div class="ph-head">
       <div class="rv"><p class="eyebrow">Our projects</p><h2 class="t">Selected work from over twenty-five years of practice.</h2></div>
-      <div class="rt rv"><svg width="90" height="40" viewBox="0 0 90 40" fill="none" stroke="#000" stroke-width="1.2"><path d="M2 36C14 8 52 -2 86 14"/><path d="M78 6l8 8-10 4"/></svg><p>Townships, residential towers, commercial buildings and interiors across Pune. Full project details are being added.</p></div>
+      <div class="rt rv"><svg width="90" height="40" viewBox="0 0 90 40" fill="none" stroke="#000" stroke-width="1.2"><path d="M2 36C14 8 52 -2 86 14"/><path d="M78 6l8 8-10 4"/></svg><p>Townships, residential towers, commercial buildings and interiors across Pune.</p></div>
     </div>
     <div class="cards">
-      <article class="card rv"><div class="ph" style="--t:#6b6f6c" data-ph="Photo"><span class="loc">Hadapsar, Pune</span></div><h3>Amanora Township</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>[Type]</span><span>[Size]</span><span>[Year]</span><span>Amanora Park Town</span></div></article>
-      <article class="card rv"><div class="ph" style="--t:#55585f" data-ph="Photo"><span class="loc">Pune</span></div><h3>Godrej Infinity</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>[Type]</span><span>[Size]</span><span>Godrej Properties</span></div></article>
-      <article class="card rv"><div class="ph" style="--t:#615d57" data-ph="Photo"><span class="loc">Baner, Pune</span></div><h3>Westport</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>[Type]</span><span>[Size]</span><span>[Year]</span></div></article>
-      <article class="card rv"><div class="ph" style="--t:#7b766d" data-ph="Photo"><span class="loc">[Location]</span></div><h3>Joyville</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>[Type]</span><span>[Size]</span><span>Shapoorji Pallonji</span></div></article>
-      <article class="card rv"><div class="ph" style="--t:#5f6670" data-ph="Photo"><span class="loc">[Location]</span></div><h3>Manas Lake</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>[Type]</span><span>[Size]</span><span>[Year]</span></div></article>
-      <article class="card rv"><div class="ph" style="--t:#80776c" data-ph="Photo · interior"><span class="loc">[Location]</span></div><h3>[Interior Project]</h3><p>[Two lines on the brief and what makes the design special.]</p><div class="chips"><span>Interiors</span><span>[Size]</span><span>[Year]</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/amanora.jpg)"><span class="loc">Hadapsar, Pune</span></div><h3>Amanora Township</h3><div class="chips"><span>Commercial</span><span>2017</span><span>Amanora Group</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/godrej.jpg)"><span class="loc">Mundhwa, Pune</span></div><h3>Godrej Infinity</h3><div class="chips"><span>Residential &amp; Commercial</span><span>2017</span><span>Godrej Properties</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/westport.jpg)"><span class="loc">Baner, Pune</span></div><h3>Westport</h3><div class="chips"><span>Commercial</span><span>2019</span><span>Baner Life Spaces LLP</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/joyville.jpg)"><span class="loc">Hinjewadi, Pune</span></div><h3>Joyville</h3><div class="chips"><span>Residential &amp; Commercial</span><span>2018–19</span><span>Shapoorji Pallonji</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/manas-lake.jpg)"><span class="loc">Bhugaon, Pune</span></div><h3>Manas Lake</h3><div class="chips"><span>Residential</span><span>2015</span><span>Energia Sky</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/silver-sands.jpg)"><span class="loc">Mundhwa, Pune</span></div><h3>Silver Sands</h3><div class="chips"><span>Residential &amp; Commercial</span><span>2015</span><span>Puravankara</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/song-bird.jpg)"><span class="loc">Bhugaon, Pune</span></div><h3>Song Bird</h3><div class="chips"><span>Residential &amp; Commercial</span><span>2015</span><span>Energia Sky</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/cozy-life.jpg)"><span class="loc">Wagholi, Pune</span></div><h3>Cozy Life</h3><div class="chips"><span>Residential &amp; Commercial</span><span>2015</span><span>Cozy Group</span></div></article>
+      <article class="card rv"><div class="ph has" style="background-image:url(img/p/utsav-homes.jpg)"><span class="loc">Bavdhan, Pune</span></div><h3>Utsav Homes 2</h3><div class="chips"><span>Residential</span><span>2014</span><span>Prime Space Realty</span></div></article>
     </div>
     <div class="p-more"><a class="btn dark" href="#clients">Explore All Projects</a></div>
   </div>
@@ -358,7 +362,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
     <div class="svc rv"><span class="n">{02}</span><h3>Interiors</h3><p>Homes, offices and showrooms designed down to the joinery, materials and lighting, planned together with the architecture.</p><ul><li>Space Planning</li><li>Furniture &amp; Joinery</li><li>Materials</li><li>Lighting</li></ul></div>
     <div class="svc rv"><span class="n">{03}</span><h3>Urban Planning</h3><p>Township layouts and master plans for Pune's large developers: how a site is divided, connected and lived in.</p><ul><li>Master Plans</li><li>Layouts</li><li>Feasibility</li><li>Phasing</li></ul></div>
     <div class="svc rv"><span class="n">{04}</span><h3>Visualisation</h3><p>Drawings, models and 3D views that let clients and buyers see the project before it is built.</p><ul><li>3D Views</li><li>Walkthroughs</li><li>Presentation Drawings</li></ul></div>
-    <div class="reel rv"><div class="ph" data-ph="Studio photo or project film"></div><a class="play" href="#team"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#000"/></svg></i><span>Meet the<br>studio</span></a></div>
+    <div class="reel rv"><div class="ph has" style="background-image:url(img/p/reel-westport-lobby.jpg)"></div><a class="play" href="#team"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#000"/></svg></i><span>Meet the<br>studio</span></a></div>
     <div class="spons-h"><span>© 1998 — 2026</span><span>Our Clients</span></div>
   </div>
   <div class="spons mq" id="clients"><div class="tr" style="--d:70s"><span class="c"><img src="img/logos/client11.jpg" alt="Godrej Properties"></span><span class="c"><img src="img/logos/client1.jpg" alt="Tata"></span><span class="c"><img src="img/logos/client19.jpg" alt="Joyville · Shapoorji Pallonji"></span><span class="c"><img src="img/logos/mahindra.png" alt="Mahindra Holidays"></span><span class="c"><img src="img/logos/client2.jpg" alt="Amanora Park Town"></span><span class="c"><img src="img/logos/Westport-Logo-210x100.jpg" alt="Westport"></span><span class="c"><img src="img/logos/client21.jpg" alt="Poonawalla Group"></span><span class="c"><img src="img/logos/client25.jpg" alt="Skyi"></span><span class="c"><img src="img/logos/client27.jpg" alt="Oxford Realty Group"></span><span class="c"><img src="img/logos/client22.jpg" alt="Primespace Realty"></span><span class="c"><img src="img/logos/client8.jpg" alt="Manav Group"></span><span class="c"><img src="img/logos/client7.jpg" alt="Malkani Properties"></span><span class="c"><img src="img/logos/valay-logo-new.png" alt="Valay Realty"></span><span class="c"><img src="img/logos/client28.jpg" alt="Pride Purple Group"></span><span class="c"><img src="img/logos/client23.jpg" alt="Puranik's"></span><span class="c"><img src="img/logos/client5.jpg" alt="Madhuban Landmarks"></span><span class="c"><img src="img/logos/client12.jpg" alt="Knowledge City"></span><span class="c"><img src="img/logos/client10.jpg" alt="Utsav Homes"></span><span class="c"><img src="img/logos/client13.jpg" alt="Cozy Homes"></span><span class="c"><img src="img/logos/client18.jpg" alt="Almal"></span><span class="c"><img src="img/logos/client3.jpg" alt="Clover Realty"></span><span class="c"><img src="img/logos/client9.jpg" alt="Mohar"></span><span class="c"><img src="img/logos/client24.jpg" alt="Sara"></span><span class="c"><img src="img/logos/client30.jpg" alt="Rainbow Housing"></span><span class="c"><img src="img/logos/client15.jpg" alt="Global Mint Realty"></span><span class="c"><img src="img/logos/client14.jpg" alt="Om Shiv Sai Promoters"></span><span class="c"><img src="img/logos/client16.jpg" alt="Jadhav Associates"></span><span class="c"><img src="img/logos/client26.jpg" alt="Vincent Edukare"></span><span class="c"><img src="img/logos/client17.jpg" alt="Mira Education Trust"></span><span class="c"><img src="img/logos/client6.jpg" alt="[Client name]"></span><span class="c"><b>Manas Lake</b></span><span class="c"><b>Puravankara</b></span><span class="c"><b>Song Bird</b></span><span class="c"><img src="img/logos/client11.jpg" alt="Godrej Properties"></span><span class="c"><img src="img/logos/client1.jpg" alt="Tata"></span><span class="c"><img src="img/logos/client19.jpg" alt="Joyville · Shapoorji Pallonji"></span><span class="c"><img src="img/logos/mahindra.png" alt="Mahindra Holidays"></span><span class="c"><img src="img/logos/client2.jpg" alt="Amanora Park Town"></span><span class="c"><img src="img/logos/Westport-Logo-210x100.jpg" alt="Westport"></span><span class="c"><img src="img/logos/client21.jpg" alt="Poonawalla Group"></span><span class="c"><img src="img/logos/client25.jpg" alt="Skyi"></span><span class="c"><img src="img/logos/client27.jpg" alt="Oxford Realty Group"></span><span class="c"><img src="img/logos/client22.jpg" alt="Primespace Realty"></span><span class="c"><img src="img/logos/client8.jpg" alt="Manav Group"></span><span class="c"><img src="img/logos/client7.jpg" alt="Malkani Properties"></span><span class="c"><img src="img/logos/valay-logo-new.png" alt="Valay Realty"></span><span class="c"><img src="img/logos/client28.jpg" alt="Pride Purple Group"></span><span class="c"><img src="img/logos/client23.jpg" alt="Puranik's"></span><span class="c"><img src="img/logos/client5.jpg" alt="Madhuban Landmarks"></span><span class="c"><img src="img/logos/client12.jpg" alt="Knowledge City"></span><span class="c"><img src="img/logos/client10.jpg" alt="Utsav Homes"></span><span class="c"><img src="img/logos/client13.jpg" alt="Cozy Homes"></span><span class="c"><img src="img/logos/client18.jpg" alt="Almal"></span><span class="c"><img src="img/logos/client3.jpg" alt="Clover Realty"></span><span class="c"><img src="img/logos/client9.jpg" alt="Mohar"></span><span class="c"><img src="img/logos/client24.jpg" alt="Sara"></span><span class="c"><img src="img/logos/client30.jpg" alt="Rainbow Housing"></span><span class="c"><img src="img/logos/client15.jpg" alt="Global Mint Realty"></span><span class="c"><img src="img/logos/client14.jpg" alt="Om Shiv Sai Promoters"></span><span class="c"><img src="img/logos/client16.jpg" alt="Jadhav Associates"></span><span class="c"><img src="img/logos/client26.jpg" alt="Vincent Edukare"></span><span class="c"><img src="img/logos/client17.jpg" alt="Mira Education Trust"></span><span class="c"><img src="img/logos/client6.jpg" alt="[Client name]"></span><span class="c"><b>Manas Lake</b></span><span class="c"><b>Puravankara</b></span><span class="c"><b>Song Bird</b></span></div></div>
@@ -370,10 +374,10 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
     <h2 class="t">Trusted By Pune's Leading<br>Developers &amp; Institutions.</h2>
     <div class="bento">
       <div class="bx stat rv"><div class="av"><i style="--t:#c9c4bb"></i><i style="--t:#a8a39a"></i><i style="--t:#8c877f"></i><i style="--t:#6f6b64"></i></div><b>Since 1998</b><small>Working with developers, institutions and families across Pune.</small></div>
-      <div class="bx ph b2 rv" style="--t:#6e6a62" data-ph="Photo · project"><div class="ov"><b>Amanora Township</b><small>Amanora Park Town</small></div></div>
-      <div class="bx gold rv"><span><b>Godrej</b> — Godrej Infinity</span><span><b>Amanora</b> — Amanora Township</span><span><b>Shapoorji Pallonji</b> — Joyville</span><span><b>Westport</b> — Baner</span></div>
-      <div class="bx ph b2 rv" style="--t:#5f6670" data-ph="Photo · project"><div class="mqt mq"><div class="tr" style="--d:16s"><span>Architecture · Interiors · Planning ·</span><span>Architecture · Interiors · Planning ·</span></div></div></div>
-      <div class="bx ph b2 rv" style="--t:#55585f" data-ph="Photo · project"><div class="ov"><b>Godrej Infinity</b><small>Godrej Properties</small></div></div>
+      <div class="bx ph has b2 rv" style="background-image:url(img/p/bento-amanora.jpg);--t:#6e6a62" data-ph="Photo · project"><div class="ov"><b>Amanora Township</b><small>Hadapsar, Pune</small></div></div>
+      <div class="bx gold rv"><span><b>Godrej</b> — Godrej Infinity</span><span><b>Amanora</b> — Amanora Township</span><span><b>Shapoorji Pallonji</b> — Joyville</span><span><b>Baner Life Spaces</b> — Westport</span></div>
+      <div class="bx ph has b2 rv" style="background-image:url(img/p/bento-manas.jpg);--t:#5f6670" data-ph="Photo · project"><div class="mqt mq"><div class="tr" style="--d:16s"><span>Architecture · Interiors · Planning ·</span><span>Architecture · Interiors · Planning ·</span></div></div></div>
+      <div class="bx ph has b2 rv" style="background-image:url(img/p/bento-godrej.jpg);--t:#55585f" data-ph="Photo · project"><div class="ov"><b>Godrej Infinity</b><small>Godrej Properties</small></div></div>
       <div class="bx dark b2 rv"><div class="stars">★★★★★</div>“[Client testimonial: a short quote from a developer or homeowner, with their OK to publish.]”<cite>[Client name]<small>[Company · role]</small></cite></div>
       <div class="bx cap rv">[A second client quote, or a line about repeat clients.]</div>
     </div>
@@ -386,7 +390,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
     <p class="sub">The people who draw it are the people who see it built.</p>
     <div class="team-photo ph rv" style="--t:#7d7a74" data-ph="Team photo · landscape"></div>
     <div class="founder rv">
-      <div class="ph" style="--t:#8a857d" data-ph="Portrait"></div>
+      <div class="ph has" style="--t:#8a857d;background-image:url(img/p/founder.jpg);background-position:center top"></div>
       <div class="f-txt"><p class="eyebrow">Founder</p><h3>Abhijeet Konde</h3><small>Founder &amp; Principal Architect</small><p>[Short bio: education, year he started practising, CoA registration, memberships and awards.]</p></div>
     </div>
 </div>
@@ -398,10 +402,10 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
     <p class="eyebrow">How we work</p>
     <h2 class="t">What Is Our Process<br>From Brief To Building?</h2>
     <div class="acc" id="acc">
-      <div class="st on"><span class="n">01</span><div class="body"><h3>Brief &amp; Site</h3><p>We start with the site, the budget and what the project needs to do, and visit the land before we draw.</p><div class="ph" style="--t:#6d6a64" data-ph="Photo · site visit or early sketch"></div></div></div>
-      <div class="st"><span class="n">02</span><div class="body"><h3>Concept</h3><p>Plans, massing and first views, refined with you until the idea is right.</p><div class="ph" style="--t:#5f6670" data-ph="Photo · concept model or render"></div></div></div>
-      <div class="st"><span class="n">03</span><div class="body"><h3>Drawings &amp; Approvals</h3><p>Detailed drawings, consultant coordination and the approvals needed to build.</p><div class="ph" style="--t:#615d57" data-ph="Photo · drawings"></div></div></div>
-      <div class="st"><span class="n">04</span><div class="body"><h3>On Site To Handover</h3><p>Regular site visits and coordination until the project is complete and handed over.</p><div class="ph" style="--t:#55585f" data-ph="Photo · finished project"></div></div></div>
+      <div class="st on"><span class="n">01</span><div class="body"><h3>Brief &amp; Site</h3><p>We start with the site, the budget and what the project needs to do, and visit the land before we draw.</p><div class="ph has" style="background-image:url(img/p/step-site.jpg);--t:#6d6a64" data-ph="Photo · site visit or early sketch"></div></div></div>
+      <div class="st"><span class="n">02</span><div class="body"><h3>Concept</h3><p>Plans, massing and first views, refined with you until the idea is right.</p><div class="ph has" style="background-image:url(img/p/step-concept.jpg);--t:#5f6670" data-ph="Photo · concept model or render"></div></div></div>
+      <div class="st"><span class="n">03</span><div class="body"><h3>Drawings &amp; Approvals</h3><p>Detailed drawings, consultant coordination and the approvals needed to build.</p><div class="ph has" style="background-image:url(img/p/step-drawings.jpg);--t:#615d57" data-ph="Photo · drawings"></div></div></div>
+      <div class="st"><span class="n">04</span><div class="body"><h3>On Site To Handover</h3><p>Regular site visits and coordination until the project is complete and handed over.</p><div class="ph has" style="background-image:url(img/p/step-built.jpg);--t:#55585f" data-ph="Photo · finished project"></div></div></div>
     </div>
     <p class="touch">Have a project in mind? <a href="#contact">Get In Touch</a></p>
   </div>
