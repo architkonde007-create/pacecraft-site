@@ -241,6 +241,19 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 .acc .recs{margin:0}.acc .recs li{border:0;padding:9px 0;font-size:18px;font-weight:500}
 @media (max-width:760px){.phil{margin-top:110px;font-size:min(34px,9vw)}.acc{margin-top:72px}.acc .recs{grid-template-columns:1fr}.acc ol li{grid-template-columns:44px 1fr}.acc ol em{grid-column:2;margin-top:-12px}}
 
+/* with a mouse: titles on the left, hovering one shows its text on the right (page never jumps) */
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .acc{position:relative;min-height:var(--ph,460px);border-bottom:0}
+  .acc details{width:36%}.acc details:last-of-type{border-bottom:1px solid #38383b}
+  .acc summary{cursor:default;color:#86868b;transition:color .3s var(--ease)}
+  .acc details[open] summary{color:var(--d-ink)}
+  .acc summary i{width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:0;transition:opacity .3s}
+  .acc summary i::before,.acc summary i::after{display:none}
+  .acc details[open] summary i{opacity:1}
+  .acc .in{position:absolute;top:0;right:0;width:56%;max-width:none;padding:22px 0 0;animation:accin .5s var(--ease-out)}
+}
+@keyframes accin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 /* ---------- schedule + contact ---------- */
 .coaches{padding-bottom:110px}
 .sched{padding:40px 0 130px}
@@ -438,7 +451,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <span>Copyright © 2026 MJK Academy</span>
   </div>
 </footer>
-<div class="tag">Design preview v5 · Pacecraft</div>
+<div class="tag">Design preview v6 · Pacecraft</div>
 
 <script>
 (()=>{
@@ -487,6 +500,19 @@ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAn
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
 $$('.rv').forEach(el=>io.observe(el));
+
+/* founder details: hover to show with a mouse, tap to open on phones */
+const acc=$('.acc'),rows=$$('details',acc),hov=matchMedia('(hover:hover) and (pointer:fine) and (min-width:761px)');let ht;
+const show=d=>rows.forEach(r=>r.open=r===d);
+function accMode(){if(!hov.matches){rows.forEach(r=>r.open=false);return}
+  rows.forEach(r=>r.open=true);acc.style.setProperty('--ph',Math.max(...rows.map(r=>$('.in',r).offsetHeight))+'px');show(rows[0])}
+rows.forEach(r=>{const h=$('summary',r);
+  h.addEventListener('mouseenter',()=>{if(hov.matches){clearTimeout(ht);ht=setTimeout(()=>{if(!r.open)show(r)},90)}});
+  h.addEventListener('mouseleave',()=>clearTimeout(ht));
+  h.addEventListener('focus',()=>{if(hov.matches&&!r.open)show(r)});
+  h.addEventListener('click',e=>{if(hov.matches){e.preventDefault();show(r)}})});
+accMode();hov.addEventListener('change',accMode);document.fonts?.ready.then(accMode);
+let aw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==aw){aw=innerWidth;if(hov.matches)accMode()}});
 
 /* coach rail arrows */
 const rail=$('#rail'),prev=$('#prev'),next=$('#next');const stepW=()=>rail.children[0].getBoundingClientRect().width+20;
