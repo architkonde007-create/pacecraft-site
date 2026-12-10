@@ -55,6 +55,7 @@ h2.t{font-size:clamp(30px,3.2vw,46px);line-height:1.3;letter-spacing:-.025em}
 .sc{position:relative}.sc-btn{background:#000;color:#fff}.sc-btn:hover{background:var(--gold)}
 .sc-pop{position:absolute;right:0;top:calc(100% + 10px);width:290px;background:#fff;border-radius:12px;box-shadow:0 20px 50px -10px rgba(0,0,0,.25);padding:16px 18px;display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s}
 .sc.on .sc-pop{opacity:1;visibility:visible;transform:none}
+.sticky:not(.on) .sc-pop{opacity:0;visibility:hidden}
 .sc-pop a{font-size:15px;font-weight:500;color:#000}.sc-pop a:hover{color:var(--gold2)}
 .sc-pop p{font-size:13px;line-height:1.5;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
 @media (max-width:560px){.snav>a,.sc-btn{padding:0 10px;font-size:13px}.sticky img{height:32px}.sc-pop{width:min(290px,calc(100vw - 24px))}}
