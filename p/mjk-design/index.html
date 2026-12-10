@@ -104,7 +104,7 @@ body.dark .more{color:#2997ff}
 }
 
 /* ---------- dark chapter ---------- */
-.chapter{padding:200px 0 60px}
+.chapter{padding:180px 0 60px}
 .lightup{font-size:clamp(34px,5.2vw,64px);line-height:1.08;font-weight:700;letter-spacing:-.04em;max-width:900px}
 .lightup em{font-style:normal}
 .lightup .wd{color:#3a3a3d;transition:color .35s}
@@ -129,8 +129,7 @@ body.dark .more{color:#2997ff}
 .av{width:116px;height:116px;border-radius:50%;background:linear-gradient(160deg,#eeeef1,#dcdce1);display:grid;place-items:end center;position:relative}
 .av svg{width:84%;height:84%;fill:#b9b9c0;border-radius:0 0 60px 60px}
 .av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold-2)}
-.coach .d{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.coach h3{margin-top:6px;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.coach h3{margin-top:26px;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
 .coach p{margin-top:10px;color:var(--ink2);font-size:16px}
 .arrows{display:flex;justify-content:flex-end;gap:12px}
 .arrows button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(210,210,215,.6);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
@@ -163,7 +162,7 @@ body.dark .more{color:#2997ff}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
 .seg label{cursor:pointer;position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:flex;flex-direction:column;justify-content:center;min-height:84px;padding:14px 20px;border:1.5px solid var(--l-line);border-radius:18px;transition:all .25s}
+.seg span{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:14px 20px;border:1.5px solid var(--l-line);border-radius:18px;transition:all .25s}
 .seg span b{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .seg span small{font-size:14px;color:var(--l-ink2)}
 .seg input:checked+span{border-color:#0071e3;box-shadow:0 0 0 1px #0071e3}
@@ -216,53 +215,35 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 .role{color:var(--gold-2);font-size:17px;font-weight:600}
 .founder h2{margin-top:8px;font-size:clamp(38px,5vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.04em;color:var(--d-ink)}
 .doc{margin-top:14px;font-size:clamp(19px,2vw,22px);font-weight:500;color:#a1a1a6}
-.founder h3,.ranks h3{font-size:15px;font-weight:600;color:#86868b;letter-spacing:-.01em}
-.founder h3{margin-top:40px}
 .recs{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .recs li{padding:12px 0;border-top:1px solid #38383b;font-size:17px;font-weight:600;color:var(--d-ink)}
-.ranks{margin:90px 0 60px}
-.ranks ol{list-style:none;margin-top:14px;border-bottom:1px solid #38383b}
-.ranks li{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid #38383b}
-.ranks li b{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--gold-2)}
-.ranks li span{font-size:19px;font-weight:500;color:var(--d-ink)}
-.ranks li em{font-style:normal;color:#86868b;font-size:16px}
-.ranks p{margin-top:20px;color:#a1a1a6;font-size:17px}
-@media (max-width:760px){.founder{grid-template-columns:1fr;gap:34px;margin-top:100px}.ranks{margin-top:64px}.ranks li{grid-template-columns:58px 1fr;gap:2px 10px}.ranks li b{font-size:24px}.ranks li span{font-size:17px}.ranks li em{grid-column:2;font-size:15px}}
+@media (max-width:760px){.founder{grid-template-columns:1fr;gap:34px;margin-top:100px}}
 
-.est{color:var(--gold-2);font-size:clamp(17px,1.8vw,21px);font-weight:600;margin-bottom:22px}
-.abt{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:#a1a1a6;font-weight:500}
-.pil{margin-top:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.pil div{border-top:1px solid #38383b;padding-top:22px}
-.pil h3,.phil h3,.four h3{font-size:15px;font-weight:600;color:#86868b;letter-spacing:-.01em;margin:0}
-.pil b{display:block;margin-top:8px;font-size:clamp(22px,2.4vw,28px);line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--d-ink)}
-.phil{margin-top:150px}
-.phil p{font-size:clamp(34px,5.2vw,64px);line-height:1.12;font-weight:700;letter-spacing:-.04em;color:var(--d-ink)}
-.phil h3{margin-bottom:16px}
-.phil p.gold{color:transparent;padding-bottom:.1em}
-.phil div{margin-top:26px;max-width:640px;font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:#a1a1a6;font-weight:500}
-.four{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.four div{background:#161617;border-radius:22px;padding:22px 22px 24px}
-.founder .four h3{margin:0;color:var(--gold-2)}
-.four p{margin-top:8px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--d-ink)}
-.say{margin-top:150px}
-.say h2{font-size:clamp(38px,5.6vw,68px);line-height:1.06;font-weight:700;letter-spacing:-.045em;color:var(--d-ink);max-width:800px}
-.say blockquote{margin-top:40px;max-width:740px;font-size:clamp(19px,2vw,23px);line-height:1.5;font-weight:500;color:#c7c7cc}
-.say blockquote p+p{margin-top:20px}
-.say figcaption{margin-top:32px;color:#86868b;font-size:17px}.say figcaption b{display:block;color:var(--d-ink);font-size:19px;font-weight:600}
-.ranks+.ranks{margin-top:64px}
-.ranks .recs li{display:block;padding:16px 0;font-size:19px}.ranks .recs li:first-child{grid-column:1/-1}
-.say h2 span{display:inline-block}
-@media (max-width:760px){.caps{height:86px}.ranks .recs li{font-size:17px}}
-.ranks{margin-bottom:0}.ranks+.ranks{margin-bottom:60px}
-@media (max-width:760px){.abt,.pil{grid-template-columns:1fr}.pil{margin-top:64px}.phil,.say{margin-top:110px}.four{gap:10px}.four div{padding:18px 16px 20px}.four p{font-size:17px}}
+.est{margin-top:28px;color:var(--gold-2);font-size:clamp(17px,1.8vw,21px);font-weight:600}
+.phil{margin-top:170px;text-align:center;font-size:clamp(40px,6.6vw,84px);line-height:1.06;font-weight:700;letter-spacing:-.045em;color:var(--d-ink)}
+.phil .gold{display:inline-block;padding-bottom:.1em}
+.founder .quote{margin-top:34px;font-size:clamp(24px,2.7vw,32px);line-height:1.22;font-weight:600;letter-spacing:-.03em;color:var(--d-ink)}
+.acc{margin:110px 0 60px;border-bottom:1px solid #38383b}
+.acc details{border-top:1px solid #38383b}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.025em;color:var(--d-ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{position:relative;flex:none;width:18px;height:18px}
+.acc summary i::before,.acc summary i::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;border-radius:2px;background:#86868b;transition:transform .35s var(--ease)}
+.acc summary i::after{transform:rotate(90deg)}
+.acc details[open] summary i::after{transform:none}
+.acc summary:focus-visible{outline:2px solid #2997ff;outline-offset:4px;border-radius:6px}
+.acc .in{padding:4px 0 36px;max-width:740px;font-size:18px;line-height:1.5;color:#a1a1a6}
+.acc .in p+p,.acc .in h4+p,.acc .in ol+p{margin-top:16px}
+.acc h4{font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--d-ink)}
+.acc ol{list-style:none}
+.acc ol li{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:baseline;padding:11px 0}
+.acc ol b{color:var(--gold-2);font-weight:700}.acc ol span{color:var(--d-ink)}.acc ol em{font-style:normal;color:#86868b;font-size:16px}
+.acc .recs{margin:0}.acc .recs li{border:0;padding:9px 0;font-size:18px;font-weight:500}
+@media (max-width:760px){.phil{margin-top:110px;font-size:min(34px,9vw)}.acc{margin-top:72px}.acc .recs{grid-template-columns:1fr}.acc ol li{grid-template-columns:44px 1fr}.acc ol em{grid-column:2;margin-top:-12px}}
 
 /* ---------- schedule + contact ---------- */
 .coaches{padding-bottom:110px}
-.sched{padding:60px 0 150px}
-.tt{margin-top:48px;background:var(--card);border-radius:var(--r);padding:8px 32px}
-.tt div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.tt div:first-child{border:0}
-.tt b{font-size:21px;font-weight:700;letter-spacing:-.02em}.tt span{color:var(--ink2);font-size:16px;text-align:right}
+.sched{padding:40px 0 130px}
 .contact{padding:130px 0 140px}
 .cc{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cc a{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;transition:transform .4s var(--ease)}
@@ -272,8 +253,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 .pick{grid-template-columns:repeat(5,1fr)}
 .pick .tx{padding:16px 16px 18px}.pick .tx b{font-size:19px}.pick .tx span{font-size:14px;line-height:1.35}
 @media (max-width:900px){.pick{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.pick,.cc{grid-template-columns:1fr}.tt{padding:4px 22px}}
-
+@media (max-width:760px){.pick,.cc{grid-template-columns:1fr}.caps{height:86px}}
 /* reveals */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
 .rv.in{opacity:1;transform:none}
@@ -304,14 +284,14 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 
     <div class="gal" id="classes">
       <div class="track" id="track">
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Dance photo</b><span>Photo coming soon</span></div><span class="lab">Dance</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Karate photo</b><span>Photo coming soon</span></div><span class="lab">Karate</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Gymnastics photo</b><span>Photo coming soon</span></div><span class="lab">Gymnastics</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Kickboxing photo</b><span>Photo coming soon</span></div><span class="lab">Kickboxing</span></figure>
-        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Acting photo</b><span>Photo coming soon</span></div><span class="lab">Acting</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div><span class="lab">Dance</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div><span class="lab">Karate</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div><span class="lab">Gymnastics</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div><span class="lab">Kickboxing</span></figure>
+        <figure class="card"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div><span class="lab">Acting</span></figure>
       </div>
       <div class="caps" aria-live="polite">
-        <p>Dance. <span>Hip-hop, jazz, salsa, Bollywood, locking and popping, b-boying and funk.</span></p>
+        <p>Dance. <span>Hip-hop, jazz, salsa, Bollywood and more.</span></p>
         <p>Karate. <span>Belt by belt, all the way to championships.</span></p>
         <p>Gymnastics. <span>Strength, balance and flexibility.</span></p>
         <p>Kickboxing. <span>Strength, fitness and real confidence.</span></p>
@@ -328,61 +308,33 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 
   <section class="chapter" id="about" data-theme="dark">
     <div class="wrap">
-      <p class="est rv">Established in 2009. Driven by passion. Built on excellence.</p>
       <p class="lightup">At MJK Academy, we believe every individual has the potential to achieve <em class="g">greatness.</em></p>
-      <div class="abt rv">
-        <p>Since 2009, we have been dedicated to nurturing talent through professional training in Dance, Karate, Gymnastics, Kickboxing and Acting.</p>
-        <p>Over the years, MJK Academy has developed numerous national and international champions, while inspiring students to build confidence, discipline, creativity and excellence.</p>
-      </div>
-      <div class="pil rv">
-        <div><h3>Our legacy</h3><b>Established in 2009.</b></div>
-        <div><h3>Our achievements</h3><b>National and international champions.</b></div>
-        <div><h3>Our mission</h3><b>Affordable training, career opportunities and a stronger India.</b></div>
-      </div>
+      <p class="est rv">Home to national and international champions since 2009.</p>
 
       <div class="wall">
-        <figure class="rv"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Stage show photo</b><span>Photo coming soon</span></div></figure>
-        <figure class="rv d1"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Competition photo</b><span>Photo coming soon</span></div></figure>
+        <figure class="rv"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Stage show photo</b></div></figure>
+        <figure class="rv d1"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Competition photo</b></div></figure>
       </div>
-      <div class="phil">
-        <h3 class="rv">Our philosophy</h3>
-        <p class="rv">We encourage knowledge.</p>
-        <p class="rv">We promote talent.</p>
-        <p class="rv gold">We perform to inspire, not to impress.</p>
-        <div class="rv">At MJK Academy, we don’t just train performers and champions. We help shape confident individuals who dare to dream, learn and achieve.</div>
-      </div>
+      <p class="phil rv">We perform to inspire,<br><span class="gold">not to impress.</span></p>
 
       <div class="founder" id="founder">
-        <div class="fp rv"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Founder photo</b><span>Photo coming soon</span></div></div>
+        <div class="fp rv"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Founder photo</b></div></div>
         <div class="fi rv d1">
           <span class="role">Founder &amp; Director</span>
           <h2>Dr. Maayur Jittsingh</h2>
-          <div class="four">
-            <div><h3>Martial arts</h3><p>National and international tournament experience.</p></div>
-            <div><h3>Recognition</h3><p>Doctorate and record-book recognitions.</p></div>
-            <div><h3>Cinema</h3><p>Actor and producer of MAQAM.</p></div>
-            <div><h3>Education</h3><p>Founder of MJK Academy since 2009.</p></div>
-          </div>
+          <p class="quote">“Talent should never be limited by affordability.”</p>
         </div>
       </div>
-      <figure class="say rv">
-        <h2><span>A vision.</span> <span>A mission.</span> <span>A stronger India.</span></h2>
-        <blockquote>
-          <p>“When I started MJK Academy in 2009, my vision was simple: to make quality training accessible and affordable to everyone.</p>
+      <div class="acc rv">
+        <details><summary>A message from the founder<i></i></summary><div class="in"><h4>A vision. A mission. A stronger India.</h4><p>“When I started MJK Academy in 2009, my vision was simple: to make quality training accessible and affordable to everyone.</p>
           <p>I wanted to create opportunities for people to learn, develop their talents and build successful careers in the fields they are passionate about, regardless of their financial background.</p>
           <p>I believe that talent should never be limited by affordability. Through education, martial arts and performing arts, I want to empower individuals, create champions and contribute towards making India stronger.</p>
-          <p>My mission is not just to teach skills, but to create opportunities, build confidence and shape a stronger generation for tomorrow.”</p>
-        </blockquote>
-        <figcaption><b>Dr. Maayur Jittsingh</b>Founder &amp; Director, MJK Academy</figcaption>
-      </figure>
-      <div class="ranks rv">
-        <h3>Awards and records</h3>
-        <ul class="recs"><li>Honorary Doctorate Degree, Vietnam</li><li>National Limca Book Record</li><li>Asia Book Record</li><li>India Book Record</li><li>Elite World Record</li><li>Talent Book Record</li><li>Athletics Book Record</li></ul>
-      </div>
-      <div class="ranks rv">
-        <h3>Martial arts ranks</h3>
-        <ol><li><b>5th</b><span>Degree Black Belt</span><em>India</em></li><li><b>4th</b><span>Degree Black Belt, Nobukawa-Ha Shito Ryu Kai</span><em>Japan</em></li><li><b>3rd</b><span>Degree Black Belt, International Seishinkai Karate Union, LLC</span><em>U.S.A.</em></li><li><b>2nd</b><span>Degree Black Belt, Zanshin Shito-Ryu Karate-Do</span><em>India</em></li><li><b>1st</b><span>Degree Black Belt, Shito-Ryu Karate-Do</span><em>Nepal</em></li><li><b>1st</b><span>Degree Black Belt, Oiki-Ru-Ryu Martial Art’s Academy</span><em>India</em></li></ol>
-        <p>Member of Dai Nippon Butoku Kai, Japan.</p>
+          <p>My mission is not just to teach skills, but to create opportunities, build confidence and shape a stronger generation for tomorrow.”</p></div></details>
+        <details><summary>Awards and records<i></i></summary><div class="in"><ul class="recs"><li>Honorary Doctorate Degree, Vietnam</li><li>National Limca Book Record</li><li>Asia Book Record</li><li>India Book Record</li><li>Elite World Record</li><li>Talent Book Record</li><li>Athletics Book Record</li></ul></div></details>
+        <details><summary>Martial arts ranks<i></i></summary><div class="in"><ol><li><b>5th</b><span>Degree Black Belt</span><em>India</em></li><li><b>4th</b><span>Degree Black Belt, Nobukawa-Ha Shito Ryu Kai</span><em>Japan</em></li><li><b>3rd</b><span>Degree Black Belt, International Seishinkai Karate Union, LLC</span><em>U.S.A.</em></li><li><b>2nd</b><span>Degree Black Belt, Zanshin Shito-Ryu Karate-Do</span><em>India</em></li><li><b>1st</b><span>Degree Black Belt, Shito-Ryu Karate-Do</span><em>Nepal</em></li><li><b>1st</b><span>Degree Black Belt, Oiki-Ru-Ryu Martial Art’s Academy</span><em>India</em></li></ol><p>Member of Dai Nippon Butoku Kai, Japan.</p></div></details>
+        <details><summary>Beyond the academy<i></i></summary><div class="in"><p>National and international tournament experience. Actor and producer of MAQAM.</p></div></details>
+        <details><summary>About MJK Academy<i></i></summary><div class="in"><p>Since 2009, we have been dedicated to nurturing talent through professional training in Dance, Karate, Gymnastics, Kickboxing and Acting.</p>
+        <p>Over the years, MJK Academy has developed numerous national and international champions, while inspiring students to build confidence, discipline, creativity and excellence.</p><p>Our mission: affordable training, career opportunities and a stronger India.</p><p>We encourage knowledge. We promote talent. We don’t just train performers and champions. We help shape confident individuals who dare to dream, learn and achieve.</p></div></details>
       </div>
     </div>
   </section>
@@ -390,16 +342,16 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
   <section class="coaches" id="coaches" data-theme="light">
     <div class="wrap">
       <h2 class="sh rv">Meet the instructors.</h2>
-      <p class="sp rv d1">Our instructors are personally trained by Dr. Maayur Jittsingh at MJK Academy, and continue to grow, teach and build their careers with us.</p>
+      <p class="sp rv d1">Personally trained by Dr. Maayur Jittsingh.</p>
     </div>
     <div class="rail rv d2" id="rail">
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Dance</div><h3>Sejal</h3><p>Head Dance Instructor &amp; Choreographer</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Dance · Karate</div><h3>Daksh Lala</h3><p>Dance &amp; Karate Instructor</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Karate · Gymnastics</div><h3>Aayush Kanojiya</h3><p>Karate &amp; Gymnastics Instructor</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Dance</div><h3>Esha Ghagat</h3><p>Assistant Dance Instructor</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Karate · Gymnastics</div><h3>Yash Ghagat</h3><p>Assistant Karate &amp; Gymnastics Instructor</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Dance</div><h3>Mohak Markande</h3><p>Assistant Dance Instructor</p></article>
-      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><div class="d">Dance</div><h3>Sanjivani Sutar</h3><p>Assistant Dance Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Sejal</h3><p>Head Dance Instructor &amp; Choreographer</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Daksh Lala</h3><p>Dance &amp; Karate Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Aayush Kanojiya</h3><p>Karate &amp; Gymnastics Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Esha Ghagat</h3><p>Assistant Dance Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Yash Ghagat</h3><p>Assistant Karate &amp; Gymnastics Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Mohak Markande</h3><p>Assistant Dance Instructor</p></article>
+      <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Sanjivani Sutar</h3><p>Assistant Dance Instructor</p></article>
     </div>
     <div class="wrap arrows"><button id="prev" aria-label="Previous instructor"><svg viewBox="0 0 14 14" fill="none" stroke="#1d1d1f" stroke-width="2"><path d="M9 2L4 7l5 5"/></svg></button><button id="next" aria-label="Next instructor"><svg viewBox="0 0 14 14" fill="none" stroke="#1d1d1f" stroke-width="2"><path d="M5 2l5 5-5 5"/></svg></button></div>
   </section>
@@ -407,8 +359,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
   <section class="sched" id="schedule" data-theme="light">
     <div class="wrap">
       <h2 class="sh rv">Schedule.</h2>
-      <p class="sp rv d1">Batch days and timings for every program.</p>
-      <div class="tt rv d2"><div><b>Dance</b><span>Timings coming soon</span></div><div><b>Karate</b><span>Timings coming soon</span></div><div><b>Gymnastics</b><span>Timings coming soon</span></div><div><b>Kickboxing</b><span>Timings coming soon</span></div><div><b>Acting</b><span>Timings coming soon</span></div></div>
+      <p class="sp rv d1">Batch timings coming soon.</p>
     </div>
   </section>
 
@@ -416,33 +367,33 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <div class="wrap">
       <span class="eyebrow rv">Admissions</span>
       <h2 class="sh rv d1">Join MJK Academy.</h2>
-      <p class="sp rv d2">Anyone aged 3 and above can join. Three quick steps, then we'll WhatsApp you to confirm your batch.</p>
+      <p class="sp rv d2">Ages 3 and up.</p>
 
       <form id="form" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="fields">
           <div class="step rv">
-            <div class="step-h"><b><em>1</em>Choose a program.</b><span>Pick one or more.</span></div>
+            <div class="step-h"><b><em>1</em>Choose a program.</b><span>One or more.</span></div>
             <div class="pick">
-              <label class="opt"><input type="checkbox" name="discipline" value="Dance"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Dance</b><span></span></div></div><div class="tx"><b>Dance</b><span>Hip-hop, jazz, salsa, Bollywood and more</span></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
-              <label class="opt"><input type="checkbox" name="discipline" value="Karate"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Karate</b><span></span></div></div><div class="tx"><b>Karate</b><span>Belt grading</span></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
-              <label class="opt"><input type="checkbox" name="discipline" value="Gymnastics"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Gymnastics</b><span></span></div></div><div class="tx"><b>Gymnastics</b><span>Strength and balance</span></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
-              <label class="opt"><input type="checkbox" name="discipline" value="Kickboxing"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Kickboxing</b><span></span></div></div><div class="tx"><b>Kickboxing</b><span>Kickboxing and boxing</span></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
-              <label class="opt"><input type="checkbox" name="discipline" value="Acting"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Acting</b><span></span></div></div><div class="tx"><b>Acting</b><span>Expression and stage</span></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
+              <label class="opt"><input type="checkbox" name="discipline" value="Dance"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></div></div><div class="tx"><b>Dance</b></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
+              <label class="opt"><input type="checkbox" name="discipline" value="Karate"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></div></div><div class="tx"><b>Karate</b></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
+              <label class="opt"><input type="checkbox" name="discipline" value="Gymnastics"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></div></div><div class="tx"><b>Gymnastics</b></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
+              <label class="opt"><input type="checkbox" name="discipline" value="Kickboxing"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></div></div><div class="tx"><b>Kickboxing</b></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
+              <label class="opt"><input type="checkbox" name="discipline" value="Acting"><div class="im"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></div></div><div class="tx"><b>Acting</b></div><span class="tick"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.4"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></span></label>
             </div>
           </div>
 
           <div class="step rv">
-            <div class="step-h"><b><em>2</em>Pick a batch.</b><span>We'll confirm exact timing.</span></div>
+            <div class="step-h"><b><em>2</em>Pick a batch.</b></div>
             <div class="seg">
-              <label><input type="radio" name="batch" value="Morning"><span><b>Morning</b><small>Before school or work</small></span></label>
-              <label><input type="radio" name="batch" value="Evening"><span><b>Evening</b><small>After school or work</small></span></label>
-              <label><input type="radio" name="batch" value="Weekend"><span><b>Weekend</b><small>Saturday and Sunday</small></span></label>
+              <label><input type="radio" name="batch" value="Morning"><span><b>Morning</b></span></label>
+              <label><input type="radio" name="batch" value="Evening"><span><b>Evening</b></span></label>
+              <label><input type="radio" name="batch" value="Weekend"><span><b>Weekend</b></span></label>
             </div>
           </div>
 
           <div class="step rv">
-            <div class="step-h"><b><em>3</em>Your details.</b><span>For the student and a parent.</span></div>
+            <div class="step-h"><b><em>3</em>Your details.</b></div>
             <div class="grid">
               <div class="fl"><input id="sn" name="student_name" placeholder=" " required autocomplete="name"><label for="sn">Student's full name</label></div>
               <div class="fl date"><input id="dob" name="dob" type="date" required><label for="dob">Date of birth</label></div>
@@ -487,7 +438,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <span>Copyright © 2026 MJK Academy</span>
   </div>
 </footer>
-<div class="tag">Design preview v4 · Pacecraft</div>
+<div class="tag">Design preview v5 · Pacecraft</div>
 
 <script>
 (()=>{
