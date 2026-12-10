@@ -47,6 +47,17 @@ h2.t{font-size:clamp(30px,3.2vw,46px);line-height:1.3;letter-spacing:-.025em}
 .sticky{position:fixed;inset:0 0 auto;z-index:35;display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);background:#fff;box-shadow:0 1px 0 var(--line);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .sticky.on{transform:none}
 .sticky img{height:40px;filter:brightness(0)}
+.who-link{color:inherit;transition:opacity .3s}.who-link .go{margin-left:auto;font-size:20px;color:var(--gold2);transition:transform .3s}.who-link:hover .go{transform:translateX(4px)}
+.stat-link{display:block;color:inherit;transition:background .3s}.stat-link:hover{background:#ece6da}
+.snav{display:flex;align-items:center;gap:6px}
+.snav>a,.sc-btn{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:6px;font:600 14px Satoshi,sans-serif;color:#000;background:none;border:0;cursor:pointer;transition:background .25s}
+.snav>a:hover,.sc-btn:hover{background:var(--soft)}
+.sc{position:relative}.sc-btn{background:#000;color:#fff}.sc-btn:hover{background:var(--gold)}
+.sc-pop{position:absolute;right:0;top:calc(100% + 10px);width:290px;background:#fff;border-radius:12px;box-shadow:0 20px 50px -10px rgba(0,0,0,.25);padding:16px 18px;display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s}
+.sc.on .sc-pop{opacity:1;visibility:visible;transform:none}
+.sc-pop a{font-size:15px;font-weight:500;color:#000}.sc-pop a:hover{color:var(--gold2)}
+.sc-pop p{font-size:13px;line-height:1.5;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+@media (max-width:560px){.snav>a,.sc-btn{padding:0 10px;font-size:13px}.sticky img{height:32px}.sc-pop{width:min(290px,calc(100vw - 24px))}}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:6px;background:#000;color:#fff;font:600 14px Satoshi,sans-serif;border:0;cursor:pointer}
 .menu-btn i{display:flex;gap:3px}.menu-btn i b{width:4px;height:4px;border-radius:50%;background:#fff}
 .ovl{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column;padding:28px var(--g) 40px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility .4s}
@@ -104,6 +115,7 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .sketch{position:relative;margin-top:clamp(40px,5vw,70px);height:clamp(300px,34vw,520px)}
 .sketch .ph{position:absolute;inset:0;--t:#e9e8e5}
 .sketch .ph::after{color:#a9a6a0}
+.sketch .line-art{position:absolute;inset:0;background:url(img/p/line-elevation.jpg) center 38%/min(1100px,92%) auto no-repeat;mix-blend-mode:multiply;opacity:.55}
 .sketch::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 75%,var(--soft) 100%)}
 
 /* projects */
@@ -156,12 +168,12 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .exp{position:relative;color:#fff;background:linear-gradient(180deg,#c8ab7c 0%,#9c7f53 14%,#2b2215 32%,#000 46%);padding:clamp(70px,8vw,120px) 0 0;overflow:hidden}
 .exp h2{color:#fff;text-transform:none;font-size:clamp(80px,13vw,200px);letter-spacing:-.05em;line-height:.95}
 .exp .sub{margin:8px 0 clamp(50px,7vw,100px) clamp(30px,8vw,120px);font-size:14px;color:rgba(255,255,255,.85)}
-.svc{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.25fr) 170px;gap:24px;padding:clamp(30px,3.4vw,46px) 0;border-top:1px solid rgba(255,255,255,.12);align-items:start}
-.svc:nth-of-type(4){border-bottom:1px solid rgba(255,255,255,.12)}
-.svc .n{font-size:13px;color:rgba(255,255,255,.55);padding-top:14px}
+.svc{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.25fr) 220px;gap:24px;padding:clamp(30px,3.4vw,46px) 0;border-top:1px solid rgba(255,255,255,.12);align-items:start}
+.svc:nth-of-type(3){border-bottom:1px solid rgba(255,255,255,.12)}
+.svc .n{font-size:15px;color:rgba(255,255,255,.55);padding-top:14px}
 .svc h3{color:#fff;font-size:clamp(26px,2.6vw,38px);font-weight:500;letter-spacing:-.02em;transition:color .3s}
-.svc p{font-size:15px;color:rgba(255,255,255,.65)}
-.svc ul{list-style:none;font-size:13px;line-height:2.05;color:rgba(255,255,255,.7);text-align:right}
+.svc p{font-size:clamp(17px,1.45vw,21px);line-height:1.6;color:rgba(255,255,255,.75)}
+.svc ul{list-style:none;font-size:clamp(15px,1.15vw,17px);line-height:2;color:rgba(255,255,255,.7);text-align:right}
 .svc:hover h3{color:var(--gold)}
 .reel{position:relative;margin:clamp(60px,8vw,110px) auto 0;border-radius:12px;overflow:hidden;aspect-ratio:16/8}
 .reel .ph{position:absolute;inset:0;--t:#3b3b3b}
@@ -336,8 +348,6 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
 .sub-top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
 .sub-top .box{display:flex;align-items:center;justify-content:space-between;height:72px}
 .sub-top img{height:40px;filter:brightness(0)}
-.sub-top a.back{font-size:14px;font-weight:500;color:#000}
-.sub-top a.back:hover{color:var(--gold2)}
 .sub-h{padding:clamp(60px,8vw,110px) 0 clamp(30px,4vw,50px)}
 .sub-h h1{font-size:clamp(36px,5vw,72px);line-height:1.05;letter-spacing:-.035em;font-weight:500;max-width:14em}
 .sub-h p{margin-top:18px;max-width:36em}
@@ -358,7 +368,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
 </style>
 </head>
 <body>
-<div class="sub-top"><div class="box"><a href="index.html"><img src="img/logo-original.png" alt="Crystal Arch"></a><a class="back" href="index.html">← Back to home</a></div></div>
+<div class="sub-top"><div class="box"><a href="index.html"><img src="img/logo-original.png" alt="Crystal Arch"></a><nav class="snav"><a href="projects.html">Projects</a><a href="clients.html">Clients</a><div class="sc"><button type="button" class="sc-btn" aria-expanded="false">Contact</button><div class="sc-pop"><a href="tel:+912025530014">020 2553 0014</a><a href="tel:+919075030399">+91 90750 30399</a><a href="mailto:office@crystalarch.in">office@crystalarch.in</a><p>501, The Metropolitan, Wakadewadi, Shivajinagar, Pune 411005</p></div></div></nav></div></div>
 <section class="sub-h"><div class="box"><p class="eyebrow">Our projects</p><h1>Everything we have designed since 1998.</h1><p>Townships, towers, workplaces, schools, homes and interiors across Pune.</p></div></section>
 <section><div class="box">
 <div class="filt"><button class="on" data-f="all">All</button><button data-f="arch">Architecture &amp; Planning</button><button data-f="int">Interiors</button></div>
@@ -402,5 +412,8 @@ document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{document.que
   </div>
 </footer>
 <a class="wa" href="https://wa.me/919075030399" aria-label="WhatsApp Crystal Arch"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script>document.querySelectorAll('.sc').forEach(sc=>{const b=sc.querySelector('.sc-btn');b.addEventListener('click',e=>{e.stopPropagation();const on=sc.classList.toggle('on');b.setAttribute('aria-expanded',on)})});
+document.addEventListener('click',e=>{if(!e.target.closest('.sc'))document.querySelectorAll('.sc.on').forEach(x=>x.classList.remove('on'))});
+</script>
 </body>
 </html>
