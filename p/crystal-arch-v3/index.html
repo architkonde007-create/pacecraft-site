@@ -104,6 +104,7 @@ body.menu .ovl{opacity:1;visibility:visible;pointer-events:auto}
 .sketch{position:relative;margin-top:clamp(40px,5vw,70px);height:clamp(300px,34vw,520px)}
 .sketch .ph{position:absolute;inset:0;--t:#e9e8e5}
 .sketch .ph::after{color:#a9a6a0}
+.sketch .line-art{position:absolute;inset:0;background:url(img/p/line-elevation.jpg) center 38%/min(1100px,92%) auto no-repeat;mix-blend-mode:multiply;opacity:.55}
 .sketch::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 75%,var(--soft) 100%)}
 
 /* projects */
@@ -401,7 +402,7 @@ footer{background:#000;color:rgba(255,255,255,.7);font-size:14px;overflow:hidden
       <a class="btn dark" href="#team">About The Studio</a>
     </div>
   </div>
-  <div class="sketch" aria-hidden="true"><div class="ph" data-ph="Line drawing or white 3D render of a Crystal Arch building"></div></div>
+  <div class="sketch" aria-hidden="true"><div class="line-art"></div></div>
 </section>
 
 <section class="projects" id="projects">
