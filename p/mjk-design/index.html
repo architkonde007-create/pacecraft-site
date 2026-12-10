@@ -258,15 +258,20 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 .coaches{padding-bottom:110px}
 .sched{padding:40px 0 130px}
 .contact{padding:130px 0 140px}
-.cc{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.cc .c{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;transition:transform .4s var(--ease)}
-.cc a.c:hover{transform:translateY(-3px)}.cc span a{display:inline-block;padding:6px 0;margin:-6px 28px -6px 0}.cc span a:hover{text-decoration:underline}
-.cc small{font-size:15px;font-weight:600;color:var(--gold)}.cc b{margin-top:8px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
-.cc span{margin-top:auto;padding-top:22px;color:#0066cc;font-size:16px}
+.cc{margin-top:48px;display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.05)}
+.ci{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:48px 44px}
+.ci small{display:block;font-size:15px;font-weight:600;color:var(--gold)}
+.num{display:block;margin-top:8px;font-size:clamp(30px,3.5vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+.cb{display:flex;gap:12px;margin-top:24px}
+.pill.alt{background:#e8e8ed;color:#1d1d1f}
+.ci p{margin:8px 0 14px;font-size:clamp(22px,2.2vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.map{min-height:480px;background:#e8e8ed;overflow:hidden;position:relative}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95)}
+@media (min-width:761px){.map iframe{position:absolute;left:0;bottom:0;height:calc(100% + 190px)}} /* hides Google's info box: its rating is the building's, not MJK's */
 .pick{grid-template-columns:repeat(5,1fr)}
 .pick .tx{padding:16px 16px 18px}.pick .tx b{font-size:19px}.pick .tx span{font-size:14px;line-height:1.35}
 @media (max-width:900px){.pick{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.pick,.cc{grid-template-columns:1fr}.caps{height:86px}}
+@media (max-width:760px){.pick,.cc{grid-template-columns:1fr}.caps{height:86px}.ci{padding:32px 26px 34px;gap:40px}.cb .pill{flex:1}.map{min-height:0;height:320px}}
 /* reveals */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
 .rv.in{opacity:1;transform:none}
@@ -436,8 +441,19 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <div class="wrap">
       <h2 class="sh rv">Contact us.</h2>
       <div class="cc rv d1">
-        <div class="c"><small>Contact</small><b>+91 97300 18299</b><span><a href="https://wa.me/919730018299">WhatsApp</a><a href="tel:+919730018299">Call</a></span></div>
-        <a class="c" href="https://www.google.com/maps/search/?api=1&amp;query=MJK+Academy+Sacred+World+Wanowrie+Pune" target="_blank" rel="noopener"><small>Visit</small><b>Sacred World, Wanowrie, Pune</b><span>Open in Google Maps</span></a>
+        <div class="ci">
+          <div>
+            <small>Call or WhatsApp</small>
+            <a class="num" href="tel:+919730018299">+91 97300 18299</a>
+            <div class="cb"><a class="pill lg" href="https://wa.me/919730018299">WhatsApp</a><a class="pill lg alt" href="tel:+919730018299">Call</a></div>
+          </div>
+          <div>
+            <small>Visit</small>
+            <p>Sacred World,<br>Wanowrie, Pune</p>
+            <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=MJK+Academy+Sacred+World+Wanowrie+Pune" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="map"><iframe title="Map showing Sacred World, Wanowrie, Pune" src="https://www.google.com/maps?q=Sacred+World,+Wanowrie,+Pune&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
     </div>
   </section>
@@ -450,7 +466,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
     <span>Copyright © 2026 MJK Academy</span>
   </div>
 </footer>
-<div class="tag">Design preview v8 · Pacecraft</div>
+<div class="tag">Design preview v9 · Pacecraft</div>
 
 <script>
 (()=>{
