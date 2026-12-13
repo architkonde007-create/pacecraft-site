@@ -26,7 +26,8 @@ const seqs=$$('.scrub').map(sec=>{
   const imgs=new Array(n);let loaded=false,cur=-1,bg='rgb(245,245,247)',bgT='rgba(245,245,247,0)';
   const src=i=>`${base}/${String(i).padStart(3,'0')}.webp`;
   const first=new Image();first.src=src(0);imgs[0]=first;
-  first.onload=()=>{if(!card)sample(first);size();draw(true)};
+  let boxBg=null;first.onload=()=>{if(!card)sample(first);else boxBg=edge(first);size();draw(true)};
+  function edge(im){const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,40,40);let r=0,g=0,b=0,n=0;for(let i=4;i<=36;i+=4)for(const [px,py] of [[i,1],[i,38],[1,i],[38,i]]){const d=x.getImageData(px,py,1,1).data;r+=d[0];g+=d[1];b+=d[2];n++}return `rgb(${r/n|0},${g/n|0},${b/n|0})`}
   function loadAll(){if(loaded)return;loaded=true;
     // load in an order that fills gaps early (coarse to fine), so scrubbing works before everything arrives
     const order=[];for(let step=16;step>=1;step=step/2|0){for(let i=0;i<n;i+=step)if(!order.includes(i))order.push(i);if(step===1)break}
@@ -55,6 +56,12 @@ const seqs=$$('.scrub').map(sec=>{
       const r=W/innerWidth,vw=innerWidth,c=(Math.max(22,.06*vw)+Math.min(dx>0?440:420,.8*vw)+48)*r,m=Math.max(22,.04*vw)*r;
       const fw=W-c-m;kk=Math.min(k,fw/iw);const ww=iw*kk;x0=dx>0?c+(fw-ww)/2:m+(fw-ww)/2}
     const w=iw*kk,h=ih*kk,x=x0!==null?x0:(W-w)/2+dx*W,y=mob&&card?H*.14:(H-h)/2+(+sec.dataset.dy||0)*H;
+    if(card&&!mob){ // desktop: a large rounded box filling the half opposite the caption; the page background stays as it is
+      const r=W/innerWidth,vw=innerWidth,c=(Math.max(22,.06*vw)+Math.min(dx>=0?440:420,.8*vw)+24)*r,m=Math.max(18,.025*vw)*r,top=76*r;
+      const rx=dx>=0?Math.max(c,W*.42):m,rw=dx>=0?W-m-rx:Math.min(W-c,W*.58)-m,ry=top,rh=H-top-m;
+      const k2=Math.max(Math.min(rw/iw,rh/ih),Math.max(rw/iw,rh/ih)*.85),w2=iw*k2,h2=ih*k2,x2=rx+(rw-w2)/2,y2=ry+(rh-h2)/2;
+      ctx.clearRect(0,0,W,H);ctx.save();ctx.beginPath();ctx.roundRect(rx,ry,rw,rh,Math.min(rw,rh)*.035);ctx.clip();
+      ctx.fillStyle=boxBg||bg;ctx.fillRect(rx,ry,rw,rh);ctx.drawImage(im,x2,y2,w2,h2);ctx.restore();return}
     if(card){ctx.clearRect(0,0,W,H);ctx.save();const rr=Math.min(w,h)*.045;ctx.beginPath();ctx.roundRect(x,y,w,h,rr);ctx.clip();ctx.drawImage(im,x,y,w,h);ctx.restore();return}
     ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.drawImage(im,x,y,w,h);
     // feather the frame's edges into the backdrop colour so no box edge ever shows
