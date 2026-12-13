@@ -115,17 +115,17 @@
   <div class="wrap-wide center">
     <div class="sec-intro rv"><span class="eyebrow">Pricing</span><h2 class="h1">Simple, per product.</h2><p class="lead">Prices are per product (one SKU). Extra colours of the same product are quick to add once the model exists.</p></div>
     <div class="plans on">
-      <div class="plan"><span class="badge"></span><h3>Listing</h3><div class="price">₹15,000<sup class="tc">*</sup></div><div class="per">For marketplace listings</div>
-        <ul><li>3D model of your product</li><li>4 white-background angles</li><li>Amazon and Flipkart sizes</li></ul>
+      <div class="plan"><span class="badge"></span><h3>Listing</h3><div class="price"><span data-inr="₹15,000" data-usd="$249">₹15,000</span><sup class="tc">*</sup></div><div class="per">For marketplace listings</div>
+        <ul><li>3D model of your product</li><li>4 white-background angles</li><li data-inr="Amazon and Flipkart sizes" data-usd="Amazon and Shopify sizes">Amazon and Flipkart sizes</li></ul>
         <a class="pill ghost" href="#contact">Get a quote</a></div>
-      <div class="plan feat-p"><span class="badge">For launches</span><h3>Launch</h3><div class="price">₹22,000<sup class="tc">*</sup></div><div class="per">For a website or campaign</div>
+      <div class="plan feat-p"><span class="badge">For launches</span><h3>Launch</h3><div class="price"><span data-inr="₹22,000" data-usd="$399">₹22,000</span><sup class="tc">*</sup></div><div class="per">For a website or campaign</div>
         <ul><li>Everything in Listing</li><li>2 styled hero scenes</li><li>Up to 3 colour variants</li><li>Social crops: 1:1, 4:5, 9:16</li></ul>
         <a class="pill" href="#contact">Get a quote</a></div>
-      <div class="plan"><span class="badge"></span><h3>Motion</h3><div class="price">₹30,000<sup class="tc">*</sup></div><div class="per">For launches with motion</div>
+      <div class="plan"><span class="badge"></span><h3>Motion</h3><div class="price"><span data-inr="₹30,000" data-usd="$599">₹30,000</span><sup class="tc">*</sup></div><div class="per">For launches with motion</div>
         <ul><li>Everything in Launch</li><li>10-second 360° turntable</li><li>Loopable MP4</li><li>Delivered with your stills</li></ul>
         <a class="pill ghost" href="#contact">Get a quote</a></div>
     </div>
-    <p class="small rv tc-note" style="margin-top:28px"><b>*</b> Terms and conditions apply. Prices are per product (one SKU) and in Indian rupees, GST extra if applicable. 50% upfront, 50% on delivery. Two rounds of changes included. Final quote depends on product complexity.</p>
+    <p class="small rv tc-note" style="margin-top:28px"><b>*</b> Terms and conditions apply. Prices are per product (one SKU) <span data-inr="and in Indian rupees, GST extra if applicable." data-usd="and in US dollars.">and in Indian rupees, GST extra if applicable.</span> 50% upfront, 50% on delivery. Two rounds of changes included. Final quote depends on product complexity.</p>
   </div>
 </section>
 
@@ -151,6 +151,12 @@
 </main>
 
 <footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/">Websites</a> · <a href="/demo/">Sample website</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('cur'),c;
+if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=/Kolkata|Calcutta/.test(tz)?'inr':'usd'}
+document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
+document.documentElement.setAttribute('data-cur',c)})();
+</script>
 <script src="/js/pc.js?v=4p"></script>
 </body>
 </html>
