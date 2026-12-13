@@ -259,3 +259,6 @@ footer a:hover{text-decoration:underline}
 .gdots i{width:8px;height:8px;border-radius:8px;background:var(--ink2);opacity:.45;transition:width .45s var(--ease-out),opacity .3s}
 .gdots i.on{width:40px;opacity:1;background:var(--ink)}
 @media (max-width:820px){.gitem{height:auto;width:86vw}.gitem.tall{width:72vw}.gitem figcaption{left:20px;bottom:18px}}
+
+sup.tc{font-size:.42em;font-weight:600;vertical-align:super;margin-left:2px;color:var(--accent)}
+.tile .num sup.tc{font-size:.4em}
