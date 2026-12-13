@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0b090b; --ink:#f5f2f4; --ink2:#a39aa0; --pink:#e8457a; --line:rgba(255,255,255,.1); }
+  :root { --bg:#151215; --ink:#f5f2f4; --ink2:#a39aa0; --pink:#e8457a; --line:rgba(255,255,255,.1); }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { background:var(--bg); }
   body { font-family:Inter, -apple-system, system-ui, sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; -webkit-font-smoothing:antialiased; }
@@ -54,13 +54,12 @@
   </section>
 
   <div class="film">
-    <video id="v" src="film.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto"></video>
+    <video id="v" poster="poster.jpg?v=2" autoplay muted playsinline loop preload="auto"></video>
     <button class="replay" onclick="var v=document.getElementById('v');v.currentTime=0;v.play()">↺ Replay</button>
   </div>
 
   <div class="stills">
-    <figure><img src="still-burst.jpg" alt="Delight Foods pouch with chips bursting out" loading="lazy"><figcaption>Still from the film: works as a hero image or a social post</figcaption></figure>
-    <figure><img src="still-pack.jpg" alt="Delight Foods pouch, studio render" loading="lazy"><figcaption>Studio pack shot: the same model, any angle</figcaption></figure>
+    <figure><img src="still-burst.jpg?v=2" alt="Delight Foods pouch with chips bursting out" loading="lazy"><figcaption>Still from the film: works as a hero image or a social post</figcaption></figure>
   </div>
 
   <div class="uses">
