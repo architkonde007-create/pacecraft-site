@@ -52,7 +52,7 @@ const seqs=$$('.scrub').map(sec=>{
     const k=fit==='cover'?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih)*(+sec.dataset.scale||1);
     const dx=innerWidth>820?(+sec.dataset.dx||0):0;const mob=innerWidth<=820;let kk=k,x0=null;
     if(dx&&card){ // keep the card clear of the side caption: free zone = screen minus caption column
-      const r=W/innerWidth,vw=innerWidth,c=(Math.max(22,.04*vw)+Math.min(dx>0?440:420,.8*vw)+20)*r,m=20*r;
+      const r=W/innerWidth,vw=innerWidth,big='big' in sec.dataset,c=(Math.max(22,(big?.04:.06)*vw)+Math.min(dx>0?440:420,.8*vw)+(big?20:48))*r,m=(big?20:Math.max(22,.04*vw))*r;
       const fw=W-c-m;kk=Math.min(k,fw/iw);const ww=iw*kk;x0=dx>0?c+(fw-ww)/2:m+(fw-ww)/2}
     const w=iw*kk,h=ih*kk,x=x0!==null?x0:(W-w)/2+dx*W,y=mob&&card?H*.14:(H-h)/2+(+sec.dataset.dy||0)*H;
     if(card){ctx.clearRect(0,0,W,H);ctx.save();const rr=Math.min(w,h)*.045;ctx.beginPath();ctx.roundRect(x,y,w,h,rr);ctx.clip();ctx.drawImage(im,x,y,w,h);ctx.restore();return}
