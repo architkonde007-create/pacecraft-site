@@ -5,7 +5,7 @@ hero-r: unsplash.com/photos/KYh5dRFjZJ0
 dance-teen: unsplash.com/photos/FD1yKwyIguc
 karate: unsplash.com/photos/FktPF6cwIWo
 gymnastics: unsplash.com/photos/EIxQkHx4rWk
-kickboxing: unsplash.com/photos/P2aYOmAs5eM
+kickboxing: unsplash.com/photos/78Q5VKfedoc
 acting2: unsplash.com/photos/p6rNTdAPbuk
 stage-show: unsplash.com/photos/iV8G2HMRSKU
 stage-silhouette: unsplash.com/photos/kSvCRcb9Mr0
