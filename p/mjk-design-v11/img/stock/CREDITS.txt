@@ -1,11 +1,11 @@
 Placeholder photos (Unsplash License, free to use). Replace with MJK's own photos when Mayur sends them.
-hero-bg: unsplash.com/photos/2nClLAQ73VM (Massimiliano Sarno)
-hero-l: unsplash.com/photos/igpny89B1RM
-hero-r: unsplash.com/photos/KYh5dRFjZJ0 (Maria Budanova)
-dance-teen: unsplash.com/photos/FD1yKwyIguc (Vitaly Gariev)
-karate-face: unsplash.com/photos/xiZq9ToDi3A (Rohit Dey)
-gym-woman: unsplash.com/photos/OnC3a9XADzU
-kick-man: unsplash.com/photos/F412aTVczu0
-acting: unsplash.com/photos/lTzPAx33OrU (Hossein Nasr)
-stage-show: unsplash.com/photos/iV8G2HMRSKU (Hulki Okan Tabak)
-trophies: unsplash.com/photos/E6R0Kn8TKQg (Florian Cordier)
+hero-bg: unsplash.com/photos/2nClLAQ73VM
+hero-l: unsplash.com/photos/ngd2uo1eyZg
+hero-r: unsplash.com/photos/KYh5dRFjZJ0
+dance-teen: unsplash.com/photos/FD1yKwyIguc
+karate: unsplash.com/photos/FktPF6cwIWo
+gymnastics: unsplash.com/photos/EIxQkHx4rWk
+kickboxing: unsplash.com/photos/P2aYOmAs5eM
+acting2: unsplash.com/photos/p6rNTdAPbuk
+stage-show: unsplash.com/photos/iV8G2HMRSKU
+stage-silhouette: unsplash.com/photos/kSvCRcb9Mr0
