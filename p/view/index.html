@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Preview · desktop + phone · Pacecraft</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.4 -apple-system,BlinkMacSystemFont,Inter,sans-serif;background:#e9e9ee;color:#1d1d1f;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:16px;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid #d2d2d7}
+header b{font-weight:600}header a{color:#0066cc;text-decoration:none;margin-left:auto}
+main{flex:1;display:flex;gap:40px;align-items:flex-start;justify-content:center;padding:28px 20px}
+.dev{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dev span{font-weight:600;color:#6e6e73}
+.desk{width:calc(1440px*var(--k));height:calc(900px*var(--k));border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18);background:#fff;border:8px solid #1d1d1f}
+.desk iframe{width:1440px;height:900px;border:0;transform:scale(var(--k));transform-origin:0 0}
+.phone{width:390px;height:844px;border-radius:48px;border:12px solid #1d1d1f;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18);background:#fff;transform:scale(var(--p));transform-origin:top center;margin-bottom:calc(844px*(var(--p) - 1))}
+.phone iframe{width:100%;height:100%;border:0}
+</style></head><body>
+<header><b id="t">Preview</b><span>Desktop and phone, live</span><a id="o" target="_blank">Open the page ›</a></header>
+<main><div class="dev"><div class="desk" id="d"><iframe id="fd" title="Desktop preview"></iframe></div><span>Desktop · 1440 px</span></div>
+<div class="dev"><div class="phone" id="p"><iframe id="fp" title="Phone preview"></iframe></div><span>Phone · 390 px</span></div></main>
+<script>
+const u=new URLSearchParams(location.search).get('u')||'/p/mjk-design-v11/';
+const safe=u.startsWith('/')&&!u.startsWith('//')?u:'/';
+fd.src=fp.src=o.href=safe;t.textContent=safe;
+function fit(){const h=innerHeight-150,w=innerWidth-390-120;const k=Math.max(.3,Math.min(w/1456,h/916,1));document.body.style.setProperty('--k',k);document.body.style.setProperty('--p',Math.min(1,h/868))}
+addEventListener('resize',fit);fit();
+</script></body></html>
