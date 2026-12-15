@@ -18,7 +18,7 @@ main{flex:1;display:flex;gap:40px;align-items:flex-start;justify-content:center;
 <main><div class="dev"><div class="desk" id="d"><iframe id="fd" title="Desktop preview"></iframe></div><span>Desktop · 1440 px</span></div>
 <div class="dev"><div class="phone" id="p"><iframe id="fp" title="Phone preview"></iframe></div><span>Phone · 390 px</span></div></main>
 <script>
-const u=new URLSearchParams(location.search).get('u')||'/';
+const u=new URLSearchParams(location.search).get('u')||'/p/mjk-design-v11/';
 const safe=u.startsWith('/')&&!u.startsWith('//')?u:'/';
 fd.src=fp.src=o.href=safe;t.textContent=safe;
 function fit(){const h=innerHeight-150,w=innerWidth-390-120;const k=Math.max(.3,Math.min(w/1456,h/916,1));document.body.style.setProperty('--k',k);document.body.style.setProperty('--p',Math.min(1,h/868))}
