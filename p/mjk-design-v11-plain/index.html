@@ -364,13 +364,6 @@ body.dark .cc{border:0;box-shadow:0 4px 30px rgba(60,40,20,.06)}
 
 /* schedule: pick a branch, its timings open in a pop-up */
 .sched{padding:40px 0 150px}
-.br{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.brb{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:28px 30px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;box-shadow:0 4px 30px rgba(60,40,20,.05);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
-.brb:hover{transform:translateY(-3px);border-color:#c4a896;box-shadow:0 14px 40px rgba(60,40,20,.10)}
-.brb svg{flex:none;width:24px;height:38px}
-.brb span{flex:1}.brb small{display:block;font-size:14px;font-weight:600;color:var(--gold)}
-.brb b{display:block;margin-top:4px;font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.02em}
-.brb i{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;padding:10px 16px;border-radius:980px;background:#efe6dd;color:#1f1b18}
 .sched-d{margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100svh - 48px);border:0;border-radius:26px;padding:0;background:#fffdfb;color:#1f1b18;box-shadow:0 30px 80px rgba(60,40,20,.25)}
 .sched-d::backdrop{background:rgba(40,28,20,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .sched-d[open]{animation:sdin .35s var(--ease-out)}
@@ -384,7 +377,7 @@ body.dark .cc{border:0;box-shadow:0 4px 30px rgba(60,40,20,.06)}
 .sd-l li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #e4d9cf;font-size:16px}
 .sd-l b{font-weight:600}.sd-l span{color:#8a7e75}
 .sd-n{margin-top:18px;font-size:14.5px;line-height:1.5;color:#6f655e}.sd-n a{color:#1f1b18;font-weight:600;white-space:nowrap}
-@media (max-width:760px){.br{grid-template-columns:1fr}.brb{padding:22px 20px;gap:14px}.brb i{display:none}.sd-in{padding:30px 22px 24px}}
+@media (max-width:760px){.sd-in{padding:30px 22px 24px}}
 
 /* About us: Mayur's reference (centred card, quote marks, ruled title), in the site's light palette + Poppins */
 .aboutc{position:relative;margin:110px auto 0;max-width:860px;background:#fff;border-radius:var(--r);padding:64px clamp(26px,7vw,96px) 62px;text-align:center;box-shadow:0 10px 50px rgba(60,40,20,.08)}
@@ -396,6 +389,21 @@ body.dark .cc{border:0;box-shadow:0 4px 30px rgba(60,40,20,.06)}
 .aboutc .q1{left:clamp(14px,3vw,40px);top:clamp(10px,2vw,22px)}
 .aboutc .q2{right:clamp(14px,3vw,40px);bottom:clamp(-40px,-3vw,-20px)}
 @media (max-width:760px){.aboutc{margin-top:80px;padding:56px 22px 54px}.aboutc .q{font-size:80px}.aboutc .q2{bottom:-14px}}
+
+/* schedule branch cards: quiet, editorial */
+.br{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.brb{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:300px;text-align:left;padding:40px 42px 36px;border:1px solid #e4d9cf;border-radius:var(--r);background:linear-gradient(160deg,#ffffff 0%,#fbf7f3 100%);color:#1f1b18;cursor:pointer;transition:border-color .4s,box-shadow .5s var(--ease)}
+.brb:hover{border-color:#cdb7a4;box-shadow:0 24px 60px rgba(60,40,20,.09)}
+.brb .bn{position:absolute;right:30px;top:6px;font-size:150px;line-height:1;font-weight:200;letter-spacing:-.06em;color:#f1e8df;transition:color .5s}
+.brb:hover .bn{color:#eadccf}
+.brb .bk{position:relative;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.brb b{position:relative;margin-top:14px;font-size:clamp(30px,3vw,42px);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.brb em{position:relative;margin-top:10px;font-style:normal;font-size:16px;color:#7a6f67}
+.brb .go{position:relative;margin-top:auto;padding-top:22px;width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e4d9cf;font-size:15px;font-weight:500;letter-spacing:.02em}
+.brb .go i{display:grid;place-items:center;width:44px;height:44px;border:1px solid #cdb7a4;border-radius:50%;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.brb .go svg{width:18px;height:18px}
+.brb:hover .go i{background:#1f1b18;border-color:#1f1b18;color:#fff;transform:translateX(4px)}
+@media (max-width:760px){.br{grid-template-columns:1fr;gap:16px}.brb{min-height:230px;padding:30px 26px 26px}.brb .bn{font-size:110px;right:18px}.brb b{font-size:30px}}
 </style>
 </head>
 <body>
@@ -495,8 +503,8 @@ body.dark .cc{border:0;box-shadow:0 4px 30px rgba(60,40,20,.06)}
       <h2 class="sh rv">Schedule.</h2>
       <p class="sp rv d1">Each branch has its own timings. Choose a branch to see its schedule.</p>
       <div class="br rv d2">
-        <button class="brb" type="button" data-d="sd1"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span><small>Sacred World branch</small><b>Sacred World, Wanowrie</b></span><i>View schedule</i></button>
-        <button class="brb" type="button" data-d="sd2"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span><small>Salunke Vihar branch</small><b>One Place, Salunke Vihar</b></span><i>View schedule</i></button>
+        <button class="brb" type="button" data-d="sd1"><span class="bn" aria-hidden="true">01</span><span class="bk">Branch 01</span><b>Sacred World</b><em>Wanowrie, Pune</em><span class="go">View schedule<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></button>
+        <button class="brb" type="button" data-d="sd2"><span class="bn" aria-hidden="true">02</span><span class="bk">Branch 02</span><b>Salunke Vihar</b><em>One Place, Salunke Vihar, Pune</em><span class="go">View schedule<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></button>
       </div>
       <dialog class="sched-d" id="sd1" aria-labelledby="sd1t">
         <div class="sd-in">
