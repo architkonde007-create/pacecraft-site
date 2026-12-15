@@ -91,16 +91,17 @@ body.dark .more{color:#2997ff}
   .motto{font-size:13px;margin-top:18px}
 }
 
-/* ---------- programs (static) ---------- */
+/* ---------- programs (static, photo + overlapping caption panel) ---------- */
 .progs{padding:120px 0 40px}
-.pg{margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.pg figure{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.04)}
-.pg .im{aspect-ratio:4/5}
+.pg{margin-top:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px 28px}
+.pg figure{position:relative;flex:0 0 calc((100% - 56px)/3);padding:0 0 64px 0}
+.pg .im{aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin-left:28px}
 .pg .ph{gap:4px}.pg .ph svg{width:30px;height:30px;margin:0}
-.pg figcaption{padding:16px 18px 20px}
-.pg figcaption b{display:block;font-size:19px;letter-spacing:-.02em}
-.pg figcaption span{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--ink2)}
-@media (max-width:900px){.pg{grid-template-columns:repeat(2,1fr)}}
+.pg figcaption{position:absolute;left:0;bottom:0;width:72%;padding:18px 20px 20px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.10)}
+.pg figcaption b{display:block;font-family:"Josefin Sans",var(--font);text-transform:uppercase;letter-spacing:.12em;font-size:15px;font-weight:700}
+.pg figcaption span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+@media (max-width:900px){.pg figure{flex-basis:calc((100% - 28px)/2)}}
+@media (max-width:560px){.pg{gap:36px}.pg figure{flex-basis:100%;padding-bottom:52px}.pg .im{margin-left:20px;aspect-ratio:4/3}.pg figcaption{width:78%}}
 
 /* ---------- dark chapter ---------- */
 .chapter{padding:180px 0 60px}
