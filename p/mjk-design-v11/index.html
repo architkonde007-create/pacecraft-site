@@ -200,6 +200,7 @@ body.dark .more{color:#2997ff}
 footer{background:#f5f5f7;color:#6e6e73;font-size:12.5px;padding:22px 0 36px;border-top:1px solid #d2d2d7}
 footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:#424245}footer a:hover{text-decoration:underline}
+body.dark footer{background:#000;color:#86868b;border-color:rgba(255,255,255,.1)}body.dark footer a{color:#d2d2d7}
 
 /* ---------- menu on phones ---------- */
 .links{white-space:nowrap}
@@ -273,13 +274,16 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
 /* ---------- schedule + contact ---------- */
 .coaches{padding-bottom:110px}
 .contact{padding:130px 0 140px}
-.cc{margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#fff;border-radius:var(--r);padding:36px 44px;box-shadow:0 4px 30px rgba(0,0,0,.05)}
+.cc{margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--card);border-radius:var(--r);padding:36px 44px;box-shadow:0 4px 30px rgba(0,0,0,.05)}
 .ci small,.lt small{display:block;font-size:15px;font-weight:600;color:var(--gold)}
 .num{display:block;margin-top:8px;font-size:clamp(30px,3.5vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
 .cb{display:flex;gap:12px}
 .pill.alt{background:#e8e8ed;color:#1d1d1f}
 .locs{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.loc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.05);display:flex;flex-direction:column}
+body.dark .cc,body.dark .loc{box-shadow:none;border:1px solid rgba(255,255,255,.1)}
+body.dark .pill.alt{background:#2c2c2e;color:#f5f5f7}
+body.dark .map{background:#2c2c2e}
+.loc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.05);display:flex;flex-direction:column}
 .lt{padding:28px 32px 32px}
 .lt .near{display:block;margin:-4px 0 12px;font-size:15px;color:var(--ink2)}
 .lt p{margin:8px 0 12px;font-size:clamp(22px,2.2vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
@@ -449,7 +453,7 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
       </form>
     </div>
   </section>
-  <section class="contact" id="contact" data-theme="light">
+  <section class="contact" id="contact" data-theme="dark">
     <div class="wrap">
       <h2 class="sh rv">Contact us.</h2>
       <div class="cc rv d1">
