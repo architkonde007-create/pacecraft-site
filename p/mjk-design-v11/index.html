@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
@@ -281,22 +280,19 @@ body.dark footer{background:#000;color:#86868b;border-color:rgba(255,255,255,.1)
 .cb{display:flex;gap:12px}
 .pill.alt{background:#e8e8ed;color:#1d1d1f}
 .locs{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--card);border-radius:var(--r);overflow:hidden}
-.mapbox{position:relative;min-height:460px;background:#1c1c1e}
-#mjkmap{position:absolute;inset:0;background:#1c1c1e}
+.mapbox{position:relative;min-height:460px;background:#e8e8ed;overflow:hidden}
+.mapbox iframe{position:absolute;left:0;top:-150px;width:100%;height:calc(100% + 300px);border:0;pointer-events:none}
+.gpin{position:absolute;left:50%;top:50%;width:27px;height:43px;margin:-43px 0 0 -13.5px;transform:translate(var(--x),var(--y));filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:transform .2s}
+.gpin:hover{transform:translate(var(--x),var(--y)) scale(1.12)}
+.gpin svg{display:block;width:27px;height:43px}
+.gpin span{position:absolute;left:32px;top:4px;white-space:nowrap;font:700 14px/1.15 Roboto,Arial,system-ui,sans-serif;color:#c5221f;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.gpin span em{font-style:normal;font-weight:500;font-size:12.5px;color:#3c4043}
 .addrs{display:flex;flex-direction:column}
-.ad{display:flex;gap:18px;align-items:flex-start;padding:30px 32px;cursor:pointer;transition:background .2s}
+.ad{display:flex;gap:16px;align-items:flex-start;padding:30px 32px}
 .ad+.ad{border-top:1px solid var(--line)}
-.ad:hover,.ad.on{background:rgba(255,255,255,.04)}
 .ad .lt{padding:0}
-.no,.pin b{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#f2c94c;color:#111;font:700 16px/1 'Josefin Sans',system-ui,sans-serif}
-.pin{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.pin b{box-shadow:0 0 0 5px rgba(242,201,76,.28),0 6px 18px rgba(0,0,0,.5)}
-.pin span{background:rgba(17,17,17,.88);color:#f5f5f7;font:600 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
-.leaflet-container{font:12px Inter,system-ui,sans-serif;background:#1c1c1e}
-.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.82) contrast(.92)}
-.leaflet-control-attribution{background:rgba(0,0,0,.55)!important;color:#aaa!important}.leaflet-control-attribution a{color:#ddd!important}
-.leaflet-bar a{background:#2c2c2e;color:#f5f5f7;border-color:#3a3a3c}
-@media (max-width:760px){.locs{grid-template-columns:1fr}.mapbox{min-height:320px}.ad{padding:24px 22px}}
+.no{flex:none;width:22px;height:35px;margin-top:2px}.no svg{width:100%;height:100%;display:block}
+@media (max-width:760px){.locs{grid-template-columns:1fr}.mapbox{min-height:380px}.ad{padding:24px 22px}}
 body.dark .cc{box-shadow:none;border:1px solid rgba(255,255,255,.1)}
 body.dark .pill.alt{background:#2c2c2e;color:#f5f5f7}
 body.dark .map{background:#2c2c2e}
@@ -481,10 +477,14 @@ body.dark .map{background:#2c2c2e}
         <div class="cb"><a class="pill lg" href="https://wa.me/919730018299">WhatsApp</a><a class="pill lg alt" href="tel:+919730018299">Call</a></div>
       </div>
       <div class="locs rv d2">
-        <div class="mapbox"><div id="mjkmap" role="img" aria-label="Map showing both MJK Academy branches in Wanowrie, Pune"></div></div>
+        <div class="mapbox">
+          <iframe title="Google map of Wanowrie, Pune showing both MJK Academy branches" src="https://maps.google.com/maps?ll=18.4864,73.9019&amp;z=15&amp;t=m&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+          <a class="gpin" style="--x:-35px;--y:-122px" href="https://www.google.com/maps/search/?api=1&amp;query=MJK+Academy+Sacred+World+Wanowrie+Pune" target="_blank" rel="noopener" aria-label="Sacred World branch on Google Maps"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><path d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 27.7 12.5 27.7S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z" fill="none" stroke="#B31412" stroke-width="1"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span>MJK Academy<br><em>Sacred World</em></span></a>
+          <a class="gpin" style="--x:35px;--y:122px" href="https://maps.app.goo.gl/HZYDfBMn8isgfrTMA" target="_blank" rel="noopener" aria-label="Salunke Vihar branch on Google Maps"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><path d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 27.7 12.5 27.7S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z" fill="none" stroke="#B31412" stroke-width="1"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span>MJK Academy<br><em>Salunke Vihar</em></span></a>
+        </div>
         <div class="addrs">
-          <div class="ad" data-i="0"><span class="no">1</span><div class="lt"><small>Sacred World branch</small><p>Sacred World,<br>Wanowrie, Pune</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=MJK+Academy+Sacred+World+Wanowrie+Pune" target="_blank" rel="noopener">Get directions</a></div></div>
-          <div class="ad" data-i="1"><span class="no">2</span><div class="lt"><small>Salunke Vihar branch</small><p>One Place,<br>Salunke Vihar, Pune</p><span class="near">801 A, 8th Floor, above Third Wave Coffee, Oxford Village</span><a class="more" href="https://maps.app.goo.gl/HZYDfBMn8isgfrTMA" target="_blank" rel="noopener">Get directions</a></div></div>
+          <div class="ad" data-i="0"><span class="no"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><path d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 27.7 12.5 27.7S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z" fill="none" stroke="#B31412" stroke-width="1"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg></span><div class="lt"><small>Sacred World branch</small><p>Sacred World,<br>Wanowrie, Pune</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=MJK+Academy+Sacred+World+Wanowrie+Pune" target="_blank" rel="noopener">Get directions</a></div></div>
+          <div class="ad" data-i="1"><span class="no"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><path d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 27.7 12.5 27.7S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z" fill="none" stroke="#B31412" stroke-width="1"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg></span><div class="lt"><small>Salunke Vihar branch</small><p>One Place,<br>Salunke Vihar, Pune</p><span class="near">801 A, 8th Floor, above Third Wave Coffee, Oxford Village</span><a class="more" href="https://maps.app.goo.gl/HZYDfBMn8isgfrTMA" target="_blank" rel="noopener">Get directions</a></div></div>
         </div>
       </div>
     </div>
@@ -560,18 +560,6 @@ f.addEventListener('submit',e=>{e.preventDefault();$$('.fl.err',f).forEach(x=>x.
   btn.disabled=true;btn.textContent='Sending…';
   fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f))}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;done()})
    .catch(()=>{btn.disabled=false;btn.textContent='Submit registration';note.textContent='That didn\'t go through. Please try again, or WhatsApp us on +91 97300 18299.';note.classList.add('bad')})});
-})();
-</script>
-<script src="vendor/leaflet.js"></script>
-<script>
-(function(){if(!window.L)return;
-var B=[{n:'Sacred World',ll:[18.4913527,73.9003908]},{n:'Salunke Vihar',ll:[18.4814496,73.9034042]}];
-var m=L.map('mjkmap',{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-var mk=B.map(function(b,i){return L.marker(b.ll,{icon:L.divIcon({className:'pin',html:'<b>'+(i+1)+'</b><span>'+b.n+'</span>',iconSize:null,iconAnchor:[17,17]}),title:b.n+' branch',keyboard:false}).addTo(m)});
-var fit=function(){m.fitBounds(L.latLngBounds(B.map(function(b){return b.ll})),{paddingTopLeft:[40,60],paddingBottomRight:[150,60],maxZoom:16})};
-fit();addEventListener('resize',function(){m.invalidateSize();fit()});
-document.querySelectorAll('.ad').forEach(function(el){el.addEventListener('click',function(e){if(e.target.closest('a'))return;var i=+el.dataset.i;document.querySelectorAll('.ad').forEach(function(x){x.classList.toggle('on',x===el)});m.flyTo(B[i].ll,16,{duration:.6})})});
 })();
 </script>
 </body>
