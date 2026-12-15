@@ -163,6 +163,21 @@ body.dark .more{color:#2997ff}
 .opt:has(input:checked) .tick{background:#0071e3;border-color:#0071e3}
 .opt:has(input:checked) .tick svg{opacity:1}
 .opt:has(input:focus-visible){box-shadow:0 0 0 4px rgba(0,113,227,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1.5px solid var(--l-line);border-radius:980px;font-size:16px;font-weight:500;transition:all .2s}
+.chips input:checked+span{border-color:#0071e3;box-shadow:0 0 0 1px #0071e3;color:#0071e3}
+.chips input:focus-visible+span{box-shadow:0 0 0 4px rgba(0,113,227,.3)}
+.seg.two{grid-template-columns:repeat(2,minmax(0,220px))}
+.q{margin:22px 0 0;font-size:17px;line-height:1.45;color:var(--l-ink2);max-width:760px}
+.other{display:none;margin-top:16px}.other.on{display:block}
+.decl{margin-top:24px;border:1.5px solid var(--l-line);border-radius:18px;padding:0 22px}
+.decl summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;height:56px;font-size:17px;font-weight:600}
+.decl summary::-webkit-details-marker{display:none}
+.decl summary i{position:relative;width:14px;height:14px}.decl summary i::before,.decl summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:#86868b;transition:transform .3s}
+.decl summary i::after{transform:rotate(90deg)}.decl[open] summary i::after{transform:rotate(0)}
+.decl ul{margin:0 0 20px;padding-left:20px;font-size:15.5px;line-height:1.55;color:var(--l-ink2)}.decl li+li{margin-top:6px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
 .seg label{cursor:pointer;position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -431,29 +446,62 @@ body.dark .map{background:#2c2c2e}
           </div>
 
           <div class="step rv">
-            <div class="step-h"><b><em>2</em>Pick a batch.</b></div>
-            <div class="seg">
-              <label><input type="radio" name="batch" value="Morning"><span><b>Morning</b></span></label>
-              <label><input type="radio" name="batch" value="Evening"><span><b>Evening</b></span></label>
-              <label><input type="radio" name="batch" value="Weekend"><span><b>Weekend</b></span></label>
+            <div class="step-h"><b><em>2</em>Student details.</b></div>
+            <div class="grid">
+              <div class="fl full"><input id="sn" name="student_name" placeholder=" " required autocomplete="name"><label for="sn">Student's full name</label></div>
+              <div class="fl date"><input id="dob" name="dob" type="date" required><label for="dob">Date of birth</label></div>
+              <div class="fl"><input id="age" name="age" type="number" min="2" max="99" inputmode="numeric" placeholder=" "><label for="age">Age</label></div>
+              <div class="fl"><input id="ph" name="phone" type="tel" inputmode="tel" placeholder=" " required autocomplete="tel"><label for="ph">WhatsApp number (one only)</label></div>
+              <div class="fl date"><input id="jd" name="joining_date" type="date"><label for="jd">Preferred joining date</label></div>
             </div>
           </div>
 
           <div class="step rv">
-            <div class="step-h"><b><em>3</em>Your details.</b></div>
-            <div class="grid">
-              <div class="fl"><input id="sn" name="student_name" placeholder=" " required autocomplete="name"><label for="sn">Student's full name</label></div>
-              <div class="fl date"><input id="dob" name="dob" type="date" required><label for="dob">Date of birth</label></div>
-              <div class="fl"><select id="gen" name="gender"><option value=""></option><option>Male</option><option>Female</option><option>Prefer not to say</option></select><label for="gen">Gender</label></div>
-              <div class="fl"><input id="sch" name="school" placeholder=" "><label for="sch">School or college</label></div>
-              <div class="fl"><input id="pn" name="parent_name" placeholder=" "><label for="pn">Parent or guardian name</label></div>
-              <div class="fl"><input id="ph" name="phone" type="tel" inputmode="tel" placeholder=" " required autocomplete="tel"><label for="ph">WhatsApp number</label></div>
-              <div class="fl"><input id="em" name="email" type="email" placeholder=" " autocomplete="email"><label for="em">Email (optional)</label></div>
-              <div class="fl"><input id="ec" name="emergency" type="tel" inputmode="tel" placeholder=" "><label for="ec">Emergency contact</label></div>
-              <div class="fl full"><input id="ad" name="address" placeholder=" " autocomplete="street-address"><label for="ad">Address</label></div>
-              <div class="fl full"><textarea id="med" name="medical" placeholder=" "></textarea><label for="med">Medical conditions or injuries (leave blank if none)</label></div>
+            <div class="step-h"><b><em>3</em>How did you hear about us?</b></div>
+            <div class="chips">
+              <label><input type="checkbox" name="heard" value="Google Search"><span>Google Search</span></label>
+              <label><input type="checkbox" name="heard" value="Instagram"><span>Instagram</span></label>
+              <label><input type="checkbox" name="heard" value="Facebook"><span>Facebook</span></label>
+              <label><input type="checkbox" name="heard" value="Friends / Family reference"><span>Friends / Family reference</span></label>
+              <label><input type="checkbox" name="heard" value="Existing student"><span>Existing student</span></label>
+              <label><input type="checkbox" name="heard" value="Banners / Hoardings"><span>Banners / Hoardings</span></label>
+              <label><input type="checkbox" name="heard" value="Walk-in / Passing by"><span>Walk-in / Passing by</span></label>
+              <label><input type="checkbox" name="heard" value="Other" id="heard-other"><span>Other</span></label>
             </div>
-            <label class="agree"><input type="checkbox" id="ok" required> I confirm these details are correct and agree to MJK Academy's rules and fee policy.</label>
+            <div class="fl full other" id="other-wrap"><input id="hother" name="heard_other" placeholder=" "><label for="hother">Please tell us where</label></div>
+          </div>
+
+          <div class="step rv">
+            <div class="step-h"><b><em>4</em>Medical declaration.</b></div>
+            <p class="q">Does the student have any medical condition, allergy, previous injury, physical limitation or other health concern the academy should be aware of?</p>
+            <div class="seg two">
+              <label><input type="radio" name="medical_any" value="No" required><span><b>No</b></span></label>
+              <label><input type="radio" name="medical_any" value="Yes"><span><b>Yes</b></span></label>
+            </div>
+            <div class="fl full other" id="med-wrap"><textarea id="med" name="medical" placeholder=" "></textarea><label for="med">Please give details</label></div>
+          </div>
+
+          <div class="step rv">
+            <div class="step-h"><b><em>5</em>Parent / guardian declaration.</b></div>
+            <details class="decl"><summary>Read the declaration<i></i></summary>
+              <ul>
+                <li>All information provided in this form is true and accurate.</li>
+                <li>I have disclosed all relevant medical conditions, allergies, injuries or physical limitations of my child.</li>
+                <li>Fees once paid are non-refundable and non-transferable. Absence or discontinuation does not qualify for a refund or fee adjustment, subject to applicable law.</li>
+                <li>I will ensure regular attendance, punctuality and adherence to academy rules and discipline.</li>
+                <li>My child will wear the prescribed uniform and use the required training equipment and safety gear.</li>
+                <li>I understand that training involves physical activity, and my child will follow the safety instructions of the instructors.</li>
+                <li>I authorise MJK Academy to contact me and seek appropriate medical assistance in case of an emergency.</li>
+                <li>Photographs and videos will be used for promotional purposes only, as per the consent below.</li>
+              </ul>
+            </details>
+            <p class="q">Photo &amp; video consent</p>
+            <div class="seg two">
+              <label><input type="radio" name="photo_consent" value="I agree" required><span><b>I agree</b></span></label>
+              <label><input type="radio" name="photo_consent" value="I do not agree"><span><b>I do not agree</b></span></label>
+            </div>
+            <div class="grid"><div class="fl full"><input id="pn" name="parent_name" placeholder=" " required><label for="pn">Parent / guardian's full name</label></div></div>
+            <label class="agree"><input type="checkbox" id="ok" required> I have read and understood the declaration and agree to abide by the rules and policies of MJK Academy.</label>
           </div>
 
           <div class="foot">
@@ -462,7 +510,7 @@ body.dark .map{background:#2c2c2e}
           </div>
           <p class="note" id="note">Your details go straight to MJK Academy and nowhere else.</p>
         </div>
-        <div class="done"><div class="ok"><svg viewBox="0 0 28 28" fill="none" stroke-width="3"><path d="M6 14.5l5.5 5.5L22 8.5"/></svg></div><b>You're registered.</b><p>MJK Academy will WhatsApp you to confirm your batch.</p></div>
+        <div class="done"><div class="ok"><svg viewBox="0 0 28 28" fill="none" stroke-width="3"><path d="M6 14.5l5.5 5.5L22 8.5"/></svg></div><b>You're registered.</b><p>MJK Academy will WhatsApp you to confirm your admission and batch.</p></div>
       </form>
     </div>
   </section>
@@ -548,8 +596,10 @@ const arr=()=>{prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft>rai
 /* form: live summary + validation, then send to MJK's Google Sheet */
 const ENDPOINT='https://script.google.com/macros/s/AKfycbxRCgpcaHqHn2qHkgf3ubr5kg8gmBA0O-QdcelBC1v2hXrEr0tD9N3l1uNbS-LKaQDr-Q/exec';
 const f=$('#form'),sum=$('#summary'),btn=$('.submit',f),note=$('#note');
-function upd(){const d=$$('input[name=discipline]:checked',f).map(x=>x.value),b=$('input[name=batch]:checked',f);
-  sum.innerHTML=d.length||b?`<b>${d.join(' + ')||'No program yet'}</b>${b?' · '+b.value+' batch':''}`:'Nothing selected yet.'}
+function upd(){const d=$$('input[name=discipline]:checked',f).map(x=>x.value);
+  sum.innerHTML=d.length?`<b>${d.join(' + ')}</b>`:'Nothing selected yet.';
+  $('#other-wrap').classList.toggle('on',$('#heard-other').checked);
+  $('#med-wrap').classList.toggle('on',($('input[name=medical_any]:checked',f)||{}).value==='Yes')}
 f.addEventListener('change',upd);
 f.addEventListener('submit',e=>{e.preventDefault();$$('.fl.err',f).forEach(x=>x.classList.remove('err'));
   if(!$$('input[name=discipline]:checked',f).length){$('.pick').scrollIntoView({behavior:'smooth',block:'center'});$('.pick').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});return}
