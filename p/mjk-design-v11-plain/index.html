@@ -6,17 +6,17 @@
 <title>MJK Academy · Dance, Karate, Gymnastics, Kickboxing, Acting · Wanowrie, Pune</title>
 <meta name="description" content="MJK Academy, Wanowrie, Pune. Dance, karate, gymnastics, kickboxing and acting since 2009. Register online.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#fbf9f7">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
-  --l-bg:#f5f5f7;--l-card:#ffffff;--l-ink:#1d1d1f;--l-ink2:#6e6e73;--l-line:#d2d2d7;
-  --d-bg:#000000;--d-card:#161617;--d-ink:#f5f5f7;--d-ink2:#86868b;--d-line:#38383b;
-  --gold:#b8873a;--yel:#f2c94c;--gold-2:#d9b36a;--gold-3:#f1d79c;
+  --font:"Poppins",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --l-bg:#fbf9f7;--l-card:#ffffff;--l-ink:#1d1d1f;--l-ink2:#6e6e73;--l-line:#d2d2d7;
+  --d-bg:#f6f1ec;--d-card:#ffffff;--d-ink:#1f1b18;--d-ink2:#6f655e;--d-line:#e4d9cf;
+  --gold:#a07a4f;--yel:#f2c94c;--gold-2:#a07a4f;--gold-3:#f1d79c;
   --goldtext:linear-gradient(95deg,#c99a4b 0%,#a8782f 45%,#d9b36a 100%);
   --ease:cubic-bezier(.28,.11,.32,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --r:30px;--w:1024px;--wide:1240px;
@@ -49,7 +49,7 @@ body.dark .nav{background:rgba(22,22,23,.72);border-color:rgba(255,255,255,.08)}
 .nav .wide{height:100%;display:flex;align-items:center;gap:30px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em;margin-right:auto}
 .brand img{width:28px;height:28px}
-.brand .wm{font-family:"Josefin Sans",var(--font);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:14px;line-height:1;padding-top:3px}
+.brand .wm{font-family:var(--font);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:14px;line-height:1;padding-top:3px}
 .links{display:flex;gap:28px;font-size:12.5px;color:var(--ink2)}
 .links a{transition:color .2s}.links a:hover{color:var(--ink)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 15px;border-radius:980px;font-size:13px;font-weight:600;letter-spacing:-.01em;border:0;cursor:pointer;background:var(--ink);color:var(--bg);transition:transform .2s var(--ease),opacity .2s,background .8s var(--ease),color .8s var(--ease)}
@@ -74,10 +74,10 @@ body.dark .more{color:#2997ff}
 .band{position:absolute;left:5.6%;right:5.6%;top:36%;height:21%;background:rgba(10,10,10,.55);z-index:-1}
 .ttl h1 em{font-style:normal;color:var(--yel)}
 .ttl{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff}
-.ttl h1,.ttl .echo{font-family:"Josefin Sans",var(--font);font-weight:700;font-size:clamp(54px,9.4vw,150px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ttl h1,.ttl .echo{font-family:var(--font);font-weight:700;font-size:clamp(54px,9.4vw,150px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .ttl h1{position:relative;padding-top:.24em;text-shadow:0 2px 30px rgba(0,0,0,.08)}
 .ttl .echo{display:block;margin-top:-.62em;color:transparent;-webkit-text-stroke:1.5px rgba(242,201,76,.75);position:relative;z-index:-1}
-.motto{margin-top:clamp(22px,4vh,46px);font-family:"Josefin Sans",var(--font);font-style:italic;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.35vw,19px);line-height:1.75;color:#fff}
+.motto{margin-top:clamp(22px,4vh,46px);font-family:var(--font);font-style:italic;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.35vw,19px);line-height:1.75;color:#fff}
 .hero .cta{display:flex;justify-content:center;margin-top:26px}
 .hero .cta .pill{background:var(--yel);color:#111}
 @media (max-width:760px){
@@ -98,7 +98,7 @@ body.dark .more{color:#2997ff}
 .pg .im{aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin-left:28px}
 .pg .ph{gap:4px}.pg .ph svg{width:30px;height:30px;margin:0}
 .pg figcaption{position:absolute;left:0;bottom:0;width:72%;padding:18px 20px 20px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.10)}
-.pg figcaption{color:#1d1d1f}.pg figcaption b{display:block;font-family:"Josefin Sans",var(--font);text-transform:uppercase;letter-spacing:.12em;font-size:15px;font-weight:700}
+.pg figcaption{color:#1d1d1f}.pg figcaption b{display:block;font-family:var(--font);text-transform:uppercase;letter-spacing:.12em;font-size:15px;font-weight:700}
 .pg figcaption span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#6e6e73}
 @media (max-width:900px){.pg figure{flex-basis:calc((100% - 28px)/2)}}
 @media (max-width:560px){.pg{gap:36px}.pg figure{flex-basis:100%;padding-bottom:52px}.pg .im{margin-left:20px;aspect-ratio:4/3}.pg figcaption{width:78%}}
@@ -227,9 +227,9 @@ body.dark footer{background:#000;color:#86868b;border-color:rgba(255,255,255,.1)
 /* ---------- founder ---------- */
 .founder{margin-top:150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:center;scroll-margin-top:90px}
 .fi{position:relative;z-index:1;padding-right:24px}
-.vm{font-family:"Josefin Sans",var(--font);text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:1.1;font-weight:700;letter-spacing:.01em;color:var(--d-ink)}
+.vm{font-family:var(--font);text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:1.1;font-weight:700;letter-spacing:.01em;color:var(--d-ink)}
 .ft{margin-top:20px;max-width:440px;font-size:17px;line-height:1.55;color:var(--d-ink2)}
-.sig{margin-top:30px}.sig b{display:block;font-family:"Josefin Sans",var(--font);text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--d-ink)}.sig span{display:block;margin-top:4px;font-size:15px;color:var(--gold-2)}
+.sig{margin-top:30px}.sig b{display:block;font-family:var(--font);text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--d-ink)}.sig span{display:block;margin-top:4px;font-size:15px;color:var(--gold-2)}
 .fp{aspect-ratio:7/8;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .fp img{width:100%;height:100%;object-fit:cover}
 .fp .ph{background:linear-gradient(140deg,#2a2a2c,#161617);color:#6e6e73}
@@ -241,11 +241,11 @@ body.dark footer{background:#000;color:#86868b;border-color:rgba(255,255,255,.1)
 @media (max-width:760px){.founder{grid-template-columns:1fr;gap:0;margin-top:100px}.fp{order:-1;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}.fi{padding:0;margin-top:-30px}}
 
 .about{margin-top:120px;padding-top:56px;border-top:1px solid var(--d-line);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
-.ab-k{display:block;font-family:"Josefin Sans",var(--font);text-transform:uppercase;letter-spacing:.16em;font-size:17px;font-weight:700;color:var(--gold-2)}
+.ab-k{display:block;font-family:var(--font);text-transform:uppercase;letter-spacing:.16em;font-size:17px;font-weight:700;color:var(--gold-2)}
 .ab-h{margin-top:18px;font-size:clamp(36px,4.5vw,60px);line-height:1.08;font-weight:700;letter-spacing:-.035em;color:var(--d-ink)}
 .ab-r p{font-size:clamp(19px,1.9vw,24px);line-height:1.5;color:var(--d-ink2);margin-bottom:18px}
 .ab-r p:first-child{color:var(--d-ink)}
-.ab-r .ab-t{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--d-line);font-family:"Josefin Sans",var(--font);text-transform:uppercase;letter-spacing:.1em;font-size:18px;font-weight:700;color:var(--gold-2)}
+.ab-r .ab-t{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--d-line);font-family:var(--font);text-transform:uppercase;letter-spacing:.1em;font-size:18px;font-weight:700;color:var(--gold-2)}
 @media (max-width:760px){.about{grid-template-columns:1fr;gap:28px;margin-top:80px;padding-top:40px}}
 .est{margin-top:28px;color:var(--gold-2);font-size:clamp(17px,1.8vw,21px);font-weight:600}
 .phil{margin-top:170px;text-align:center;font-size:clamp(40px,6.6vw,84px);line-height:1.06;font-weight:700;letter-spacing:-.045em;color:var(--d-ink)}
@@ -323,6 +323,79 @@ body.dark .map{background:#2c2c2e}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.lightup .wd{color:var(--d-ink)}}
 .tag{position:fixed;right:12px;bottom:12px;z-index:60;font-size:12px;background:rgba(29,29,31,.82);color:#f5f5f7;padding:6px 12px;border-radius:980px;backdrop-filter:blur(10px)}
+
+/* ===== light theme (Mayur, 15 Dec: lighter palette, Poppins, no black) ===== */
+body{letter-spacing:-.01em}
+.sh,.ab-h,.phil,.founder h2,.lightup,.num{letter-spacing:-.025em}
+.gold,body.dark .gold{background:linear-gradient(95deg,#b48a58,#8c6640 55%,#b48a58);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .nav{background:rgba(251,249,247,.78);border-color:rgba(60,40,20,.08)}
+body.dark .nav .links{background:#fbf9f7;color:#1f1b18;border-color:rgba(60,40,20,.08)}
+body.dark footer{background:#f6f1ec;color:#6f655e;border-color:#e4d9cf}body.dark footer a{color:#3d342e}
+body.dark .pill.alt{background:#ece4dc;color:#1f1b18}
+body.dark .cc{border:0;box-shadow:0 4px 30px rgba(60,40,20,.06)}
+.locs{box-shadow:0 4px 30px rgba(60,40,20,.06)}
+/* hero: light collage like his Canva slide (colour photos, taupe band, white title) */
+.stage{background:#fbf9f7}
+.stage img{filter:none}
+.stage .bgp img{opacity:.32}
+.stage .bgp .ph{background:linear-gradient(160deg,#f1ebe5,#e6ddd5);color:#9c9088}.stage .bgp .ph b{color:#6f655e}
+.side .ph{background:linear-gradient(150deg,#ece5de,#dcd1c7);color:#8a7e75}
+.stage .ph{filter:none}
+.side{box-shadow:0 24px 60px rgba(60,40,20,.14)}
+.band{background:rgba(196,168,150,.62)}
+.ttl{color:#fff}
+.ttl h1{font-weight:700;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(90,60,40,.18)}
+.ttl h1 em{color:#fff}
+.ttl .echo{font-weight:700;-webkit-text-stroke:1.5px rgba(255,255,255,.95)}
+.motto{color:#3d342e;font-weight:500;text-shadow:0 0 18px rgba(251,249,247,.95),0 0 4px rgba(251,249,247,.9)}
+.pg figcaption b{letter-spacing:.08em}
+/* chapter */
+.lightup .wd{color:#d9cec5}
+.lightup .wd.lit{color:#1f1b18}.lightup .wd.lit.g{color:#a07a4f}
+.wall figure{background:#ece4dc}
+.wall .ph{background:linear-gradient(140deg,#efe8e1,#e2d8ce);color:#8a7e75}.wall .ph b{color:#3d342e}
+.fp .ph{background:linear-gradient(140deg,#efe8e1,#e2d8ce);color:#8a7e75}
+.recs li{border-color:#e4d9cf}
+.acc details:last-of-type{border-color:#e4d9cf!important}
+.acc summary{color:#8a7e75}
+::selection{background:#e6d6c6;color:#1f1b18}
+.ab-h{font-size:clamp(30px,3.8vw,50px)}
+@media (max-width:760px){.ab-h{font-size:clamp(24px,6.9vw,34px)}}
+
+/* schedule: pick a branch, its timings open in a pop-up */
+.sched{padding:40px 0 150px}
+.br{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.brb{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:28px 30px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;box-shadow:0 4px 30px rgba(60,40,20,.05);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.brb:hover{transform:translateY(-3px);border-color:#c4a896;box-shadow:0 14px 40px rgba(60,40,20,.10)}
+.brb svg{flex:none;width:24px;height:38px}
+.brb span{flex:1}.brb small{display:block;font-size:14px;font-weight:600;color:var(--gold)}
+.brb b{display:block;margin-top:4px;font-size:clamp(19px,2vw,23px);font-weight:600;letter-spacing:-.02em}
+.brb i{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;padding:10px 16px;border-radius:980px;background:#efe6dd;color:#1f1b18}
+.sched-d{margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100svh - 48px);border:0;border-radius:26px;padding:0;background:#fffdfb;color:#1f1b18;box-shadow:0 30px 80px rgba(60,40,20,.25)}
+.sched-d::backdrop{background:rgba(40,28,20,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sched-d[open]{animation:sdin .35s var(--ease-out)}
+@keyframes sdin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.sd-in{position:relative;padding:34px 32px 30px}
+.sd-x{position:absolute;right:16px;top:14px;width:38px;height:38px;border:0;border-radius:50%;background:#efe6dd;font-size:24px;line-height:1;cursor:pointer}
+.sd-in small{font-size:14px;font-weight:600;color:var(--gold)}
+.sd-in h3{margin-top:4px;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.sd-a{margin-top:6px;font-size:15px;color:#6f655e;padding-right:30px}
+.sd-l{list-style:none;margin-top:22px;border-top:1px solid #e4d9cf}
+.sd-l li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #e4d9cf;font-size:16px}
+.sd-l b{font-weight:600}.sd-l span{color:#8a7e75}
+.sd-n{margin-top:18px;font-size:14.5px;line-height:1.5;color:#6f655e}.sd-n a{color:#1f1b18;font-weight:600;white-space:nowrap}
+@media (max-width:760px){.br{grid-template-columns:1fr}.brb{padding:22px 20px;gap:14px}.brb i{display:none}.sd-in{padding:30px 22px 24px}}
+
+/* About us: Mayur's reference (centred card, quote marks, ruled title), in the site's light palette + Poppins */
+.aboutc{position:relative;margin:110px auto 0;max-width:860px;background:#fff;border-radius:var(--r);padding:64px clamp(26px,7vw,96px) 62px;text-align:center;box-shadow:0 10px 50px rgba(60,40,20,.08)}
+.aboutc figcaption{display:inline-block;font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1f1b18;padding:0 14px 14px;border-bottom:2px solid #c4a896}
+.aboutc p{margin:0 auto 16px;max-width:640px;font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:#5a514b}
+.aboutc p.lead{margin-top:30px;font-size:clamp(19px,1.9vw,23px);line-height:1.5;font-weight:600;color:#1f1b18}
+.aboutc p.abt-tag{margin:28px auto 0;font-size:clamp(15px,1.4vw,17px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.aboutc .q{position:absolute;font-size:clamp(90px,11vw,150px);line-height:1;font-weight:700;color:#e2d2c4;user-select:none}
+.aboutc .q1{left:clamp(14px,3vw,40px);top:clamp(10px,2vw,22px)}
+.aboutc .q2{right:clamp(14px,3vw,40px);bottom:clamp(-40px,-3vw,-20px)}
+@media (max-width:760px){.aboutc{margin-top:80px;padding:56px 22px 54px}.aboutc .q{font-size:80px}.aboutc .q2{bottom:-14px}}
 </style>
 </head>
 <body>
@@ -330,8 +403,7 @@ body.dark .map{background:#2c2c2e}
 <header class="nav">
   <div class="wide">
     <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="26" height="26"><span class="wm">MJK Academy</span></a>
-    <nav class="links" id="menu" aria-label="Main"><a href="#top">Home</a><a href="#about">About</a><a href="#classes">Our Programs</a><a href="#coaches">Instructors</a><a href="#contact">Contact Us</a></nav>
-    <a class="pill" href="#register">Register</a>
+    <nav class="links" id="menu" aria-label="Main"><a href="#top">Home</a><a href="#about">About</a><a href="#classes">Our Programs</a><a href="#coaches">Instructors</a><a href="#schedule">Schedule</a><a href="#contact">Contact Us</a></nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
@@ -346,7 +418,6 @@ body.dark .map{background:#2c2c2e}
       <div class="ttl">
         <h1>MJK <em>Academy</em></h1><span class="echo" aria-hidden="true">MJK Academy</span>
         <p class="motto">We encourage knowledge.<br>We promote talent.<br>We perform to inspire,<br>not to impress.</p>
-        <div class="cta"><a class="pill lg" href="#register">Register</a></div>
       </div>
     </div>
   </section>
@@ -368,19 +439,16 @@ body.dark .map{background:#2c2c2e}
     <div class="wrap">
       <p class="lightup">At MJK Academy, we believe every individual has the potential to achieve <em class="g">greatness.</em></p>
       <p class="est rv">Home to national and international champions since 2009.</p>
-      <div class="about">
-        <div class="ab-l rv">
-          <span class="ab-k">About us</span>
-          <h2 class="ab-h">Established in 2009.<br>Driven by passion.<br><span class="gold">Built on excellence.</span></h2>
-        </div>
-        <div class="ab-r rv d1">
-          <p>Since 2009, we have been dedicated to nurturing talent through professional training in Dance, Karate, Gymnastics, Kickboxing and Acting.</p>
-          <p>Over the years, MJK Academy has developed numerous national and international champions, while inspiring students to build confidence, discipline, creativity and excellence.</p>
-          <p>We don't just train performers and champions. We help shape confident individuals who dare to dream, learn and achieve.</p>
-          <p class="ab-t">MJK Academy &ndash; Where Talent Meets Excellence.</p>
-        </div>
-      </div>
-
+      <figure class="aboutc rv">
+        <span class="q q1" aria-hidden="true">&ldquo;</span>
+        <figcaption>About us</figcaption>
+        <p class="lead">Established in 2009. Driven by passion. Built on excellence.<br>At MJK Academy, we believe every individual has the potential to achieve greatness.</p>
+        <p>Since 2009, we have been dedicated to nurturing talent through professional training in Dance, Karate, Gymnastics, Kickboxing and Acting.</p>
+        <p>Over the years, MJK Academy has developed numerous national and international champions, while inspiring students to build confidence, discipline, creativity and excellence.</p>
+        <p>At MJK Academy, we don't just train performers and champions. We help shape confident individuals who dare to dream, learn and achieve.</p>
+        <p class="abt-tag">MJK Academy &ndash; Where Talent Meets Excellence.</p>
+        <span class="q q2" aria-hidden="true">&rdquo;</span>
+      </figure>
       <div class="wall">
         <figure class="rv"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Stage show photo</b></div></figure>
         <figure class="rv d1"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><b>Competition photo</b></div></figure>
@@ -419,6 +487,49 @@ body.dark .map{background:#2c2c2e}
       <article class="coach"><div class="av"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="13"/><path d="M6 64c2-15 13-23 26-23s24 8 26 23z"/></svg></div><h3>Sanjivani Sutar</h3><p>Assistant Dance Instructor</p></article>
     </div>
     <div class="wrap arrows"><button id="prev" aria-label="Previous instructor"><svg viewBox="0 0 14 14" fill="none" stroke="#1d1d1f" stroke-width="2"><path d="M9 2L4 7l5 5"/></svg></button><button id="next" aria-label="Next instructor"><svg viewBox="0 0 14 14" fill="none" stroke="#1d1d1f" stroke-width="2"><path d="M5 2l5 5-5 5"/></svg></button></div>
+  </section>
+
+  <section class="sched" id="schedule" data-theme="light">
+    <div class="wrap">
+      <h2 class="sh rv">Schedule.</h2>
+      <p class="sp rv d1">Each branch has its own timings. Choose a branch to see its schedule.</p>
+      <div class="br rv d2">
+        <button class="brb" type="button" data-d="sd1"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span><small>Sacred World branch</small><b>Sacred World, Wanowrie</b></span><i>View schedule</i></button>
+        <button class="brb" type="button" data-d="sd2"><svg viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z" fill="#EA4335"/><circle cx="13.5" cy="13.5" r="4.8" fill="#3B0B07"/></svg><span><small>Salunke Vihar branch</small><b>One Place, Salunke Vihar</b></span><i>View schedule</i></button>
+      </div>
+      <dialog class="sched-d" id="sd1" aria-labelledby="sd1t">
+        <div class="sd-in">
+          <button class="sd-x" type="button" aria-label="Close">&times;</button>
+          <small>Batch timings</small>
+          <h3 id="sd1t">Sacred World branch</h3>
+          <p class="sd-a">Sacred World, Wanowrie, Pune</p>
+          <ul class="sd-l">
+            <li><b>Dance</b><span>Timings coming soon</span></li>
+            <li><b>Karate</b><span>Timings coming soon</span></li>
+            <li><b>Gymnastics</b><span>Timings coming soon</span></li>
+            <li><b>Kickboxing</b><span>Timings coming soon</span></li>
+            <li><b>Acting</b><span>Timings coming soon</span></li>
+          </ul>
+          <p class="sd-n">MJK Academy will add this branch's batch timings here soon. For now, WhatsApp <a href="https://wa.me/919730018299">+91 97300 18299</a> for timings.</p>
+        </div>
+      </dialog>
+      <dialog class="sched-d" id="sd2" aria-labelledby="sd2t">
+        <div class="sd-in">
+          <button class="sd-x" type="button" aria-label="Close">&times;</button>
+          <small>Batch timings</small>
+          <h3 id="sd2t">Salunke Vihar branch</h3>
+          <p class="sd-a">801 A, 8th Floor, One Place, above Third Wave Coffee, Oxford Village, Salunke Vihar, Pune</p>
+          <ul class="sd-l">
+            <li><b>Dance</b><span>Timings coming soon</span></li>
+            <li><b>Karate</b><span>Timings coming soon</span></li>
+            <li><b>Gymnastics</b><span>Timings coming soon</span></li>
+            <li><b>Kickboxing</b><span>Timings coming soon</span></li>
+            <li><b>Acting</b><span>Timings coming soon</span></li>
+          </ul>
+          <p class="sd-n">MJK Academy will add this branch's batch timings here soon. For now, WhatsApp <a href="https://wa.me/919730018299">+91 97300 18299</a> for timings.</p>
+        </div>
+      </dialog>
+    </div>
   </section>
 
   <section class="reg" id="register" data-theme="light">
@@ -607,6 +718,10 @@ f.addEventListener('submit',e=>{e.preventDefault();$$('.fl.err',f).forEach(x=>x.
   fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f))}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;done()})
    .catch(()=>{btn.disabled=false;btn.textContent='Submit registration';note.textContent='That didn\'t go through. Please try again, or WhatsApp us on +91 97300 18299.';note.classList.add('bad')})});
 })();
+</script>
+<script>
+document.querySelectorAll('.brb').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById(b.dataset.d);if(d&&d.showModal)d.showModal()})});
+document.querySelectorAll('.sched-d').forEach(function(d){d.querySelector('.sd-x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 </script>
 </body>
 </html>
