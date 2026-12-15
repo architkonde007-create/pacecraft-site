@@ -16,7 +16,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
   --l-bg:#f5f5f7;--l-card:#ffffff;--l-ink:#1d1d1f;--l-ink2:#6e6e73;--l-line:#d2d2d7;
   --d-bg:#000000;--d-card:#161617;--d-ink:#f5f5f7;--d-ink2:#86868b;--d-line:#38383b;
-  --gold:#b8873a;--gold-2:#d9b36a;--gold-3:#f1d79c;
+  --gold:#b8873a;--yel:#f2c94c;--gold-2:#d9b36a;--gold-3:#f1d79c;
   --goldtext:linear-gradient(95deg,#c99a4b 0%,#a8782f 45%,#d9b36a 100%);
   --ease:cubic-bezier(.28,.11,.32,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --r:30px;--w:1024px;--wide:1240px;
@@ -62,27 +62,31 @@ body.dark .more{color:#2997ff}
 
 /* ---------- hero: still collage (Mayur's reference) ---------- */
 .hero{padding:48px 0 0}
-.stage{position:relative;height:clamp(560px,calc(100svh - 48px),860px);background:#8b837e;overflow:hidden;isolation:isolate}
+.stage{position:relative;height:clamp(560px,calc(100svh - 48px),860px);background:#141414;overflow:hidden;isolation:isolate}
 .stage .bgp{position:absolute;inset:0 22%;z-index:-2}
-.stage .bgp .ph{background:linear-gradient(160deg,#a39a94,#7d7570);color:rgba(255,255,255,.55)}
+.stage .bgp .ph{background:linear-gradient(160deg,#3a3a3a,#1c1c1c);color:rgba(255,255,255,.4)}
 .stage .bgp .ph b{color:rgba(255,255,255,.8)}
 .side{position:absolute;top:10%;width:30%;height:80%;z-index:-1;box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .side.l{left:5.6%}.side.r{right:5.6%;top:11.6%}
-.side .ph{background:linear-gradient(150deg,#f1ece8,#ddd4ce);color:#8f8580}
+.side .ph{background:linear-gradient(150deg,#d9d9d9,#a9a9a9);color:#5e5e5e}
+.stage .ph{filter:grayscale(1)}
 .stage .ph{justify-content:flex-end;padding-bottom:28px}.stage .ph svg{width:30px;height:30px;margin:0}
-.band{position:absolute;left:5.6%;right:5.6%;top:36%;height:21%;background:rgba(214,186,170,.42);z-index:-1}
+.band{position:absolute;left:5.6%;right:5.6%;top:36%;height:21%;background:rgba(10,10,10,.55);z-index:-1}
+.swoosh{position:absolute;right:16%;top:-2%;width:22%;height:70%;z-index:-1;fill:none;stroke:var(--yel);stroke-width:2.2}
+.ttl h1 em{font-style:normal;color:var(--yel)}
 .ttl{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff}
 .ttl h1,.ttl .echo{font-family:"Josefin Sans",var(--font);font-weight:700;font-size:clamp(54px,9.4vw,150px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .ttl h1{position:relative;padding-top:.24em;text-shadow:0 2px 30px rgba(0,0,0,.08)}
-.ttl .echo{display:block;margin-top:-.62em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9);position:relative;z-index:-1}
+.ttl .echo{display:block;margin-top:-.62em;color:transparent;-webkit-text-stroke:1.5px rgba(242,201,76,.75);position:relative;z-index:-1}
 .motto{margin-top:clamp(22px,4vh,46px);font-family:"Josefin Sans",var(--font);font-style:italic;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.35vw,19px);line-height:1.75;color:#fff}
 .hero .cta{display:flex;justify-content:center;margin-top:26px}
-.hero .cta .pill{background:#fff;color:#1d1d1f}
+.hero .cta .pill{background:var(--yel);color:#111}
 @media (max-width:760px){
   .stage{height:calc(100svh - 48px);min-height:600px}
   .stage .bgp{inset:0}
   .side{width:44%;height:34%;top:4%}.side.l{left:4%}.side.r{right:4%;top:8%}
   .stage .bgp .ph{opacity:0}
+  .swoosh{display:none}
   .band{left:0;right:0;top:47%;height:11%}
   .ttl{top:47%}
   .ttl h1,.ttl .echo{font-size:clamp(46px,13.5vw,64px)}
@@ -295,8 +299,9 @@ footer a{color:#424245}footer a:hover{text-decoration:underline}
       <figure class="side l"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div></figure>
       <figure class="side r"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Photo coming soon</span></div></figure>
       <div class="band" aria-hidden="true"></div>
+      <svg class="swoosh" viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 C 60 80, 210 150, 120 230 S 20 330, 90 400"/></svg>
       <div class="ttl">
-        <h1>MJK Academy</h1><span class="echo" aria-hidden="true">MJK Academy</span>
+        <h1>MJK <em>Academy</em></h1><span class="echo" aria-hidden="true">MJK Academy</span>
         <p class="motto">We encourage knowledge.<br>We promote talent.<br>We perform to inspire,<br>not to impress.</p>
         <div class="cta"><a class="pill lg" href="#register">Register</a></div>
       </div>
