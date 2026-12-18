@@ -1,0 +1,26 @@
+/* Clan Health Club: design tokens. Every value on the site comes from here. */
+:root{
+ /* colour: named after things in the club */
+ --floor:#111110;      /* rubber floor: background, 60% */
+ --iron:#2E2D2A;       /* plate iron: lines, filled bars, 15% */
+ --chalk:#F1EEE6;      /* lifting chalk: text + primary action, 20% */
+ --chalk-2:#CFCBC1;    /* chalk, worn: secondary text */
+ --dust:#8F8B82;       /* chalk dust: labels, captions */
+ --first-light:#E8A33D;/* 5:30 am opening: accent, <5% (hover fill, live dot, one dot in 61) */
+ /* type */
+ --font-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+ --font-text:"IBM Plex Sans",system-ui,sans-serif;
+ --fs-display:clamp(64px,9vw,148px);
+ --fs-h1:clamp(48px,6vw,96px);
+ --fs-h2:clamp(34px,4vw,60px);
+ --fs-h3:clamp(26px,2.6vw,38px);
+ --fs-body:17px;
+ --fs-label:12px;
+ /* space: 8-pt */
+ --s-1:4px;--s-2:8px;--s-3:16px;--s-4:24px;--s-5:32px;--s-6:48px;--s-7:64px;--s-8:96px;--s-9:144px;
+ --max:1320px;--gutter:clamp(20px,4vw,48px);
+ /* motion: heavy, then it settles. Like a plate put down, not dropped. */
+ --ease-out:cubic-bezier(.22,1,.36,1);
+ --ease-inout:cubic-bezier(.65,0,.35,1);
+ --t-micro:180ms;--t-ui:420ms;--t-hero:1000ms;
+}
