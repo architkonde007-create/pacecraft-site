@@ -14,8 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="work/watch/000.webp">
-<link rel="stylesheet" href="css/pc.css?v=4p">
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<link rel="stylesheet" href="css/pc.css?v=5a">
 </head>
 <body>
 <div class="progress"></div>
@@ -72,11 +71,28 @@
   </div>
 </section>
 
+<!-- TUMBLER: launch film -->
+<section class="pad filmsec" data-theme="dark">
+  <div class="wrap-wide">
+    <div class="sec-intro rv"><span class="eyebrow">Tavro · concept tumbler</span><h2 class="h1">Give it a launch.</h2><p class="lead">A 30-second film, made entirely in 3D. Every surface, light and camera move is ours.</p></div>
+    <div class="film rv"><video src="/work/film/tumbler.mp4" poster="/work/film/tumbler.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Launch film for a concept tumbler: close-ups, the lid unscrewing, the parts separating, and three colours side by side"></video></div>
+  </div>
+</section>
+
+<!-- TUMBLER: comes apart as you scroll -->
+<section class="scrub" data-theme="dark" data-card data-seq="/work/tumbler" data-count="72" data-scale=".88" data-dx=".17" style="--len:300vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:#86868b">
+  <div class="stick">
+    <canvas aria-label="The concept tumbler coming apart into body, seal, lid, insert and spout as you scroll" role="img"></canvas>
+    <div class="cap left" data-in=".02" data-out=".36"><span class="eyebrow">Tavro · concept tumbler</span><h2 class="h1">One product.</h2></div>
+    <div class="cap left" data-in=".46" data-out="2"><h2 class="h1">Every part of it.</h2><p class="lead">Body, seal, lid, insert and spout. Exploded views show what a photo can't.</p></div>
+  </div>
+</section>
+
 <!-- SKATEBOARD -->
 <section class="scrub" data-theme="light" data-card data-seq="work/skate" data-count="72" data-scale=".86" data-dx=".17" style="--len:300vh;--seq-bg:#f5f5f7">
   <div class="stick">
     <canvas aria-label="A concept electric skateboard turning as you scroll" role="img"></canvas>
-    <div class="cap left" data-in=".02" data-out=".46"><span class="eyebrow">Concept e-skateboard</span><h2 class="h1">Every part, accounted for.</h2></div>
+    <div class="cap left" data-in=".02" data-out=".46"><span class="eyebrow">Kiro · concept e-skateboard</span><h2 class="h1">Every part, accounted for.</h2></div>
     <div class="cap left" data-in=".54" data-out="2"><h2 class="h2">Show how it works.</h2><p class="lead">Motors, trucks, wheels and deck, modelled to explain what makes your product different, not just how it looks.</p></div>
   </div>
 </section>
@@ -111,17 +127,15 @@
         <div class="media"><img src="work/stills/skate.jpg" alt="Technical render of the underside of a concept electric skateboard" loading="lazy" width="1800" height="1800"></div>
         <div class="tx bottom"><h3 class="h3">Technical views.</h3><p>Show the engineering your customers are paying for.</p></div>
       </div>
-      <div class="tile mvtile rv">
-        <div class="media" style="background:radial-gradient(circle at 50% 45%,#fff 0%,#ececf0 60%,#e2e2e7 100%)">
-          <model-viewer id="tileMv" src="models/kokum.glb" alt="Interactive 3D model of a drink can, turning slowly" loading="lazy" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" disable-tap shadow-intensity="1.1" shadow-softness="1" exposure="1.05" environment-image="neutral" camera-orbit="20deg 78deg 3.9m" min-camera-orbit="auto auto 3.9m" max-camera-orbit="auto auto 3.9m" camera-target="0m 0.6m 0m" field-of-view="24deg"></model-viewer>
-        </div>
-        <div class="tx bottom"><h3 class="h3">Live 3D and colour variants.</h3><p>One model, any colour, right in the browser.</p>
-          <div class="swatch-row" data-swatches="tileMv" data-mat="paint">
-            <button class="on" style="--c:#52082a" data-c="#52082a" aria-label="Plum"></button>
-            <button style="--c:#e2531d" data-c="#e2531d" aria-label="Orange"></button>
-            <button style="--c:#0f5c55" data-c="#0f5c55" aria-label="Teal"></button>
-            <button style="--c:#1b1b1d" data-c="#1b1b1d" aria-label="Black"></button>
-          </div></div>
+      <div class="tile mvtile colourtile rv" data-colours>
+        <div class="media"><canvas width="960" height="960" role="img" aria-label="Concept tumbler turning slowly, shown in the colour you pick"></canvas>
+          <video src="/work/film/tumbler-colours.mp4?v=1798105748" data-still="/work/stills/tumbler-colours.jpg?v=1798105748" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="tx bottom"><h3 class="h3">Pick a colour.</h3><p>One 3D model, any colour. No new photoshoot.</p>
+          <div class="swatch-row" role="group" aria-label="Tumbler colour">
+            <button type="button" style="--c:#1c6b4d" data-i="0" data-n="Green" aria-pressed="false" aria-label="Green"></button>
+            <button type="button" class="on" style="--c:#0a5a9e" data-i="1" data-n="Blue" aria-pressed="true" aria-label="Blue"></button>
+            <button type="button" style="--c:#6e0a1c" data-i="2" data-n="Dark cherry" aria-pressed="false" aria-label="Dark cherry"></button>
+          </div><p class="cname" aria-live="polite">Blue</p></div>
       </div>
       <div class="tile third rv"><div class="tx"><p>Delivered in</p></div><div class="num">1–2<small> weeks</small></div></div>
       <div class="tile third rv" style="--d:1"><div class="tx"><p>Renders from</p></div><div class="num">₹15,000<sup class="tc">*</sup></div></div>
@@ -225,5 +239,20 @@
 
 <footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/renders/">Renders</a> · <a href="/demo/">Sample website</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
 <script src="js/pc.js?v=4p"></script>
+<script>
+document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!still)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(f);})
+</script>
+<script>
+document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
+  let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());
+  function draw(now){const s=!still&&v.readyState>1&&v.currentTime>0?v:img;if(s===img&&!img.complete)return;const k=Math.min(1,(now-t0)/450),e=k*k*(3-2*k);
+    x.globalAlpha=1;x.drawImage(s,0,prev*N,N,N,0,0,N,N);if(cur!==prev){x.globalAlpha=e;x.drawImage(s,0,cur*N,N,N,0,0,N,N);if(k>=1)prev=cur}}
+  function loop(now){draw(now);raf=vis||cur!==prev?requestAnimationFrame(loop):0}
+  const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){if(!still)v.play().catch(()=>{});go()}else v.pause()},{threshold:.15}).observe(t);
+  t.querySelectorAll('.swatch-row button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur)return;prev=cur;cur=i;t0=performance.now();go();
+    t.querySelectorAll('.swatch-row button').forEach(o=>{const on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});t.querySelector('.cname').textContent=b.dataset.n})})
+</script>
 </body>
 </html>
