@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="work/watch/000.webp">
-<link rel="stylesheet" href="css/pc.css?v=5a">
+<link rel="stylesheet" href="css/pc.css?v=6c">
 </head>
 <body>
 <div class="progress"></div>
@@ -58,6 +58,23 @@
     <canvas aria-label="The concept tumbler coming apart into body, seal, lid, insert and spout as you scroll" role="img"></canvas>
     <div class="cap left" data-in=".02" data-out=".36"><span class="eyebrow">Tavro · concept tumbler</span><h2 class="h1">One product.</h2></div>
     <div class="cap left" data-in=".46" data-out="2"><h2 class="h1">Every part of it.</h2><p class="lead">Body, seal, lid, insert and spout. Exploded views show what a photo can't.</p></div>
+  </div>
+</section>
+
+<!-- MONIOLITH: launch film -->
+<section class="pad filmsec" data-theme="dark">
+  <div class="wrap-wide">
+    <div class="sec-intro rv"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Made to be revealed.</h2><p class="lead">Light finds the frame, the lenses drop in, the arms swing open. Modelled, lit and filmed in 3D.</p></div>
+    <div class="film rv"><video src="/work/film/moniolith.mp4" poster="/work/film/moniolith.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Launch film for the Moniolith concept athletic shades: the frame in the dark, close-ups of the amber lens, bridge and vented arm, then the lenses dropping in and the arms opening"></video></div>
+  </div>
+</section>
+
+<!-- MONIOLITH: put them on as you scroll -->
+<section class="scrub fullseq" data-theme="dark" data-full data-seq="/work/moniolith" data-seq-tall="/work/moniolith-tall" data-count="72" style="--len:320vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
+  <div class="stick">
+    <canvas aria-label="Moving forward through the Moniolith shades as you scroll, until you look out through the amber lens" role="img"></canvas>
+    <div class="cap bot" data-in=".02" data-out=".34"><h2 class="h1">Go on, try them on.</h2></div>
+    <div class="cap bot" data-in=".72" data-out="2"><h2 class="h1">See it like the customer will.</h2><p class="lead">A 3D camera can go anywhere, even behind the lens.</p></div>
   </div>
 </section>
 
@@ -238,7 +255,7 @@
 </main>
 
 <footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/renders/">Renders</a> · <a href="/demo/">Sample website</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
-<script src="js/pc.js?v=4p"></script>
+<script src="js/pc.js?v=4q"></script>
 <script>
 document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!still)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(f);})

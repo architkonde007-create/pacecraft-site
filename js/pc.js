@@ -22,11 +22,11 @@ $$('.lightup').forEach(el=>{
 // scroll sequences
 const seqs=$$('.scrub').map(sec=>{
   const cv=$('canvas',sec),ctx=cv.getContext('2d');
-  const n=+sec.dataset.count,base=sec.dataset.seq,fit=sec.dataset.fit||'contain',card='card' in sec.dataset;
+  const n=+sec.dataset.count,base=sec.dataset.seqTall&&innerWidth<innerHeight*.8?sec.dataset.seqTall:sec.dataset.seq,fit=sec.dataset.fit||'contain',card='card' in sec.dataset,full='full' in sec.dataset;
   const imgs=new Array(n);let loaded=false,cur=-1,bg='rgb(245,245,247)',bgT='rgba(245,245,247,0)';
   const src=i=>`${base}/${String(i).padStart(3,'0')}.webp`;
   const first=new Image();first.src=src(0);imgs[0]=first;
-  first.onload=()=>{if(!card)sample(first);size();draw(true)};
+  first.onload=()=>{if(!card&&!full)sample(first);size();draw(true)};
   function loadAll(){if(loaded)return;loaded=true;
     // load in an order that fills gaps early (coarse to fine), so scrubbing works before everything arrives
     const order=[];for(let step=16;step>=1;step=step/2|0){for(let i=0;i<n;i+=step)if(!order.includes(i))order.push(i);if(step===1)break}
@@ -49,6 +49,7 @@ const seqs=$$('.scrub').map(sec=>{
     for(let k=1;k<n;k++){for(const j of[i-k,i+k]){const im=imgs[j];if(im&&im.complete&&im.naturalWidth)return im}}return null}
   function draw(force){const im=nearest(want);if(!im)return;if(!force&&im===cur)return;cur=im;
     const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
+    if(full){const k=Math.max(W/iw,H/ih);ctx.drawImage(im,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k);return} // edge to edge, no card
     const k=fit==='cover'?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih)*(+sec.dataset.scale||1);
     const dx=innerWidth>820?(+sec.dataset.dx||0):0;const mob=innerWidth<=820;let kk=k,x0=null;
     if(dx&&card){ // keep the card clear of the side caption: free zone = screen minus caption column
