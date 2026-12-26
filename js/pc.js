@@ -61,8 +61,10 @@ const seqs=$$('.scrub').map(sec=>{
     // feather the frame's edges into the backdrop colour so no box edge ever shows
     const f=Math.min(w,h)*.2;const g=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,bg);gr.addColorStop(1,bgT);ctx.fillStyle=gr;ctx.fillRect(rx,ry,rw,rh)};
     g(x,0,x+f,0,x-1,y-1,f+1,h+2);g(x+w,0,x+w-f,0,x+w-f,y-1,f+1,h+2);g(0,y,0,y+f,x-1,y-1,w+2,f+1);g(0,y+h,0,y+h-f,x-1,y+h-f,w+2,f+1)}
+  // optional opening clip: plays once when the section arrives, ends on the sequence's first frame, clears as you scroll
+  const iv=$('video.intro',sec);if(iv){if(RM)iv.style.display='none';else{iv.onerror=()=>iv._off=true;iv.src=base===sec.dataset.seqTall?iv.dataset.srcTall:iv.dataset.src}}
   const caps=$$('.cap',sec).map(c=>({el:c,a:+c.dataset.in,b:+c.dataset.out}));
-  return {sec,cv,n,loadAll,size,draw,caps,set i(v){want=v},get i(){return want}};
+  return {sec,cv,iv:RM?null:iv,n,loadAll,size,draw,caps,set i(v){want=v},get i(){return want}};
 });
 addEventListener('resize',()=>seqs.forEach(s=>{s.size();s.draw(true)}));
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seqs.find(s=>s.sec===e.target).loadAll()}}),{rootMargin:'150% 0px'});
@@ -86,6 +88,11 @@ function frame(){
     const p=clamp(-r.top/(r.height-vh));
     s.i=Math.round(p*(s.n-1));s.draw(false);
     const z=+s.sec.dataset.zoom||0; if(z&&!RM){s.cv.style.transform=`scale(${1+z*(1-smooth(clamp(p*2.2)))})`}
+    if(s.iv){const v=s.iv,on=r.top<vh*.4&&r.bottom>vh*.5;
+      if(r.top<vh*1.5&&v.preload!=='auto')v.preload='auto';
+      if(on&&!v._on){v._on=true;v.currentTime=0;const q=v.play();if(q)q.catch(e=>{if(e.name!=='AbortError')v._off=true})}
+      else if(!on&&v._on&&(r.top>vh*.98||r.bottom<0)){v._on=false;v.pause();v.currentTime=0}
+      v.style.opacity=v._off?0:1-clamp((p-.004)/.045)}
     for(const c of s.caps){
       const fi=clamp((p-c.a)/.07),fo=clamp((c.b-p)/.07),o=Math.min(fi,fo);
       c.el.style.opacity=o;c.el.style.transform=(c.el.classList.contains('left')||c.el.classList.contains('right'))&&innerWidth>820?`translateY(calc(-50% + ${(1-fi)*30-(1-fo)*30}px))`:`translateY(${(1-fi)*30-(1-fo)*30}px)`}

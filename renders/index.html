@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/pc.css?v=6c">
+<link rel="stylesheet" href="/css/pc.css?v=6d">
 </head>
 <body>
 <div class="progress"></div>
@@ -67,44 +67,13 @@
   </div>
 </section>
 
-<!-- MONIOLITH: launch film -->
-<section class="pad filmsec" data-theme="dark">
-  <div class="wrap-wide">
-    <div class="sec-intro rv"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Made to be revealed.</h2><p class="lead">Light finds the frame, the lenses drop in, the arms swing open. Modelled, lit and filmed in 3D.</p></div>
-    <div class="film rv"><video src="/work/film/moniolith.mp4" poster="/work/film/moniolith.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Launch film for the Moniolith concept athletic shades: the frame in the dark, close-ups of the amber lens, bridge and vented arm, then the lenses dropping in and the arms opening"></video></div>
-  </div>
-</section>
-
-<!-- MONIOLITH: put them on as you scroll -->
-<section class="scrub fullseq" data-theme="dark" data-full data-seq="/work/moniolith" data-seq-tall="/work/moniolith-tall" data-count="72" style="--len:320vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
+<!-- MONIOLITH: opening light sweep plays by itself, then scrolling lights it fully and turns it 45 degrees -->
+<section class="scrub fullseq" data-theme="dark" data-full data-seq="/work/moniolith-reveal" data-seq-tall="/work/moniolith-reveal-tall" data-count="97" style="--len:380vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
   <div class="stick">
-    <canvas aria-label="Moving forward through the Moniolith shades as you scroll, until you look out through the amber lens" role="img"></canvas>
-    <div class="cap bot" data-in=".02" data-out=".34"><h2 class="h1">Go on, try them on.</h2></div>
-    <div class="cap bot" data-in=".72" data-out="2"><h2 class="h1">See it like the customer will.</h2><p class="lead">A 3D camera can go anywhere, even behind the lens.</p></div>
-  </div>
-</section>
-
-<!-- MONIOLITH: details -->
-<section class="pad" data-theme="dark">
-  <div class="wrap-wide">
-    <div class="sec-intro rv"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Down to the hinge line.</h2></div>
-    <div class="tiles motion">
-      <div class="tile full fade-bot rv">
-        <div class="media"><video src="/work/film/moniolith-open.mp4" poster="/work/film/moniolith-open.jpg" muted loop playsinline preload="none" aria-label="The arms of the shades swinging open"></video></div>
-        <div class="tx bottom"><h3 class="h3">Moving parts that move.</h3><p>The arms fold on real hinges, so the film shows how the product works.</p></div>
-      </div>
-      <div class="tile fade-bot rv">
-        <div class="media"><video src="/work/film/moniolith-lens.mp4" poster="/work/film/moniolith-lens.jpg" muted loop playsinline preload="none" aria-label="Light passing through the amber lens"></video></div>
-        <div class="tx bottom"><h3 class="h3">Light, through the lens.</h3><p>Real tint and real reflections.</p></div>
-      </div>
-      <div class="tile fade-bot rv">
-        <div class="media"><video src="/work/film/moniolith-arm.mp4" poster="/work/film/moniolith-arm.jpg" muted loop playsinline preload="none" aria-label="Close-up along the vented arm"></video></div>
-        <div class="tx bottom"><h3 class="h3">Every vent, every edge.</h3><p>Matte outside, amber inside.</p></div>
-      </div>
-      <div class="tile third fade-bot rv"><div class="media"><img src="/work/stills/moniolith-front.jpg?v=2" alt="Moniolith shades from the front" loading="lazy" width="1800" height="1800"></div><div class="tx bottom"><h3 class="h3">Front.</h3></div></div>
-      <div class="tile third fade-bot rv" style="--d:1"><div class="media"><img src="/work/stills/moniolith-side.jpg?v=2" alt="Moniolith shades from the side" loading="lazy" width="1800" height="1800"></div><div class="tx bottom"><h3 class="h3">Side.</h3></div></div>
-      <div class="tile third fade-bot rv" style="--d:2"><div class="media"><img src="/work/stills/moniolith-folded.jpg?v=2" alt="Moniolith shades with the arms folded" loading="lazy" width="1800" height="1800"></div><div class="tx bottom"><h3 class="h3">Folded.</h3></div></div>
-    </div>
+    <canvas aria-label="The Moniolith concept athletic shades in the dark. As you scroll, light fills the frame and amber lenses, then they turn 45 degrees" role="img"></canvas>
+    <video class="intro" data-src="/work/film/moniolith-intro.mp4" data-src-tall="/work/film/moniolith-intro-tall.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="cap bot" data-in="-1" data-out=".24"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Made to be revealed.</h2></div>
+    <div class="cap bot" data-in=".78" data-out="2"><h2 class="h1">Good from every side.</h2><p class="lead">Modelled, lit and rendered in 3D.</p></div>
   </div>
 </section>
 
@@ -216,9 +185,9 @@ if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolve
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="/js/pc.js?v=4q"></script>
+<script src="/js/pc.js?v=4r"></script>
 <script>
-document.querySelectorAll('.film,.tiles.motion .tile:has(video)').forEach(f=>{const v=f.querySelector('video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!still)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(f);})
 </script>
 <script>
