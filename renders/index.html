@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/pc.css?v=6d">
+<link rel="stylesheet" href="/css/pc.css?v=6e">
 </head>
 <body>
 <div class="progress"></div>
@@ -67,13 +67,14 @@
   </div>
 </section>
 
-<!-- MONIOLITH: opening light sweep plays by itself, then scrolling lights it fully and turns it 45 degrees -->
-<section class="scrub fullseq" data-theme="dark" data-full data-seq="/work/moniolith-reveal" data-seq-tall="/work/moniolith-reveal-tall" data-count="97" style="--len:380vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
+<!-- MONIOLITH: opening light sweep plays by itself, then scrolling lights it, turns it 45 degrees, folds the arms and sets it down -->
+<section class="scrub fullseq" data-theme="dark" data-full data-seq="/work/moniolith-reveal" data-seq-tall="/work/moniolith-reveal-tall" data-count="197" style="--len:670vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
   <div class="stick">
-    <canvas aria-label="The Moniolith concept athletic shades in the dark. As you scroll, light fills the frame and amber lenses, then they turn 45 degrees" role="img"></canvas>
+    <canvas aria-label="The Moniolith concept athletic shades in the dark. As you scroll, light fills the frame and amber lenses, then they turn 45 degrees, fold their arms and are set down" role="img"></canvas>
     <video class="intro" data-src="/work/film/moniolith-intro.mp4" data-src-tall="/work/film/moniolith-intro-tall.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="cap bot" data-in="-1" data-out=".24"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Made to be revealed.</h2></div>
-    <div class="cap bot" data-in=".78" data-out="2"><h2 class="h1">Good from every side.</h2><p class="lead">Modelled, lit and rendered in 3D.</p></div>
+    <div class="cap bot" data-in="-1" data-out=".13"><span class="eyebrow">Moniolith · concept athletic shades</span><h2 class="h1">Made to be revealed.</h2></div>
+    <div class="cap bot" data-in=".36" data-out=".53"><h2 class="h1">Good from every side.</h2><p class="lead">Modelled, lit and rendered in 3D.</p></div>
+    <div class="cap bot" data-in=".9" data-out="2"><h2 class="h1">Ready when you are.</h2></div>
   </div>
 </section>
 
@@ -185,7 +186,7 @@ if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolve
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="/js/pc.js?v=4r"></script>
+<script src="/js/pc.js?v=4s"></script>
 <script>
 document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!still)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(f);})

@@ -92,7 +92,7 @@ function frame(){
       if(r.top<vh*1.5&&v.preload!=='auto')v.preload='auto';
       if(on&&!v._on){v._on=true;v.currentTime=0;const q=v.play();if(q)q.catch(e=>{if(e.name!=='AbortError')v._off=true})}
       else if(!on&&v._on&&(r.top>vh*.98||r.bottom<0)){v._on=false;v.pause();v.currentTime=0}
-      v.style.opacity=v._off?0:1-clamp((p-.004)/.045)}
+      v.style.opacity=v._off?0:1-clamp((p*(s.n-1)-.4)/4.3)}
     for(const c of s.caps){
       const fi=clamp((p-c.a)/.07),fo=clamp((c.b-p)/.07),o=Math.min(fi,fo);
       c.el.style.opacity=o;c.el.style.transform=(c.el.classList.contains('left')||c.el.classList.contains('right'))&&innerWidth>820?`translateY(calc(-50% + ${(1-fi)*30-(1-fo)*30}px))`:`translateY(${(1-fi)*30-(1-fo)*30}px)`}
