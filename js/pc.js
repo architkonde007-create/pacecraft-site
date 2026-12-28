@@ -19,6 +19,20 @@ $$('.lightup').forEach(el=>{
   walk(el); el._w=$$('.wd',el);
 });
 
+// connection speed, measured from what this visit has already downloaded (Mbps; null = not known yet)
+function mbps(from){const e=performance.getEntriesByType('resource').filter(r=>r.encodedBodySize>15000&&r.responseEnd&&r.startTime>=(from||0)).sort((x,y)=>x.startTime-y.startTime);
+  let b=0,t=0,end=0;e.forEach(r=>{b+=r.encodedBodySize;t+=Math.max(0,r.responseEnd-Math.max(end,r.responseStart||r.startTime));end=Math.max(end,r.responseEnd)});return b>150000?b*8/Math.max(t,1)/1000:null}
+const saver=()=>{const c=navigator.connection;return !!c&&c.saveData};
+performance.setResourceTimingBufferSize&&performance.setResourceTimingBufferSize(3000);
+let slowNet=saver()||/2g|3g/.test((navigator.connection||{}).effectiveType||''); // browser's guess, until measured
+// one download queue for all scroll frames: the section on screen goes first, coarse frames before fine ones,
+// and only a few at a time until the connection is known to be fast, so films and text are never stuck behind them
+const Q=[];let flying=0,fastNet=false;
+const inView=s=>{const r=s.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+function pump(){while(Q.length&&flying<(fastNet?16:4)){let b=0,bs=1e9;const seen=new Map();
+    Q.forEach((q,k)=>{if(!seen.has(q.sec))seen.set(q.sec,inView(q.sec)?0:10);const v=seen.get(q.sec)+q.tier;if(v<bs){bs=v;b=k}});
+    const q=Q.splice(b,1)[0];flying++;q.go(()=>{flying--;pump()})}}
+
 // scroll sequences
 const seqs=$$('.scrub').map(sec=>{
   const cv=$('canvas',sec),ctx=cv.getContext('2d');
@@ -27,10 +41,16 @@ const seqs=$$('.scrub').map(sec=>{
   const src=i=>`${base}/${String(i).padStart(3,'0')}.webp`;
   const first=new Image();first.src=src(0);imgs[0]=first;
   first.onload=()=>{if(!card&&!full)sample(first);size();draw(true)};
+  function get(i,done){if(imgs[i]){done&&done();return}const im=new Image();im.decoding='async';imgs[i]=im;
+    im.onload=()=>{if(Math.abs(i-want)<9)draw(true);done&&done()};im.onerror=()=>done&&done();im.src=src(i)}
   function loadAll(){if(loaded)return;loaded=true;
-    // load in an order that fills gaps early (coarse to fine), so scrubbing works before everything arrives
-    const order=[];for(let step=16;step>=1;step=step/2|0){for(let i=0;i<n;i+=step)if(!order.includes(i))order.push(i);if(step===1)break}
-    order.forEach(i=>{if(!imgs[i]){const im=new Image();im.decoding='async';im.src=src(i);imgs[i]=im;im.onload=()=>{if(Math.abs(i-want)<3)draw(true)}}})}
+    // coarse to fine: about 25 evenly spaced frames first, so scrubbing works early. The rest only follow on a good enough connection
+    const c=n>120?8:4,coarse=[],fine=[];for(const st of[32,16,8,4])if(st>=c)for(let i=0;i<n;i+=st)if(!coarse.includes(i))coarse.push(i);
+    if(!coarse.includes(n-1))coarse.push(n-1);
+    for(const st of[4,2,1])for(let i=0;i<n;i+=st)if(!coarse.includes(i)&&!fine.includes(i))fine.push(i);
+    const t0=performance.now();let left=coarse.length;
+    const add=(L,tier,cb)=>{L.forEach(i=>Q.push({sec,tier,go:d=>get(i,()=>{d();cb&&cb()})}));pump()};
+    add(coarse,0,()=>{if(--left)return;const s=mbps(t0);if(s!==null){slowNet=saver()||s<5;fastNet=!slowNet&&s>15}if(!slowNet)add(fine,1)})}
   function sample(im){ // match the section background to the render's own backdrop
     const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,40,40);
     // average the whole border, weighted to the middle of each edge (backdrops are often lighter at the centre)
@@ -47,7 +67,12 @@ const seqs=$$('.scrub').map(sec=>{
   let want=0;
   function nearest(i){if(imgs[i]&&imgs[i].complete&&imgs[i].naturalWidth)return imgs[i];
     for(let k=1;k<n;k++){for(const j of[i-k,i+k]){const im=imgs[j];if(im&&im.complete&&im.naturalWidth)return im}}return null}
-  function draw(force){const im=nearest(want);if(!im)return;if(!force&&im===cur)return;cur=im;
+  // 4K: scrubbing uses the light frames; once the scroll rests, the true 4K frame of that exact position replaces it
+  const hdBase=sec.dataset.seqHd&&base===sec.dataset.seq?sec.dataset.seqHd:null;let hdT=0,hdI=-1,hdIm=null;
+  function rest(){if(hdI===want)return;hdI=want;hdIm=null;clearTimeout(hdT);const i=want;
+    hdT=setTimeout(()=>{if(i!==want||!loaded)return;if(!imgs[i])get(i);if(!hdBase||slowNet||cv.width<=1700)return;const im=new Image();im.src=`${hdBase}/${String(i).padStart(3,'0')}.webp`;
+      const show=()=>{if(i===want){hdIm=im;draw(true)}};im.onload=()=>im.decode?im.decode().then(show,()=>{}):show()},140)}
+  function draw(force){rest();const im=hdIm&&hdI===want?hdIm:nearest(want);if(!im)return;if(!force&&im===cur)return;cur=im;
     const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
     if(full){const k=Math.max(W/iw,H/ih);ctx.drawImage(im,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k);return} // edge to edge, no card
     const k=fit==='cover'?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih)*(+sec.dataset.scale||1);
@@ -133,6 +158,11 @@ const lin=h=>[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.0
 $$('[data-swatches]').forEach(row=>{const mv=document.getElementById(row.dataset.swatches),mat=row.dataset.mat;
   $$('button',row).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();$$('button',row).forEach(x=>x.classList.toggle('on',x===b));
     const m=mv&&mv.model&&mv.model.materials.find(m=>m.name===mat);if(m)m.pbrMetallicRoughness.setBaseColorFactor(lin(b.dataset.c))}))});
+// launch film: 4K only on a big screen with a fast connection, 720p on a slow one; if 4K ever stalls, carry on in 1080p from the same moment
+$$('.film').forEach(f=>{const v=$('video',f);let picked=false,hd=false;
+  function pick(){if(picked)return;picked=true;const s=mbps();if(innerWidth<=820){v.src=v.dataset.lo||v.src;return}if(v.dataset.hd&&innerWidth>=1200&&!saver()&&s!==null&&s>=20){hd=true;v.src=v.dataset.hd}else if(v.dataset.lo&&(slowNet||s!==null&&s<6))v.src=v.dataset.lo}
+  v.addEventListener('waiting',()=>{if(!hd||v.currentTime<.3)return;setTimeout(()=>{if(!hd||v.readyState>2||v.paused)return;hd=false;const t=v.currentTime;v.src=v.getAttribute('src').replace('-4k','');v.addEventListener('loadedmetadata',()=>{v.currentTime=t;v.play().catch(()=>{})},{once:true})},900)});
+  new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!RM){pick();v.play().catch(()=>{})}}else v.pause()},{threshold:.35}).observe(f)});
 })();
 // gallery paddles + dots
 document.querySelectorAll('.gallery').forEach(g=>{
