@@ -33,6 +33,9 @@ function pump(){while(Q.length&&flying<(fastNet?16:4)){let b=0,bs=1e9;const seen
     Q.forEach((q,k)=>{if(!seen.has(q.sec))seen.set(q.sec,inView(q.sec)?0:10);const v=seen.get(q.sec)+q.tier;if(v<bs){bs=v;b=k}});
     const q=Q.splice(b,1)[0];flying++;q.go(()=>{flying--;pump()})}}
 
+// two full-screen products in a row: the second is laid over the end of the first, so one dissolves into the other
+$$('.fullseq').forEach(b=>{const a=b.previousElementSibling;if(a&&a.classList.contains('fullseq')){a.classList.add('ov-out');b.classList.add('ov-in')}});
+
 // scroll sequences
 const seqs=$$('.scrub').map(sec=>{
   const cv=$('canvas',sec),ctx=cv.getContext('2d');
@@ -89,7 +92,7 @@ const seqs=$$('.scrub').map(sec=>{
   // optional opening clip: plays once when the section arrives, ends on the sequence's first frame, clears as you scroll
   const iv=$('video.intro',sec);if(iv){if(RM)iv.style.display='none';else{iv.onerror=()=>iv._off=true;iv.src=base===sec.dataset.seqTall?iv.dataset.srcTall:iv.dataset.src}}
   const caps=$$('.cap',sec).map(c=>({el:c,a:+c.dataset.in,b:+c.dataset.out}));
-  return {sec,cv,iv:RM?null:iv,n,loadAll,size,draw,caps,set i(v){want=v},get i(){return want}};
+  return {sec,cv,full,st:$('.stick',sec),ovIn:sec.classList.contains('ov-in'),ovOut:sec.classList.contains('ov-out'),iv:RM?null:iv,n,loadAll,size,draw,caps,set i(v){want=v},get i(){return want}};
 });
 addEventListener('resize',()=>seqs.forEach(s=>{s.size();s.draw(true)}));
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seqs.find(s=>s.sec===e.target).loadAll()}}),{rootMargin:'150% 0px'});
@@ -100,17 +103,39 @@ const themed=$$('[data-theme]');
 const nav=$('.gnav'),prog=$('.progress');
 const laptopImg=$('.laptop .screen img'),webSec=$('#websites');
 
+const themeOf=s=>s.dataset.theme==='seq'?(s.dataset.lum||'light'):s.dataset.theme;
+const cols={};let pageCol='';
+function colour(s){const v=(s.classList.contains('scrub')&&s.style.getPropertyValue('--seq-bg').trim())||(themeOf(s)==='dark'?'#000000':'#f5f5f7');
+  if(cols[v])return cols[v];let c;
+  if(v[0]==='#'){let h=v.slice(1);if(h.length===3)h=[...h].map(x=>x+x).join('');c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+  else c=v.match(/[0-9.]+/g).slice(0,3).map(Number);
+  return cols[v]=c}
+// between two pinned products: the first fades out, the colour shifts, the next fades in (they never show through each other)
+const ramp=(top,vh,a,b)=>smooth(clamp((-top/vh-a)/(b-a)));
+const mixIn=(top,vh)=>ramp(top,vh,.08,.72);
+
 function frame(){
   const vh=innerHeight,mid=vh*.5,st=scrollY;
   if(prog){const h=document.documentElement.scrollHeight-vh;prog.style.transform=`scaleX(${h>0?st/h:0})`}
-  // theme
-  let theme='light';
-  for(const s of themed){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){theme=s.dataset.theme==='seq'?(s.dataset.lum||'light'):s.dataset.theme;break}}
+  // page colour: every section blends into the next one's colour while it scrolls in, so there is never a line between two backgrounds
+  let theme='light',pc=null;
+  for(const s of themed){const top=s.getBoundingClientRect().top,c=colour(s);
+    if(!pc){pc=c;theme=themeOf(s);continue}
+    const t=s.classList.contains('ov-in')?mixIn(top,vh):smooth(clamp((1-top/vh)/.5));
+    if(t<=0)break;pc=pc.map((v,i)=>v+(c[i]-v)*t);if(t>=.5)theme=themeOf(s)}
+  if(pc){const k=`rgb(${pc.map(Math.round).join()})`;if(k!==pageCol){pageCol=k;document.body.style.backgroundColor=k}}
   document.body.classList.toggle('dark',theme==='dark');
   // sequences
   for(const s of seqs){
     const r=s.sec.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)continue;
-    const p=clamp(-r.top/(r.height-vh));
+    const p=clamp(-r.top/(r.height-(s.ovOut?2:1)*vh));
+    if(s.full){ // dissolve into the next product, or melt into the page colour with a soft edge
+      let o=1,ft=0,fb=0;
+      if(s.ovIn)o=ramp(r.top,vh,.42,.95);else if(r.top>0){const e=clamp((vh*.95-r.top)/(vh*.8));o=smooth(e);ft=(1-e)*70}
+      if(s.ovOut)o*=1-ramp(r.bottom-2*vh,vh,0,.46);else if(r.bottom<vh){const e=clamp((vh-r.bottom)/(vh*.65));o*=1-smooth(e);fb=e*70}
+      s.st.style.opacity=o;s.st.style.visibility=o?'':'hidden';
+      const m=ft||fb?`linear-gradient(180deg,transparent 0,#000 ${ft.toFixed(1)}%,#000 ${(100-fb).toFixed(1)}%,transparent 100%)`:'';
+      if(m!==s.m){s.m=m;s.st.style.webkitMaskImage=s.st.style.maskImage=m}}
     s.i=Math.round(p*(s.n-1));s.draw(false);
     const z=+s.sec.dataset.zoom||0; if(z&&!RM){s.cv.style.transform=`scale(${1+z*(1-smooth(clamp(p*2.2)))})`}
     if(s.iv){const v=s.iv,on=r.top<vh*.4&&r.bottom>vh*.5;
