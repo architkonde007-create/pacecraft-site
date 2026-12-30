@@ -188,7 +188,7 @@ if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolve
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="/js/pc.js?v=16a"></script>
+<script src="/js/pc.js?v=18a"></script>
 <script>
 document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
   let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());

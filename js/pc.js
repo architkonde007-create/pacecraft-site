@@ -1,4 +1,4 @@
-// Pacecraft motion engine v7: scroll-scrubbed sequences, theme switching, reveals, light-up text.
+// Pacecraft motion engine v8: scroll-scrubbed sequences, theme switching, reveals, light-up text.
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -31,9 +31,9 @@ const themed=$$('[data-theme]'),lights=$$('.lightup'),prog=$('.progress');
 function measure(){vh=innerHeight;const y=scrollY;[...themed,...lights].forEach(el=>{const r=el.getBoundingClientRect();geo.set(el,{top:r.top+y,h:r.height})});geo.doc=document.documentElement.scrollHeight;dirty=true}
 
 // one download queue for all scroll frames: the section on screen first, coarse frames before fine ones, nearest frames before far ones.
-// a few at a time until the connection is known to be fast, so films and text are never stuck behind them
+// a few at a time until the connection is known to be fast (then many: the wait is the server's answer time, not the size), so films and text are never stuck behind them
 const Q=[];let flying=0,fastNet=false;
-function pump(){while(Q.length&&flying<(fastNet?12:slowNet?3:6)){let b=0,bs=1e9;
+function pump(){while(Q.length&&flying<(fastNet?32:slowNet?3:6)){let b=0,bs=1e9;
     Q.forEach((q,k)=>{const g=geo.get(q.s.sec),d=g?Math.max(0,g.top-Y-vh,Y-g.top-g.h)/vh:9,v=(d>0?10+Math.min(d,50):0)+(q.tier>9&&!d&&q.i===q.s.want?0:q.tier)+Math.abs(q.i-q.s.want)/q.s.n;if(v<bs){bs=v;b=k}});
     const q=Q.splice(b,1)[0];flying++;q.s.fetch(q.i,q.lite).then(()=>{flying--;q.done&&q.done();pump()})}}
 
@@ -56,13 +56,14 @@ const seqs=$$('.scrub').map(sec=>{
   const blob=new Array(n),lite=new Array(n),lo=new Map(),hi=new Map(),pace=(PACE[base]||[]).length===n?PACE[base]:null; // light half-size frames, sharp frames, and the unpacked ones of each
   const s={sec,cv,n,want:0,p:0,pos:0,v:0,dir:1,near:false,asked:false,stale:true};
   s.at=p=>{if(!pace)return p*(n-1);const t=p*1000;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if(pace[m]<=t)a=m;else b=m}return Math.min(n-1,a+(t-pace[a])/Math.max(1,pace[b]-pace[a]))};
-  // big screens on a fast connection get an extra-sharp set for the movement itself
-  let sharp=base;s.pick=()=>{if('xl' in d&&base===d.seq&&fastNet&&innerWidth*Math.min(devicePixelRatio||1,2)>1700)sharp=base+'-xl'};
+  // the set used for the movement itself follows the real pixels of the screen: normal, 2400 px wide, or true 4K on a 4K-class screen with a strong computer
+  let sharp=base;const need=innerWidth*Math.min(devicePixelRatio||1,2),strong=(navigator.hardwareConcurrency||4)>=8;
+  s.pick=()=>{if(base!==d.seq||!fastNet)return;if(full&&d.seqHd&&need>2600&&strong)sharp=d.seqHd;else if('xl' in d&&need>1700)sharp=base+'-xl'};
   s.fetch=(i,lt,again)=>(lt?lite:blob)[i]?Promise.resolve():fetch(url(lt?base+'-lite':sharp,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{(lt?lite:blob)[i]=b;s.fill()})
     .catch(()=>again?0:new Promise(r=>setTimeout(r,600)).then(()=>s.fetch(i,lt,1)));
   // sharp frames are unpacked ahead of the scroll, in its direction; on a fast flick every 2nd or 3rd one, so they still arrive in time.
   // the light frames stay unpacked behind them, only as a safety net until the sharp ones have been downloaded
-  const step=small||n>120?2:1,MAX=small?26:12;let busy=0;const work=new Set(),stride=()=>Math.max(1,Math.min(6,Math.round(s.v)));
+  const step=small||n>120?2:1,MAX=small?26:12;let busy=0;const work=new Set(),stride=()=>s.v<1.4?1:s.v<3?2:4;
   s.keepLo=i=>i===0||s.near&&(i%step===0||i===n-1||Math.abs(i-s.pos)<=6);
   s.keepHi=i=>{if(!s.near)return false;const k=(i-s.pos)*s.dir,t=stride();return k>=-MAX*.3&&k<=MAX*.7*t};
   const open=(set,src,i,keep,tag)=>{busy++;work.add(tag+i);unpack(src[i]).then(b=>{if(keep(i)){set.set(i,b);s.stale=dirty=true}else b.close&&b.close()},()=>{src[i]=null}).then(()=>{busy--;work.delete(tag+i);s.fill()})};
@@ -79,12 +80,13 @@ const seqs=$$('.scrub').map(sec=>{
     const c=n>120?8:4,co=[],fi=[],all=[];for(let i=0;i<n;i++){all.push(i);(i%c===0||i===n-1?co:fi).push(i)}
     const t0=performance.now();let left=co.length;const add=(l,tier,lite)=>l.forEach(i=>Q.push({s,i,tier,lite}));
     co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>10}s.pick();
-      add(fi,2,true);if(!saver())add(all,fastNet?3:12);pump()}}));pump()};
+      if(fastNet){const t=[1,3,2,3];all.forEach(i=>Q.push({s,i,tier:t[i%4]}));add(fi,8,true)} // fast: sharp frames straight away, every 4th, then every 2nd, then all
+      else{add(fi,2,true);if(!saver())add(all,12)}pump()}}));pump()};
   // 4K: moving uses the light frames; once the scroll rests, the true 4K frame of that exact position fades in on top
   const hdBase=d.seqHd&&base===d.seq?d.seqHd:null;let hdT=0,hd=null;
   s.move=()=>{clearTimeout(hdT);hdT=0;if(hd){hd.remove();hd=null}};
   s.rest=()=>{if(hdT||!hdBase||slowNet||cv.clientWidth*Math.min(devicePixelRatio||1,2)<=cv.width*1.06)return;const i=s.want;
-    hdT=setTimeout(()=>{const im=new Image();im.className='hd';im.alt='';im.src=url(hdBase,i);im.decode().then(()=>{if(!hdT||s.want!==i||s.pos!==i)return;hd=im;im.style.cssText=cv.style.cssText;cv.after(im);im.offsetWidth;im.classList.add('on')}).catch(()=>{})},260)};
+    hdT=setTimeout(()=>{const im=new Image();im.className='hd';im.alt='';im.src=url(hdBase,i);im.decode().then(()=>{if(!hdT||s.want!==i||s.pos!==i)return;hd=im;im.style.cssText=cv.style.cssText;cv.after(im);im.offsetWidth;im.classList.add('on')}).catch(()=>{})},140)};
   // the canvas has the frame's own size and the graphics chip scales it, which is far lighter than painting at screen size
   s.size=()=>{const W=innerWidth,H=cv.parentElement.clientHeight,iw=cv.width,ih=cv.height;s.move();dirty=true;if(full||!s.set)return;
     // card: keep it clear of the side caption (free zone = screen minus caption column)
@@ -93,15 +95,14 @@ const seqs=$$('.scrub').map(sec=>{
     const w=iw*k,h=ih*k;if(x===null)x=(W-w)/2;const y=W<=820?H*.14:(H-h)/2;
     cv.style.cssText=`inset:auto;left:${x}px;top:${y}px;width:${w}px;height:${h}px;max-width:none;border-radius:${Math.min(w,h)*.045}px`};
   let was=false;
-  s.draw=()=>{if(!s.stale)return;const P=s.pos,a=Math.floor(P),b=Math.min(n-1,a+1);let i=-1,j=-1,f=P-a,q=true;
-    if(hi.has(a)&&hi.has(b)&&s.v<1.5){i=a;j=b} // both neighbours are sharp: blend them, so slow scrolling glides
-    else{let e=1e9;hi.forEach((_,k)=>{const x=Math.abs(k-P);if(x<e){e=x;i=k}});j=i;f=0; // otherwise the nearest sharp one, as long as it is close enough
-      if(i<0||e>Math.min(6,(was?1.6:1)*(1+s.v*1.4))){q=false;let x=a,y=b;while(x>0&&!lo.has(x))x--;while(y<n-1&&!lo.has(y))y++;
-        const lx=lo.has(x),ly=lo.has(y);if(!lx&&!ly){if(i<0)return;q=true}else{i=lx?x:y;j=ly?y:i;f=j>i?(P-i)/(j-i):0;if(j-i>2){if(f>.5)i=j;f=0}}}}
+  // always one single frame, never a mix of two (a mix looks like a soft double image); a sharp one is preferred even if it is a frame or two away
+  s.draw=()=>{if(!s.stale)return;const P=s.pos;let i=-1,e=1e9,q=true;
+    hi.forEach((_,k)=>{const x=Math.abs(k-P);if(x<e){e=x;i=k}});
+    if(i<0||e>Math.min(8,(was?1.6:1)*(2.1+s.v*1.4))){let l=-1,x=1e9;lo.forEach((_,k)=>{const y=Math.abs(k-P);if(y<x){x=y;l=k}});if(l>=0){i=l;q=false}else if(i<0)return}
     const S=q?hi:lo,A=S.get(i),z=q?1:2,w=(A.naturalWidth||A.width)*z,h=(A.naturalHeight||A.height)*z;
     if(!s.set||q&&w>cv.width){s.set=true;cv.width=w;cv.height=h;if(!full)s.size()}const W=cv.width,H=cv.height;
-    ctx.drawImage(A,0,0,W,H);if(f>.04){ctx.globalAlpha=f;ctx.drawImage(S.get(j),0,0,W,H);ctx.globalAlpha=1}
-    was=q;cv._at=f>.04?P:i;cv._hq=q;s.stale=false};
+    if(cv._at!==i||cv._hq!==q||cv._w!==W)ctx.drawImage(A,0,0,W,H);cv._w=W;
+    was=q;cv._at=i;cv._hq=q;s.stale=false};
   // optional opening clip: plays once when the section arrives, ends on the sequence's first frame, clears as you scroll
   const iv=$('video.intro',sec);if(iv){if(RM)iv.style.display='none';else{iv.onerror=()=>iv._off=true;iv.src=base===d.seqTall?iv.dataset.srcTall:iv.dataset.src}}
   s.iv=RM?null:iv;s.caps=$$('.cap',sec).map(c=>({el:c,a:+c.dataset.in,b:+c.dataset.out,side:c.classList.contains('left')||c.classList.contains('right'),o:-1}));
@@ -122,7 +123,7 @@ function frame(now){
   if(t!==theme){theme=t;document.body.classList.toggle('dark',t==='dark')}
   for(const s of seqs){
     const g=geo.get(s.sec),top=g.top-Y,bot=top+g.h,near=bot>-vh&&top<vh*2;
-    if(top<vh*(fastNet?6:5)&&bot>-vh*1.5)s.ask();
+    if(top<vh*(fastNet?12:5)&&bot>-vh*1.5)s.ask();
     if(near!==s.near){s.near=near;s.fill()}
     if(!near)continue;
     const P=clamp(-top/(g.h-vh)),w=Math.round(s.at(P)),on=bot>0&&top<vh;
