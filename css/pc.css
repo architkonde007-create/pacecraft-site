@@ -334,3 +334,6 @@ sup.tc{font-size:.42em;font-weight:600;vertical-align:super;margin-left:2px;colo
 @media(prefers-reduced-motion:reduce){.shot img,.shot span{transition:none}.lb[open]{animation:none}}
 
 .fullseq.clear.w .stick{background:#ebebeb}
+/* short windows (a phone on its side, a small browser window): fit the picture between the top bar and the caption, so neither touches the product */
+@media(max-height:620px) and (min-aspect-ratio:16/10){.fullseq.clear canvas,.fullseq.clear img.hd{inset:44px 0 auto;height:calc(100% - 104px)}
+.fullseq.clear:not(.w) .stick{background:linear-gradient(180deg,rgb(218,218,218) 44px,rgb(228,228,228) 42%,rgb(212,212,212) calc(100% - 60px))}}
