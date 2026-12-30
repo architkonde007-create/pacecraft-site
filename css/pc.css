@@ -332,3 +332,5 @@ sup.tc{font-size:.42em;font-weight:600;vertical-align:super;margin-left:2px;colo
 .lb .lp{left:20px;top:calc(50% - 48px)}.lb .ln{right:20px;top:calc(50% - 48px)}.lb .lx{right:20px;top:18px}
 @media(max-width:820px){.lb .lp,.lb .ln{top:auto;bottom:62px}.lb .lp{left:calc(50% - 56px)}.lb .ln{right:calc(50% - 56px)}.lbar{left:20px;right:20px}}
 @media(prefers-reduced-motion:reduce){.shot img,.shot span{transition:none}.lb[open]{animation:none}}
+
+.fullseq.clear.w .stick{background:#ebebeb}
