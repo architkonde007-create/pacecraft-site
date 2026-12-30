@@ -23,7 +23,8 @@ function mbps(from){const e=performance.getEntriesByType('resource').filter(r=>r
   let b=0,t=0,end=0;e.forEach(r=>{b+=r.encodedBodySize;t+=Math.max(0,r.responseEnd-Math.max(end,r.responseStart||r.startTime));end=Math.max(end,r.responseEnd)});return b>150000?b*8/Math.max(t,1)/1000:null}
 const saver=()=>{const c=navigator.connection;return !!c&&c.saveData};
 performance.setResourceTimingBufferSize&&performance.setResourceTimingBufferSize(3000);
-let slowNet=saver()||/2g|3g/.test((navigator.connection||{}).effectiveType||''); // browser's guess, until measured
+// browser's guess, until measured. its "3g" label only means that servers answer slowly, so the estimated download speed counts, not the label
+let slowNet=(c=>saver()||/2g/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<1.5))(navigator.connection||{});
 
 // page geometry is measured once and reused, so scrolling never has to wait for a layout
 let vh=innerHeight,Y=scrollY,dirty=true;const geo=new Map();
@@ -61,7 +62,7 @@ const seqs=$$('.scrub').map(sec=>{
   s.at=p=>{if(!pace)return p*(n-1);const t=p*1000;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if(pace[m]<=t)a=m;else b=m}return Math.min(n-1,a+(t-pace[a])/Math.max(1,pace[b]-pace[a]))};
   // the set used for the movement itself follows the real pixels of the screen: phone, up to 2400 px wide, or true 4K on a 4K-class screen with a strong computer
   let sharp=base,ext='webp';const need=innerWidth*Math.min(devicePixelRatio||1,2),strong=(navigator.hardwareConcurrency||4)>=8,tall=!!d.seqTall&&base===d.seqTall;
-  s.pick=a=>{if(a&&'av' in d&&!(tall&&d.av==='wide')){ext='avif';sharp=base+(tall?'-a':need>2600&&strong&&!slowNet?'-a4':'-a2')}
+  s.pick=a=>{if(a&&'av' in d&&!(tall&&d.av==='wide')){ext='avif';sharp=base+(tall?'-a':d.av!=='one'&&need>2600&&strong&&!slowNet?'-a4':'-a2')}
     else if(!tall&&fastNet&&'xl' in d&&need>1700)sharp=base+'-xl'};
   s.fetch=(i,lt,again)=>(lt?lite:blob)[i]?Promise.resolve():fetch(lt?url(base+'-lite',i):url(sharp,i,ext)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{(lt?lite:blob)[i]=b;s.fill()})
     .catch(()=>again?0:new Promise(r=>setTimeout(r,600)).then(()=>s.fetch(i,lt,1)));
@@ -83,9 +84,10 @@ const seqs=$$('.scrub').map(sec=>{
     // light frames first, about 25 evenly spaced ones so it moves at once, then all in between; the sharp ones follow (data-saver mode stays on the light ones)
     const c=n>120?8:4,co=[],fi=[],all=[];for(let i=0;i<n;i++){all.push(i);(i%c===0||i===n-1?co:fi).push(i)}
     const t0=performance.now();let left=co.length;const add=(l,tier,lite)=>l.forEach(i=>Q.push({s,i,tier,lite}));
-    co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>4}
+    const first=s===seqs[0]&&!slowNet;if(first)avif.then(a=>{s.pick(a);all.forEach(i=>i%4||Q.push({s,i,tier:.5}));pump()}); // the first section is on screen within seconds: do not wait for the speed check
+    co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);s.mbps=m;sec.dataset.mbps=m&&m.toFixed(1);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>4}
 avif.then(a=>{s.pick(a);
-        if(!slowNet){const t=[1,3,2,3];all.forEach(i=>Q.push({s,i,tier:t[i%4]}))} // normal speed: sharp frames straight away, every 4th, then every 2nd, then all
+        if(!slowNet){const t=[1,3,2,3];all.forEach(i=>first&&!(i%4)||Q.push({s,i,tier:t[i%4]}))} // normal speed: sharp frames straight away, every 4th, then every 2nd, then all
         else{add(fi,2,true);if(!saver())add(all,12)}pump()});pump()}}));pump()};
   // 4K: moving uses the light frames; once the scroll rests, the true 4K frame of that exact position fades in on top
   const hdBase=d.seqHd&&base===d.seq?d.seqHd:null;let hdT=0,hd=null;

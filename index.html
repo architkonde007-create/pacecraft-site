@@ -62,7 +62,7 @@
 </section>
 
 <!-- TUMBLER: comes apart as you scroll -->
-<section class="scrub" data-theme="dark" data-card data-seq="/work/tumbler" data-seq-hd="/work/tumbler-4k" data-count="72" data-scale=".88" data-dx=".17" style="--len:300vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:#86868b">
+<section class="scrub" data-theme="dark" data-card data-av="one" data-seq="/work/tumbler" data-seq-hd="/work/tumbler-4k" data-count="72" data-scale=".88" data-dx=".17" style="--len:300vh;--seq-bg:#000;--seq-ink:#f5f5f7;--seq-ink2:#86868b">
   <div class="stick">
     <canvas aria-label="The tumbler coming apart into body, seal, lid, insert and spout as you scroll" role="img"></canvas>
     <div class="cap left" data-in=".02" data-out=".36"><span class="eyebrow">Tavro · tumbler</span><h2 class="h1">One product.</h2></div>
@@ -228,7 +228,7 @@ if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolve
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="js/pc.js?v=19a"></script>
+<script src="js/pc.js?v=20a"></script>
 <script>
 document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
   let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());
