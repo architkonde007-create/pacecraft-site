@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/pc.css?v=10a">
+<link rel="stylesheet" href="/css/pc.css?v=11c">
 </head>
 <body>
 <div class="progress"></div>
@@ -22,6 +22,7 @@
   <ul>
     <li><a href="/#work">Work</a></li>
     <li><a href="/renders/">Renders</a></li>
+    <li><a href="/gallery/">Gallery</a></li>
     <li><a href="#pricing">Pricing</a></li>
   </ul>
   <a class="pill sm" href="#contact">Get a quote</a>
@@ -33,7 +34,7 @@
     <span class="eyebrow fade">Pacecraft Renders</span>
     <h1 class="h-hero"><span class="line"><span>Product images</span></span><span class="line"><span><span class="accent">without the shoot.</span></span></span></h1>
     <p class="lead sub fade">Photoreal 3D renders for brands: hero shots, close-ups, technical views, white-background images for Amazon and Flipkart, every colour variant, and turntable videos. All from one model of your product.</p>
-    <div class="cta-row fade"><a class="pill" href="#contact">Send us your product</a><a class="link" href="#gallery">See the work</a></div>
+    <div class="cta-row fade"><a class="pill" href="#contact">Send us your product</a><a class="link" href="/gallery/">See the work</a></div>
   </div>
 </section>
 
@@ -49,6 +50,7 @@
     <figure class="gitem tall lightcap"><img src="/work/stills/skate.jpg" alt="Underside of the concept electric skateboard" width="1800" height="1800"><figcaption>Kiro<span>Technical view · concept e-skateboard</span></figcaption></figure>
   </div>
   <div class="gctrl"><button class="prev" aria-label="Previous">‹</button><div class="gdots"></div><button class="next" aria-label="Next">›</button></div>
+  <p class="center" style="margin-top:26px"><a class="link" href="/gallery/">Open the full gallery</a></p>
 </section>
 
 <!-- TUMBLER: launch film -->
@@ -79,7 +81,7 @@
   </div>
 </section>
 
-<section class="scrub fullseq lit" data-theme="light" data-full data-seq="/work/full/watch" data-seq-hd="/work/full/watch-4k" data-seq-tall="/work/full/watch-tall" data-count="96" style="--len:360vh;--seq-bg:#e6e6ea;--seq-ink:#1d1d1f;--seq-ink2:rgba(29,29,31,.68)">
+<section class="scrub fullseq deep" data-theme="dark" data-full data-v="2" data-seq="/work/full/watch" data-seq-hd="/work/full/watch-4k" data-seq-tall="/work/full/watch-tall" data-count="96" style="--len:360vh;--seq-bg:#141a22;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
   <div class="stick">
     <canvas aria-label="The Nauktis skeleton watch, its movement visible through the dial, turning as you scroll" role="img"></canvas>
     <div class="cap bot" data-in="-1" data-out=".3"><span class="eyebrow">Nauktis · skeleton watch concept</span><h2 class="h1">Every edge, rendered.</h2></div>
@@ -179,14 +181,14 @@
 </section>
 </main>
 
-<footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/">Home</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
+<footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/">Home</a> · <a href="/gallery/">Gallery</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
 <script>
 (function(){var q=new URLSearchParams(location.search).get('cur'),c;
 if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=/Kolkata|Calcutta/.test(tz)?'inr':'usd'}
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="/js/pc.js?v=7a"></script>
+<script src="/js/pc.js?v=12a"></script>
 <script>
 document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
   let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());

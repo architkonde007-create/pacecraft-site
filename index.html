@@ -17,8 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="work/watch/000.webp">
-<link rel="stylesheet" href="css/pc.css?v=10a">
+<link rel="stylesheet" href="css/pc.css?v=11c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://pacecraftweb.com/#site","url":"https://pacecraftweb.com/","name":"Pacecraft"},
@@ -32,6 +31,7 @@
   <ul>
     <li><a href="#work">Work</a></li>
     <li><a href="/renders/">Renders</a></li>
+    <li><a href="/gallery/">Gallery</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -82,7 +82,7 @@
 </section>
 
 <!-- WATCH: scroll-scrubbed turntable -->
-<section class="scrub fullseq lit" data-theme="light" data-full data-seq="/work/full/watch" data-seq-hd="/work/full/watch-4k" data-seq-tall="/work/full/watch-tall" data-count="96" style="--len:360vh;--seq-bg:#e6e6ea;--seq-ink:#1d1d1f;--seq-ink2:rgba(29,29,31,.68)">
+<section class="scrub fullseq deep" data-theme="dark" data-full data-v="2" data-seq="/work/full/watch" data-seq-hd="/work/full/watch-4k" data-seq-tall="/work/full/watch-tall" data-count="96" style="--len:360vh;--seq-bg:#141a22;--seq-ink:#f5f5f7;--seq-ink2:rgba(245,245,247,.78)">
   <div class="stick">
     <canvas aria-label="The Nauktis skeleton watch, its movement visible through the dial, turning as you scroll" role="img"></canvas>
     <div class="cap bot" data-in="-1" data-out=".3"><span class="eyebrow">Nauktis · skeleton watch concept</span><h2 class="h1">Every edge, rendered.</h2></div>
@@ -160,7 +160,7 @@
       <div class="tile third rv" style="--d:1"><div class="tx"><p>Renders from</p></div><div class="num"><span data-inr="₹15,000" data-usd="$249">₹15,000</span><sup class="tc">*</sup></div></div>
       <div class="tile third rv" style="--d:2"><div class="tx"><p>Photoshoots needed</p></div><div class="num">0</div></div>
     </div>
-    <p class="center rv" style="margin-top:40px"><a class="link" href="/renders/">See all renders</a></p>
+    <p class="center rv" style="margin-top:40px"><a class="link" href="/gallery/">See the stills gallery</a></p>
   </div>
 </section>
 
@@ -221,14 +221,14 @@
 </section>
 </main>
 
-<footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/renders/">Renders</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
+<footer data-theme="dark"><div class="wrap in"><span>© 2026 Pacecraft. Products shown are concept designs, modelled and rendered by Pacecraft.</span><span><a href="/renders/">Renders</a> · <a href="/gallery/">Gallery</a> · <a href="mailto:hello@pacecraftweb.com">hello@pacecraftweb.com</a></span></div></footer>
 <script>
 (function(){var q=new URLSearchParams(location.search).get('cur'),c;
 if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=/Kolkata|Calcutta/.test(tz)?'inr':'usd'}
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="js/pc.js?v=7a"></script>
+<script src="js/pc.js?v=12a"></script>
 <script>
 document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
   let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());
