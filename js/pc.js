@@ -1,4 +1,4 @@
-// Pacecraft motion engine v8: scroll-scrubbed sequences, theme switching, reveals, light-up text.
+// Pacecraft motion engine v9: scroll-scrubbed sequences, theme switching, reveals, light-up text.
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -30,11 +30,14 @@ let vh=innerHeight,Y=scrollY,dirty=true;const geo=new Map();
 const themed=$$('[data-theme]'),lights=$$('.lightup'),prog=$('.progress');
 function measure(){vh=innerHeight;const y=scrollY;[...themed,...lights].forEach(el=>{const r=el.getBoundingClientRect();geo.set(el,{top:r.top+y,h:r.height})});geo.doc=document.documentElement.scrollHeight;dirty=true}
 
-// one download queue for all scroll frames: the section on screen first, coarse frames before fine ones, nearest frames before far ones.
+// AVIF frames keep the same detail at less than half the size; older browsers get the WebP ones
+const avif=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i.width>0);i.onerror=()=>ok(false);i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAFwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAH21kYXQSAAoFGAA2BCAyDBgACiiihAAAsBNLeA=='});
+
+// one download queue for all scroll frames: the section on screen first, then a sharp first set (every 4th frame) for the next sections, then everything in between, nearest first.
 // a few at a time until the connection is known to be fast (then many: the wait is the server's answer time, not the size), so films and text are never stuck behind them
 const Q=[];let flying=0,fastNet=false;
 function pump(){while(Q.length&&flying<(fastNet?32:slowNet?3:6)){let b=0,bs=1e9;
-    Q.forEach((q,k)=>{const g=geo.get(q.s.sec),d=g?Math.max(0,g.top-Y-vh,Y-g.top-g.h)/vh:9,v=(d>0?10+Math.min(d,50):0)+(q.tier>9&&!d&&q.i===q.s.want?0:q.tier)+Math.abs(q.i-q.s.want)/q.s.n;if(v<bs){bs=v;b=k}});
+    Q.forEach((q,k)=>{const g=geo.get(q.s.sec),d=g?Math.max(0,g.top-Y-vh,Y-g.top-g.h)/vh:9,v=(d>0?(q.tier<2?3:70)+Math.min(d,60)*(q.tier<2?.1:1):q.tier===3?10:0)+(q.tier>9&&!d&&q.i===q.s.want?0:q.tier)+Math.abs(q.i-q.s.want)/q.s.n;if(v<bs){bs=v;b=k}});
     const q=Q.splice(b,1)[0];flying++;q.s.fetch(q.i,q.lite).then(()=>{flying--;q.done&&q.done();pump()})}}
 
 // pictures are unpacked in background threads (Safari would otherwise do it on the page's own thread and stutter); falls back to the page itself
@@ -52,14 +55,15 @@ const PACE={"/work/tumbler":[0,7,14,21,28,35,43,51,60,70,80,93,106,120,136,152,1
 const seqs=$$('.scrub').map(sec=>{
   const cv=$('canvas',sec),d=sec.dataset,full='full' in d,ctx=cv.getContext('2d',{alpha:false});
   const n=+d.count,base=d.seqTall&&innerWidth<innerHeight*.8?d.seqTall:d.seq,ver=d.v?'?v='+d.v:'';
-  const url=(b,i)=>`${b}/${String(i).padStart(3,'0')}.webp${ver}`;
+  const url=(b,i,x)=>`${b}/${String(i).padStart(3,'0')}.${x||'webp'}${ver}`;
   const blob=new Array(n),lite=new Array(n),lo=new Map(),hi=new Map(),pace=(PACE[base]||[]).length===n?PACE[base]:null; // light half-size frames, sharp frames, and the unpacked ones of each
   const s={sec,cv,n,want:0,p:0,pos:0,v:0,dir:1,near:false,asked:false,stale:true};
   s.at=p=>{if(!pace)return p*(n-1);const t=p*1000;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if(pace[m]<=t)a=m;else b=m}return Math.min(n-1,a+(t-pace[a])/Math.max(1,pace[b]-pace[a]))};
-  // the set used for the movement itself follows the real pixels of the screen: normal, 2400 px wide, or true 4K on a 4K-class screen with a strong computer
-  let sharp=base;const need=innerWidth*Math.min(devicePixelRatio||1,2),strong=(navigator.hardwareConcurrency||4)>=8;
-  s.pick=()=>{if(base!==d.seq||!fastNet)return;if(full&&d.seqHd&&need>2600&&strong)sharp=d.seqHd;else if('xl' in d&&need>1700)sharp=base+'-xl'};
-  s.fetch=(i,lt,again)=>(lt?lite:blob)[i]?Promise.resolve():fetch(url(lt?base+'-lite':sharp,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{(lt?lite:blob)[i]=b;s.fill()})
+  // the set used for the movement itself follows the real pixels of the screen: phone, up to 2400 px wide, or true 4K on a 4K-class screen with a strong computer
+  let sharp=base,ext='webp';const need=innerWidth*Math.min(devicePixelRatio||1,2),strong=(navigator.hardwareConcurrency||4)>=8,tall=!!d.seqTall&&base===d.seqTall;
+  s.pick=a=>{if(a&&'av' in d&&!(tall&&d.av==='wide')){ext='avif';sharp=base+(tall?'-a':need>2600&&strong&&!slowNet?'-a4':'-a2')}
+    else if(!tall&&fastNet&&'xl' in d&&need>1700)sharp=base+'-xl'};
+  s.fetch=(i,lt,again)=>(lt?lite:blob)[i]?Promise.resolve():fetch(lt?url(base+'-lite',i):url(sharp,i,ext)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{(lt?lite:blob)[i]=b;s.fill()})
     .catch(()=>again?0:new Promise(r=>setTimeout(r,600)).then(()=>s.fetch(i,lt,1)));
   // sharp frames are unpacked ahead of the scroll, in its direction; on a fast flick every 2nd or 3rd one, so they still arrive in time.
   // the light frames stay unpacked behind them, only as a safety net until the sharp ones have been downloaded
@@ -79,9 +83,10 @@ const seqs=$$('.scrub').map(sec=>{
     // light frames first, about 25 evenly spaced ones so it moves at once, then all in between; the sharp ones follow (data-saver mode stays on the light ones)
     const c=n>120?8:4,co=[],fi=[],all=[];for(let i=0;i<n;i++){all.push(i);(i%c===0||i===n-1?co:fi).push(i)}
     const t0=performance.now();let left=co.length;const add=(l,tier,lite)=>l.forEach(i=>Q.push({s,i,tier,lite}));
-    co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>10}s.pick();
-      if(fastNet){const t=[1,3,2,3];all.forEach(i=>Q.push({s,i,tier:t[i%4]}));add(fi,8,true)} // fast: sharp frames straight away, every 4th, then every 2nd, then all
-      else{add(fi,2,true);if(!saver())add(all,12)}pump()}}));pump()};
+    co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>4}
+avif.then(a=>{s.pick(a);
+        if(!slowNet){const t=[1,3,2,3];all.forEach(i=>Q.push({s,i,tier:t[i%4]}))} // normal speed: sharp frames straight away, every 4th, then every 2nd, then all
+        else{add(fi,2,true);if(!saver())add(all,12)}pump()});pump()}}));pump()};
   // 4K: moving uses the light frames; once the scroll rests, the true 4K frame of that exact position fades in on top
   const hdBase=d.seqHd&&base===d.seq?d.seqHd:null;let hdT=0,hd=null;
   s.move=()=>{clearTimeout(hdT);hdT=0;if(hd){hd.remove();hd=null}};
@@ -123,7 +128,7 @@ function frame(now){
   if(t!==theme){theme=t;document.body.classList.toggle('dark',t==='dark')}
   for(const s of seqs){
     const g=geo.get(s.sec),top=g.top-Y,bot=top+g.h,near=bot>-vh&&top<vh*2;
-    if(top<vh*(fastNet?12:5)&&bot>-vh*1.5)s.ask();
+    if(top<vh*(fastNet?60:5)&&bot>-vh*1.5)s.ask();
     if(near!==s.near){s.near=near;s.fill()}
     if(!near)continue;
     const P=clamp(-top/(g.h-vh)),w=Math.round(s.at(P)),on=bot>0&&top<vh;
