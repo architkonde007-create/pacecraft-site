@@ -293,3 +293,6 @@ sup.tc{font-size:.42em;font-weight:600;vertical-align:super;margin-left:2px;colo
 /* light, full-frame sequences: same layout as .fullseq, dark text on a pale fade */
 .fullseq.lit .stick::after{height:36%;background:linear-gradient(0deg,rgba(var(--haze,226,226,231),.96) 0,rgba(var(--haze,226,226,231),.88) 42%,rgba(var(--haze,226,226,231),.5) 72%,rgba(var(--haze,226,226,231),0))}
 .fullseq .cap .h1,.fullseq .cap .lead{text-wrap:balance}
+
+/* menu links stop with the heading clear of the top bar */
+#how,#pricing,#faq{scroll-margin-top:110px}
