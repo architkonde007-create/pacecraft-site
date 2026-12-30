@@ -1,4 +1,4 @@
-// Pacecraft motion engine v5: scroll-scrubbed sequences, theme switching, reveals, light-up text.
+// Pacecraft motion engine v6: scroll-scrubbed sequences, theme switching, reveals, light-up text.
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -37,34 +37,46 @@ function pump(){while(Q.length&&flying<(fastNet?12:slowNet?3:6)){let b=0,bs=1e9;
     Q.forEach((q,k)=>{const g=geo.get(q.s.sec),d=g?Math.max(0,g.top-Y-vh,Y-g.top-g.h)/vh:9,v=(d>0?10+Math.min(d,50):0)+(q.tier>9&&!d&&q.i===q.s.want?0:q.tier)+Math.abs(q.i-q.s.want)/q.s.n;if(v<bs){bs=v;b=k}});
     const q=Q.splice(b,1)[0];flying++;q.s.fetch(q.i,q.lite).then(()=>{flying--;q.done&&q.done();pump()})}}
 
-// pictures are unpacked off the main thread, so scrolling is never held up
-const unpack=window.createImageBitmap?b=>createImageBitmap(b):b=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(b);im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),0)};im.onerror=no;im.src=u});
-const small=innerWidth<=820,AHEAD=small?8:12,BACK=small?3:5,KEEP=small?16:8;
+// pictures are unpacked in background threads (Safari would otherwise do it on the page's own thread and stutter); falls back to the page itself
+const plain=window.createImageBitmap?b=>createImageBitmap(b):b=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(b);im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),0)};im.onerror=no;im.src=u});
+const crew=[],jobs=new Map();let jid=0,turn=0;
+if(window.createImageBitmap&&window.Worker)try{const u=URL.createObjectURL(new Blob(['onmessage=async e=>{const[i,b]=e.data;try{const m=await createImageBitmap(b);postMessage([i,m],[m])}catch(x){postMessage([i])}}'],{type:'text/javascript'}));
+  for(let k=0;k<2;k++){const w=new Worker(u);w.onmessage=e=>{const j=jobs.get(e.data[0]);jobs.delete(e.data[0]);if(j)e.data[1]?j.ok(e.data[1]):plain(j.b).then(j.ok,j.no)};
+    w.onerror=()=>{crew.length=0;const l=[...jobs.values()];jobs.clear();l.forEach(j=>plain(j.b).then(j.ok,j.no))};crew.push(w)}}catch(e){}
+const unpack=b=>crew.length?new Promise((ok,no)=>{jobs.set(++jid,{b,ok,no});crew[turn++%crew.length].postMessage([jid,b])}):plain(b);
+const small=innerWidth<=820;
+// where in the scroll each frame belongs (per mille), from how much the picture really changes, so equal scrolling gives equal movement and no stretch stands still
+const PACE={"/work/tumbler":[0,7,14,21,28,35,43,51,60,70,80,93,106,120,136,152,170,189,209,230,251,273,296,319,343,367,393,420,446,472,498,523,548,573,596,619,640,661,680,699,716,732,748,762,776,789,801,813,824,834,844,853,862,870,879,887,895,903,911,918,926,933,940,947,954,961,968,974,981,987,994,1000],"/work/moniolith-reveal":[0,2,4,7,9,11,13,15,18,21,24,26,29,32,36,39,43,47,52,56,61,66,71,76,81,86,91,95,100,105,110,114,118,122,126,130,134,138,141,145,147,150,153,155,158,161,164,168,172,177,182,188,195,202,209,216,224,232,240,249,257,265,275,284,293,303,312,321,331,341,350,360,370,379,389,398,406,415,423,431,438,445,452,457,462,467,471,475,479,482,485,488,491,493,496,498,500,502,504,507,509,513,516,519,522,526,530,535,540,546,551,557,564,571,578,585,593,599,604,611,617,623,628,633,640,646,652,658,664,670,675,681,686,691,697,702,707,712,716,720,723,726,729,732,735,737,739,742,744,747,750,753,757,761,765,769,774,779,785,790,796,802,808,815,821,828,835,842,849,856,863,871,878,886,893,900,908,915,922,929,936,942,948,954,960,965,970,974,978,982,985,988,991,993,996,998,1000],"/work/moniolith-reveal-tall":[0,3,6,10,12,15,17,22,27,30,34,37,42,46,49,53,59,66,71,76,80,85,91,96,104,111,117,122,128,134,141,148,153,159,165,171,175,178,182,187,191,194,199,202,205,208,211,215,219,223,230,235,241,249,255,262,269,276,283,291,298,307,315,322,331,340,348,356,365,373,382,391,402,412,421,431,438,447,456,464,470,476,481,486,490,494,499,504,509,512,515,518,520,522,525,527,529,532,534,537,539,542,545,548,551,556,561,566,571,577,584,588,595,603,609,615,620,625,629,635,639,643,649,653,658,662,667,671,676,680,684,689,695,703,709,712,716,719,723,726,729,733,737,739,742,745,747,751,754,758,762,766,769,774,777,783,788,793,798,802,807,812,816,823,829,834,839,845,851,857,863,869,876,882,889,896,903,910,917,924,931,937,943,949,954,960,966,970,975,979,982,986,989,992,994,997,1000],"/work/full/watch":[0,5,9,14,19,24,29,35,41,48,55,63,71,80,90,100,111,122,134,145,157,170,183,197,211,227,242,258,274,289,305,321,338,354,371,388,405,422,439,457,475,492,510,528,546,563,581,599,618,635,652,668,683,699,715,730,745,758,771,783,796,809,820,831,841,850,859,867,876,883,890,896,902,908,913,918,922,927,932,936,940,944,949,953,957,961,965,969,973,977,981,985,988,992,996,1000],"/work/full/watch-tall":[0,6,11,17,23,28,35,41,48,56,64,72,81,91,101,111,122,134,146,158,170,183,196,210,224,239,254,270,285,299,314,329,344,359,374,389,404,420,435,451,466,482,498,514,529,545,561,577,594,611,626,641,656,671,686,702,716,729,741,754,767,780,792,803,814,824,833,843,852,861,869,876,883,889,895,901,907,912,918,923,928,933,938,943,948,953,958,963,968,972,977,982,986,991,995,1000],"/work/full/movement":[0,6,12,19,25,32,39,46,53,61,69,77,84,93,101,109,117,126,135,143,152,162,171,180,190,200,210,220,231,241,252,263,274,285,296,308,320,332,344,356,368,380,393,405,418,431,444,456,469,482,495,508,521,533,546,559,571,584,596,608,620,632,644,656,668,680,691,703,714,725,737,748,759,770,781,791,802,813,823,834,845,855,866,876,887,897,907,918,928,938,948,959,969,979,990,1000],"/work/full/movement-tall":[0,6,12,19,25,31,38,45,52,60,67,75,83,90,98,106,115,123,131,140,149,158,167,176,185,195,204,214,224,234,245,255,266,277,288,299,310,322,333,345,357,369,381,393,406,418,431,443,456,469,481,494,507,519,532,545,557,570,582,595,607,619,632,644,656,668,680,691,703,715,726,738,749,761,772,783,794,805,817,828,838,849,860,871,882,893,903,914,925,936,946,957,968,979,989,1000],"/work/full/skate":[0,9,19,27,36,44,53,61,69,77,85,92,100,109,117,125,134,142,151,161,170,180,190,200,211,221,233,244,256,268,281,293,306,319,332,346,360,374,388,403,418,433,449,465,481,497,514,530,546,561,577,592,608,622,637,651,665,679,692,705,717,730,741,753,764,775,786,796,806,816,826,835,844,853,862,870,878,886,893,900,907,913,920,926,932,938,944,950,956,963,969,975,981,987,994,1000],"/work/full/skate-tall":[0,11,21,31,41,51,60,70,79,88,98,108,118,128,138,149,159,170,181,192,204,216,228,241,253,267,281,295,309,324,338,352,367,381,396,411,425,440,454,468,483,497,511,525,539,553,567,581,594,608,621,634,647,659,672,684,696,707,719,729,740,751,761,771,780,790,799,808,817,826,834,843,851,859,867,874,882,889,896,902,909,915,921,927,933,939,945,951,957,963,969,975,982,988,994,1000],"/work/full/gyro":[0,5,10,15,21,27,34,41,49,58,67,77,87,97,108,119,131,143,155,168,181,195,209,224,239,255,271,287,303,320,338,355,373,391,408,425,442,458,474,490,506,521,536,551,565,580,594,609,624,639,653,667,681,694,708,721,733,746,759,771,783,794,804,814,824,834,843,852,860,868,875,882,889,896,902,908,913,919,924,929,934,938,943,947,952,956,960,965,969,974,978,983,987,991,996,1000],"/work/full/gyro-tall":[0,4,8,13,18,23,29,35,42,49,57,66,75,84,94,105,116,128,139,152,165,178,192,206,220,235,250,266,282,299,316,333,351,369,386,404,422,440,458,476,494,513,531,549,566,583,600,616,632,647,662,676,690,703,716,729,741,753,765,776,787,797,807,817,827,836,844,853,860,868,875,882,889,896,902,908,913,919,924,929,934,939,944,948,953,957,962,966,970,975,979,983,988,992,996,1000]};
 
 // scroll sequences
 const seqs=$$('.scrub').map(sec=>{
   const cv=$('canvas',sec),d=sec.dataset,full='full' in d,ctx=cv.getContext('2d',{alpha:false});
   const n=+d.count,base=d.seqTall&&innerWidth<innerHeight*.8?d.seqTall:d.seq,ver=d.v?'?v='+d.v:'';
   const url=(b,i)=>`${b}/${String(i).padStart(3,'0')}.webp${ver}`;
-  const blob=new Array(n),bmp=new Map(),busy=new Set(); // blob[i].lite marks the light half-size version
-  const s={sec,cv,n,want:0,pos:0,dir:1,near:false,asked:false,stale:true};
-  s.fetch=(i,lite,again)=>blob[i]&&(lite||!blob[i].lite)?Promise.resolve():fetch(url(lite?base+'-lite':base,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(blob[i]&&lite)return;b.lite=!!lite;blob[i]=b;s.fill()})
-    .catch(()=>again?0:new Promise(r=>setTimeout(r,600)).then(()=>s.fetch(i,lite,1)));
-  // which frames stay unpacked: the ones around the scroll position (more in the direction of travel) plus a sparse set for big jumps
-  s.keep=i=>{if(i===0)return true;if(!s.near)return false;const k=(i-Math.round(s.pos))*s.dir;return (k>=-BACK&&k<=AHEAD)||Math.abs(i-s.want)<=2||i%KEEP===0||i===n-1};
+  const blob=new Array(n),lite=new Array(n),lo=new Map(),hi=new Map(),pace=(PACE[base]||[]).length===n?PACE[base]:null; // light half-size frames, sharp frames, and the unpacked ones of each
+  const s={sec,cv,n,want:0,p:0,pos:0,v:0,dir:1,near:false,asked:false,stale:true};
+  s.at=p=>{if(!pace)return p*(n-1);const t=p*1000;let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if(pace[m]<=t)a=m;else b=m}return Math.min(n-1,a+(t-pace[a])/Math.max(1,pace[b]-pace[a]))};
+  s.fetch=(i,lt,again)=>(lt?lite:blob)[i]?Promise.resolve():fetch(url(lt?base+'-lite':base,i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{(lt?lite:blob)[i]=b;s.fill()})
+    .catch(()=>again?0:new Promise(r=>setTimeout(r,600)).then(()=>s.fetch(i,lt,1)));
+  // while a section is near, its light frames all stay unpacked, so even a hard flick always has the right picture ready;
+  // sharp frames are unpacked only around the current position, once the scroll slows down
+  const step=small||n>120?2:1;let busy=0;const work=new Set();
+  s.keepLo=i=>i===0||s.near&&(i%step===0||i===n-1||Math.abs(i-s.pos)<=12);
+  s.keepHi=i=>{if(!s.near)return false;const k=(i-Math.round(s.pos))*s.dir;return k>=-2&&k<=(small?4:6)||i===s.want};
+  const open=(set,src,i,keep,tag)=>{busy++;work.add(tag+i);unpack(src[i]).then(b=>{if(keep(i)){set.set(i,b);s.stale=dirty=true}else b.close&&b.close()},()=>{src[i]=null}).then(()=>{busy--;work.delete(tag+i);s.fill()})};
   s.fill=()=>{
-    bmp.forEach((b,i)=>{if(!s.keep(i)){bmp.delete(i);b.close&&b.close()}});
-    if(busy.size>=4)return;let best=-1,bs=1e9;const at=Math.round(s.pos);
-    for(let i=0;i<n;i++){if(!blob[i]||busy.has(i)||!s.keep(i))continue;const old=bmp.get(i);if(old&&!(old.lite&&!blob[i].lite))continue;const k=(i-at)*s.dir,v=(i===s.want?-1:k>=0?k:-k*2+1)+(old?20:0);if(v<bs){bs=v;best=i}}
-    if(best<0)return;busy.add(best);const src=blob[best];
-    unpack(src).then(b=>{if(s.keep(best)){const o=bmp.get(best);o&&o.close&&o.close();b.lite=src.lite;bmp.set(best,b);s.stale=dirty=true}else b.close&&b.close()},()=>{blob[best]=null}).then(()=>{busy.delete(best);s.fill()});s.fill()};
+    lo.forEach((b,i)=>{if(!s.keepLo(i)){lo.delete(i);b.close&&b.close()}});hi.forEach((b,i)=>{if(!s.keepHi(i)){hi.delete(i);b.close&&b.close()}});
+    while(busy<4){let best=-1,bs=1e9,sharp=false;
+      for(let i=0;i<n;i++){const d=Math.abs(i-s.want);
+        if(lite[i]&&!lo.has(i)&&!work.has('l'+i)&&s.keepLo(i)){const v=d+(hi.has(i)?50:0)+(i%8?4:0);if(v<bs){bs=v;best=i;sharp=false}}
+        if(blob[i]&&!hi.has(i)&&!work.has('h'+i)&&s.v<.6&&s.keepHi(i)){const v=d+(lo.has(i)?6:0);if(v<bs){bs=v;best=i;sharp=true}}}
+      if(best<0)return;sharp?open(hi,blob,best,s.keepHi,'h'):open(lo,lite,best,s.keepLo,'l')}};
   s.ask=()=>{if(s.asked)return;s.asked=true;
-    // about 25 evenly spaced frames first so it moves at once, then every frame in between. Unless the connection is known to be fast,
-    // the light versions come first and the sharp ones replace them (data-saver mode stays on the light ones)
-    const c=n>120?8:4,co=[],fi=[],lite=!fastNet;for(let i=0;i<n;i++)(i%c===0||i===n-1?co:fi).push(i);
+    // light frames first, about 25 evenly spaced ones so it moves at once, then all in between; the sharp ones follow (data-saver mode stays on the light ones)
+    const c=n>120?8:4,co=[],fi=[],all=[];for(let i=0;i<n;i++){all.push(i);(i%c===0||i===n-1?co:fi).push(i)}
     const t0=performance.now();let left=co.length;const add=(l,tier,lite)=>l.forEach(i=>Q.push({s,i,tier,lite}));
-    co.forEach(i=>Q.push({s,i,tier:0,lite,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>15}
-      if(fastNet){add(fi,2);if(lite)add(co,3)}else{add(fi,2,true);if(!saver()){add(co,12);add(fi,13)}}pump()}}));pump()};
+    co.forEach(i=>Q.push({s,i,tier:0,lite:true,done:()=>{if(--left)return;const m=mbps(t0);if(m!==null){slowNet=saver()||m<3;fastNet=!slowNet&&m>15}
+      add(fi,2,true);if(!saver())add(all,fastNet?3:12);pump()}}));pump()};
   // 4K: moving uses the light frames; once the scroll rests, the true 4K frame of that exact position fades in on top
   const hdBase=d.seqHd&&base===d.seq?d.seqHd:null;let hdT=0,hd=null;
   s.move=()=>{clearTimeout(hdT);hdT=0;if(hd){hd.remove();hd=null}};
@@ -78,12 +90,13 @@ const seqs=$$('.scrub').map(sec=>{
     const w=iw*k,h=ih*k;if(x===null)x=(W-w)/2;const y=W<=820?H*.14:(H-h)/2;
     cv.style.cssText=`inset:auto;left:${x}px;top:${y}px;width:${w}px;height:${h}px;max-width:none;border-radius:${Math.min(w,h)*.045}px`};
   s.draw=()=>{if(!s.stale)return;
-    let lo=-1,hi=-1;bmp.forEach((b,i)=>{if(i<=s.pos&&i>lo)lo=i;if(i>=s.pos&&(hi<0||i<hi))hi=i});
-    if(lo<0&&hi<0)return;if(lo<0)lo=hi;if(hi<0)hi=lo;
-    let f=hi>lo?(s.pos-lo)/(hi-lo):0;if(hi-lo>2){if(f>.5)lo=hi;f=0} // neighbours are blended while moving, so slow scrolling glides
-    const A=bmp.get(lo);if(!s.set){s.set=true;const z=A.lite?2:1;cv.width=(A.naturalWidth||A.width)*z;cv.height=(A.naturalHeight||A.height)*z;s.size()}const W=cv.width,H=cv.height;
-    ctx.drawImage(A,0,0,W,H);if(f>.04){ctx.globalAlpha=f;ctx.drawImage(bmp.get(hi),0,0,W,H);ctx.globalAlpha=1}
-    s.stale=false};
+    const a=Math.floor(s.pos),b=Math.min(n-1,a+1),q=s.v<.6;let f=s.pos-a; // while moving fast only light frames are used, so sharpness never flickers
+    const has=i=>lo.has(i)||hi.has(i),pic=i=>q&&hi.has(i)&&(f<.04||hi.has(b)&&hi.has(a)||!lo.has(i))?hi.get(i):lo.get(i)||hi.get(i);
+    let i=a,j=b;while(i>0&&!has(i))i--;while(j<n-1&&!has(j))j++;if(!has(i)&&!has(j))return;if(!has(i))i=j;if(!has(j))j=i;
+    f=j>i?(s.pos-i)/(j-i):0;if(j-i>2){if(f>.5)i=j;f=0} // neighbours are blended, so slow scrolling glides
+    const A=pic(i);if(!s.set){const z=lo.get(i)===A?2:1;s.set=true;cv.width=(A.naturalWidth||A.width)*z;cv.height=(A.naturalHeight||A.height)*z;s.size()}const W=cv.width,H=cv.height;
+    ctx.drawImage(A,0,0,W,H);if(f>.04){ctx.globalAlpha=f;ctx.drawImage(pic(j),0,0,W,H);ctx.globalAlpha=1}
+    cv._at=f>.04?s.pos:i;s.stale=false};
   // optional opening clip: plays once when the section arrives, ends on the sequence's first frame, clears as you scroll
   const iv=$('video.intro',sec);if(iv){if(RM)iv.style.display='none';else{iv.onerror=()=>iv._off=true;iv.src=base===d.seqTall?iv.dataset.srcTall:iv.dataset.src}}
   s.iv=RM?null:iv;s.caps=$$('.cap',sec).map(c=>({el:c,a:+c.dataset.in,b:+c.dataset.out,side:c.classList.contains('left')||c.classList.contains('right'),o:-1}));
@@ -103,22 +116,22 @@ function frame(now){
   let t='light';for(const s of themed){const g=geo.get(s);if(g.top<=mid&&g.top+g.h>=mid){t=s.dataset.theme;break}}
   if(t!==theme){theme=t;document.body.classList.toggle('dark',t==='dark')}
   for(const s of seqs){
-    const g=geo.get(s.sec),top=g.top-Y,bot=top+g.h,near=bot>-vh*.6&&top<vh*1.6;
+    const g=geo.get(s.sec),top=g.top-Y,bot=top+g.h,near=bot>-vh&&top<vh*2;
     if(top<vh*(fastNet?3:5)&&bot>-vh*1.5)s.ask();
     if(near!==s.near){s.near=near;s.fill()}
     if(!near)continue;
-    const P=clamp(-top/(g.h-vh)),w=Math.round(P*(s.n-1)),on=bot>0&&top<vh;
-    if(w!==s.want){s.dir=w>s.want?1:-1;s.want=w;s.move()}
-    if(s.pos!==w){ // glide towards the scroll position instead of jumping to it
-      const p0=s.pos;s.pos=RM||!on?w:s.pos+(w-s.pos)*(1-Math.exp(-dt/85));if(Math.abs(s.pos-w)<.03)s.pos=w;
-      if(s.pos!==p0)s.stale=true;if(s.pos!==w)dirty=true;s.fill()}
-    if(on){s.draw();if(s.pos===w)s.rest()}
-    const p=clamp(P+(s.pos-w)/(s.n-1));
+    const P=clamp(-top/(g.h-vh)),w=Math.round(s.at(P)),on=bot>0&&top<vh;
+    if(w!==s.want){s.dir=w>s.want?1:-1;s.want=w;s.move();s.fill()}
+    if(s.p!==P||s.v){ // glide towards the scroll position instead of jumping to it
+      const o=s.pos;s.p=RM||!on?P:s.p+(P-s.p)*(1-Math.exp(-dt/70));if(Math.abs(s.p-P)*(s.n-1)<.04)s.p=P;
+      s.pos=s.p===P?w:s.at(s.p);const v=Math.abs(s.pos-o)*16.7/Math.max(dt,1);s.v=s.p===P?0:s.v*.7+v*.3;s.stale=dirty=true;s.fill()}
+    if(on){s.draw();if(s.p===P)s.rest()}
+    const p=s.p;
     if(s.iv){const v=s.iv,play=top<vh*.4&&bot>vh*.5;
       if(top<vh*1.5&&v.preload!=='auto')v.preload='auto';
       if(play&&!v._on){v._on=true;v.currentTime=0;const q=v.play();if(q)q.catch(e=>{if(e.name!=='AbortError'){v._off=true;dirty=true}})}
       else if(!play&&v._on&&(top>vh*.98||bot<0)){v._on=false;v.pause();v.currentTime=0}
-      v.style.opacity=v._off?0:1-clamp((p*(s.n-1)-.4)/4.3)}
+      v.style.opacity=v._off?0:1-clamp((s.pos-.4)/4.3)}
     for(const c of s.caps){
       const fi=clamp((p-c.a)/.07),fo=clamp((c.b-p)/.07),o=Math.min(fi,fo),k=(1-fi)*30-(1-fo)*30,id=o+k*10;if(id===c.o)continue;c.o=id;
       c.el.style.opacity=o;c.el.style.transform=c.side&&innerWidth>820?`translateY(calc(-50% + ${k}px))`:`translateY(${k}px)`}
