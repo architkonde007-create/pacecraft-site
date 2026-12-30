@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pc.css?v=11c">
+<link rel="stylesheet" href="css/pc.css?v=14a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://pacecraftweb.com/#site","url":"https://pacecraftweb.com/","name":"Pacecraft"},
@@ -108,7 +108,7 @@
 </section>
 
 <!-- SKATEBOARD -->
-<section class="scrub fullseq lit" data-theme="light" data-full data-seq="/work/full/skate" data-seq-hd="/work/full/skate-4k" data-seq-tall="/work/full/skate-tall" data-count="96" style="--len:340vh;--seq-bg:#d6d6d6;--haze:214,214,214;--seq-ink:#1d1d1f;--seq-ink2:rgba(29,29,31,.68)">
+<section class="scrub fullseq lit clear" data-theme="light" data-full data-v="2" data-seq="/work/full/skate" data-seq-hd="/work/full/skate-4k" data-seq-tall="/work/full/skate-tall" data-count="96" style="--len:340vh;--seq-bg:#d6d6d6;--haze:214,214,214;--seq-ink:#1d1d1f;--seq-ink2:rgba(29,29,31,.68)">
   <div class="stick">
     <canvas aria-label="An electric skateboard turning as you scroll" role="img"></canvas>
     <div class="cap bot" data-in="-1" data-out=".4"><span class="eyebrow">Kiro · e-skateboard</span><h2 class="h1">Every part, accounted for.</h2></div>
@@ -228,7 +228,7 @@ if(q==='usd'||q==='inr'){c=q}else{var tz='';try{tz=Intl.DateTimeFormat().resolve
 document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
 document.documentElement.setAttribute('data-cur',c)})();
 </script>
-<script src="js/pc.js?v=13a"></script>
+<script src="js/pc.js?v=14a"></script>
 <script>
 document.querySelectorAll('[data-colours]').forEach(t=>{const c=t.querySelector('canvas'),x=c.getContext('2d'),v=t.querySelector('video'),N=960,still=matchMedia('(prefers-reduced-motion: reduce)').matches,img=new Image();
   let cur=1,prev=1,t0=-1e9,vis=false,raf=0;img.src=v.dataset.still;img.onload=()=>draw(performance.now());

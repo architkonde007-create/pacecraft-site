@@ -297,6 +297,11 @@ sup.tc{font-size:.42em;font-weight:600;vertical-align:super;margin-left:2px;colo
 .fullseq.lit .stick::after{height:36%;background:linear-gradient(0deg,rgba(var(--haze,226,226,231),.96) 0,rgba(var(--haze,226,226,231),.88) 42%,rgba(var(--haze,226,226,231),.5) 72%,rgba(var(--haze,226,226,231),0))}
 .fullseq .cap .h1,.fullseq .cap .lead{text-wrap:balance}
 
+/* Kiro: board sits clear above the captions, so no fade over the picture; on very wide windows the plain backdrop simply carries on at the sides */
+.fullseq.lit.clear .stick::after{display:none}
+.fullseq.clear .stick{background:linear-gradient(180deg,rgb(218,218,218) 0,rgb(228,228,228) 42%,rgb(212,212,212) 100%)}
+@media(min-aspect-ratio:16/10){.fullseq.clear canvas,.fullseq.clear img.hd{object-fit:contain}}
+
 /* menu links stop with the heading clear of the top bar */
 #how,#pricing,#faq{scroll-margin-top:110px}
 
