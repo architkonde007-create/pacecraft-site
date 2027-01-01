@@ -181,3 +181,14 @@ document.querySelectorAll('.gallery').forEach(g=>{
     const done=p>=1;b.classList.toggle('gone',done);l.classList.toggle('on',done)};
   addEventListener('scroll',place,{passive:true});addEventListener('resize',measure);
   (document.fonts?document.fonts.ready:Promise.resolve()).then(measure);addEventListener('load',measure);setTimeout(measure,1400);measure()})();
+
+// phone menu: the same tabs as on a computer, behind a menu button
+(()=>{const n=document.querySelector('.gnav'),u=n&&n.querySelector('ul');if(!u)return;
+  u.id='menu';u.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href');if(h!=='/'&&!h.includes('#')&&location.pathname.replace(/index\.html$/,'')===h)a.setAttribute('aria-current','page')});
+  const b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-controls','menu');b.innerHTML='<i></i><i></i>';n.querySelector('.in').append(b);
+  const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};set(false);
+  b.onclick=()=>set(!n.classList.contains('open'));
+  u.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+  matchMedia('(max-width:720px)').addEventListener('change',()=>set(false))})();
